@@ -1,14 +1,15 @@
 // 用 Node.js 跑物理模型，印出各真風角的穩定船速（船速 ÷ 風速）。改物理參數後可以用來檢查。
 // 用法：node tools/polar.js            （邊架艇）
 //       node tools/polar.js foiler     （水翼雙體船）
+//       node tools/polar.js fast       （極速水翼船）
 const P = require('../src/physics.js');
-const foiler = process.argv[2] === 'foiler';
-for (const sea of ['calm', 'moderate', 'rough', 'storm']) {
+const mode = process.argv[2] || 'outrigger', foiler = mode !== 'outrigger';
+for (const sea of ['calm', 'moderate', 'rough', 'storm', 'harbor']) {
   const S = P.SEA_STATES[sea];
-  const env = { windBase: 42, windSpeed: S.wind, hs: S.hs, gustAmp: 0, dirVar: 0, waves: P.makeWaves(S.hs, 42) };
+  const env = { windBase: 42, windSpeed: S.wind, hs: S.hs, gustAmp: 0, dirVar: 0, waves: P.makeWaves(S.hs, 42, S.Ls) };
   let line = `${S.label.padEnd(5, '　')} 風 ${S.wind} m/s：`;
   for (const twa of [45, 60, 75, 90, 120, 150]) {
-    const s = foiler ? P.createFoilerState() : P.createBoatState();
+    const s = foiler ? P.createFoilerState(mode === 'fast' ? P.FOILER_FAST : P.FOILER) : P.createBoatState();
     s.x = 3000; s.z = -3000;
     const step = foiler ? P.stepFoiler : P.stepBoat, ideal = foiler ? P.idealSheetFoiler : P.idealSheet;
     let t = 0, sum = 0, n = 0, capsized = false;
@@ -22,7 +23,7 @@ for (const sea of ['calm', 'moderate', 'rough', 'storm']) {
       if (Math.abs(s.heel) > 1.1) { capsized = true; break; }
       if (i > 120 * 40) { sum += s.u; n++; }
     }
-    line += capsized ? ` ${twa}°:翻船` : ` ${twa}°:${(sum / n / S.wind).toFixed(2)}×`;
+    line += capsized ? ` ${twa}°:翻船` : ` ${twa}°:${(sum / n / S.wind).toFixed(2)}×(${(sum / n * 1.944).toFixed(0)}kn)`;
   }
   console.log(line);
 }

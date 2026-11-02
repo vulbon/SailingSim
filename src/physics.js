@@ -25,23 +25,81 @@ function fbm(x, y, oct) {
 }
 function noise1(t) { return vnoise(t, 17.3); }
 
-// --- 世界：x 向東, z 向南（北 = -z），單位公尺，比例約 1:65 ---
+// --- 世界：x 向東, z 向南（北 = -z），單位公尺 ---
+// 以臺東市外海為原點，依真實經緯度換算，水平比例 1:40（1 公里 = 25 公尺）。
+// 為了在海上看得出山形，臺灣本島高度放大 5 倍、離島放大 7 倍。
+const KM = 25;
+function ll(lat, lon) { return { x: (lon - 121.15) * 102.6 * KM, z: -(lat - 22.75) * 110.9 * KM }; }
+// 臺灣本島海岸線（順時針，自富貴角起）
+const TW_LL = [[25.30, 121.54], [25.27, 121.70], [25.15, 121.77], [25.10, 121.90], [25.01, 122.00], [24.87, 121.84], [24.70, 121.82],
+  [24.59, 121.87], [24.35, 121.75], [24.10, 121.65], [23.98, 121.62], [23.70, 121.55], [23.45, 121.50], [23.10, 121.40], [22.95, 121.30],
+  [22.75, 121.17], [22.55, 121.02], [22.35, 120.90], [22.10, 120.88], [21.90, 120.85], [21.93, 120.72], [22.10, 120.70], [22.37, 120.59],
+  [22.50, 120.42], [22.62, 120.27], [22.80, 120.18], [23.00, 120.12], [23.20, 120.10], [23.38, 120.14], [23.60, 120.18], [23.80, 120.25],
+  [24.00, 120.40], [24.15, 120.47], [24.28, 120.52], [24.50, 120.68], [24.70, 120.88], [24.85, 120.95], [25.00, 121.05], [25.07, 121.12],
+  [25.12, 121.30], [25.18, 121.41], [25.25, 121.48]];
+const TW = TW_LL.map(([a, b]) => ll(a, b));
+const TW_BOX = TW.reduce((b, p) => ({ x0: Math.min(b.x0, p.x), x1: Math.max(b.x1, p.x), z0: Math.min(b.z0, p.z), z1: Math.max(b.z1, p.z) }), { x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9 });
+// 中央山脈主脊（緯度、經度、高度）：雪山、玉山一帶最高，往恆春半島逐漸降低
+const SPINE = [[25.00, 121.62, 30], [24.70, 121.45, 260], [24.38, 121.23, 470], [24.00, 121.15, 430], [23.47, 120.96, 494],
+  [23.10, 120.88, 420], [22.60, 120.75, 300], [22.15, 120.80, 150], [21.95, 120.80, 50]].map(([a, b, h]) => ({ ...ll(a, b), h }));
+// 海岸山脈（花蓮到臺東，夾在花東縱谷與太平洋之間）
+const COASTAL = [[23.98, 121.57, 60], [23.70, 121.49, 150], [23.30, 121.40, 190], [23.00, 121.28, 160], [22.82, 121.19, 80]].map(([a, b, h]) => ({ ...ll(a, b), h }));
+function isl(name, en, lat, lon, rKm, hReal, kind) { const p = ll(lat, lon); return { name, en, x: p.x, z: p.z, r: rKm * KM, h: hReal / 40 * 7, kind }; }
 const WORLD = {
-  start: { x: 0, z: 0 },
+  ll, KM, taiwan: TW,
+  start: { x: 200, z: 0 },
   islands: [
-    { name: '綠島', en: 'Green Island', x: 537, z: 154, r: 58, h: 62 },
-    { name: '蘭嶼', en: 'Lanyu', x: 640, z: 1200, r: 105, h: 128 },
-    { name: '', x: 700, z: 1335, r: 18, h: 14 } // 小蘭嶼附近礁岩
+    isl('綠島', 'Green Island', 22.66, 121.49, 2.2, 281, 'volcano'),
+    isl('蘭嶼', 'Orchid Island', 22.05, 121.55, 4.0, 548, 'volcano'),
+    isl('小蘭嶼', 'Little Orchid Island', 21.95, 121.62, 0.8, 185, 'volcano'),
+    isl('龜山島', 'Guishan Island', 24.84, 121.95, 1.3, 398, 'volcano'),
+    isl('小琉球', 'Xiaoliuqiu', 22.34, 120.37, 1.4, 87, 'mesa'),
+    isl('澎湖本島', 'Penghu', 23.57, 119.62, 5.0, 50, 'mesa'),
+    isl('白沙島', 'Baisha', 23.67, 119.57, 3.0, 30, 'mesa'),
+    isl('西嶼', 'Xiyu', 23.60, 119.49, 3.0, 50, 'mesa'),
+    isl('吉貝', 'Jibei', 23.74, 119.60, 1.2, 20, 'mesa'),
+    isl('望安', 'Wang-an', 23.37, 119.50, 2.4, 50, 'mesa'),
+    isl('七美', 'Qimei', 23.21, 119.43, 1.8, 60, 'mesa')
   ],
-  waypoints: [
-    { x: 440, z: 250, r: 42, name: '綠島西側', en: 'West of Green Island' },
-    { x: 525, z: 305, r: 42, name: '綠島南側', en: 'South of Green Island' },
-    { x: 640, z: 1062, r: 55, name: '蘭嶼', en: 'Lanyu', finish: true }
-  ]
+  waypoints: []
 };
-function coastX(z) { // 臺灣東岸海岸線 x 座標
-  return -170 + 55 * Math.sin(z / 340 + 0.6) + 28 * fbm(z / 160, 3.1, 3);
+// 地圖範圍（包含所有陸地，外加一圈海）
+WORLD.box = { x0: -4700, x1: 2700, z0: -7500, z1: 2700 };
+
+// 點到線段的距離與投影參數
+function segInfo(px, pz, a, b) {
+  const vx = b.x - a.x, vz = b.z - a.z, wx = px - a.x, wz = pz - a.z;
+  const t = clamp((wx * vx + wz * vz) / (vx * vx + vz * vz), 0, 1);
+  const dx = wx - vx * t, dz = wz - vz * t;
+  return { d: Math.sqrt(dx * dx + dz * dz), t };
 }
+// 臺灣本島的「有號距離」：陸地內為正、海上為負（公尺），海岸線再加一點不規則起伏
+function taiwanDist(x, z) {
+  const B = TW_BOX, m = 260;
+  if (x < B.x0 - m || x > B.x1 + m || z < B.z0 - m || z > B.z1 + m) return -1e4;
+  let inside = false, dmin = 1e9;
+  for (let i = 0, j = TW.length - 1; i < TW.length; j = i++) {
+    const a = TW[i], b = TW[j];
+    if (((a.z > z) !== (b.z > z)) && (x < (b.x - a.x) * (z - a.z) / (b.z - a.z) + a.x)) inside = !inside;
+    const d = segInfo(x, z, a, b).d; if (d < dmin) dmin = d;
+  }
+  return (inside ? dmin : -dmin) + fbm(x / 170, z / 170, 3) * 32 + fbm(x / 55, z / 55, 2) * 8;
+}
+// 沿一條稜線的高度：離稜線越遠越低（高斯剖面），西側比東側平緩
+function ridgeLine(pts, x, z, wWest, wEast) {
+  let best = 1e9, side = 1, h = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const s = segInfo(x, z, pts[i], pts[i + 1]);
+    if (s.d < best) {
+      best = s.d; h = lerp(pts[i].h, pts[i + 1].h, s.t);
+      const vx = pts[i + 1].x - pts[i].x, vz = pts[i + 1].z - pts[i].z;
+      side = vx * (z - pts[i].z) - vz * (x - pts[i].x) < 0 ? 1 : -1;   // 1＝稜線東側（線由北往南畫）
+    }
+  }
+  const w = side > 0 ? wEast : wWest;
+  return h * Math.exp(-(best / w) * (best / w));
+}
+function coastX(z) { return 0; }   // （舊版東岸海岸線函式，保留介面相容）
 // 脊狀多重分形：山脊尖銳、山谷圓滑，像被侵蝕過的山
 function ridged(x, z, oct) {
   let s = 0, a = 0.5, f = 1, w = 1, norm = 0;
@@ -52,29 +110,29 @@ function ridged(x, z, oct) {
   }
   return s / norm;
 }
-// 臺灣東部剖面：海岸 → 海岸山脈 → 花東縱谷 → 中央山脈
+// 臺灣本島大形：海岸 → 平原（西部寬廣）→ 山地；東部另有海岸山脈
 function taiwanBase(x, z) {
-  const din = coastX(z) - x;
-  if (din < -130) return -40;
-  if (din < 0) return Math.max(-40, din / 420 * 180 + 6);
-  const D1 = 330 + 80 * vnoise(z / 700, 1.7);
-  const H1 = 215 + 80 * vnoise(z / 900, 5.1);
-  const cliff = smooth((vnoise(z / 380, 9.3) - 0.05) * 2.2);
-  const rise = smooth(din / D1);
-  const valley = smooth((din - D1 - 260) / 320);
-  const coastal = H1 * Math.pow(rise, 0.8) * (1 - 0.82 * valley);
-  const central = 720 * smooth((din - 1000) / 1700) * (0.85 + 0.25 * vnoise(z / 1400, 2.2));
-  return 6 + 9 * smooth(din / 45) + cliff * 42 * smooth(din / 26) * (1 - rise * 0.6) + coastal + central;
+  const din = taiwanDist(x, z);
+  if (din < -170) return -40;
+  if (din < 0) return Math.max(-40, din * 0.43 + 4);
+  const r = smooth(din / 120);
+  const mountain = ridgeLine(SPINE, x, z, 880, 640) * (0.88 + 0.24 * vnoise(x / 900, z / 900));
+  const coastal = ridgeLine(COASTAL, x, z, 200, 170);
+  return 4 + Math.min(20, din * 0.012) + 7 * smooth(din / 40) + r * (mountain + coastal);
 }
 function islandBase(is, x, z) {
   const dx = x - is.x, dz = z - is.z;
   const rq = is.r * 2.85;                        // 島的最大影響半徑（2.2 × 雜訊上限 1.28），外面直接跳過
   if (dx * dx + dz * dz > rq * rq) return -40;
-  const n = fbm(dx / (is.r * 0.9) + is.x, dz / (is.r * 0.9), 4);
+  const n = fbm(dx / (is.r * 0.9) + is.x * 0.01, dz / (is.r * 0.9), 4);
   const d = Math.sqrt(dx * dx + dz * dz) / (is.r * (1 + 0.28 * n));
   if (d >= 2.2) return -40;
-  const bump = Math.pow(Math.max(0, 1 - d * d), 1.3) * is.h * (0.75 + 0.35 * (fbm(dx / 40, dz / 40 + 9, 4) * 0.5 + 0.5));
   const shelf = (1 - smooth(d)) * 10 - 9;
+  if (is.kind === 'mesa') {                      // 澎湖、小琉球：平頂台地，邊緣是玄武岩或珊瑚礁崖
+    const top = smooth((1 - d) * 5) * is.h * (0.8 + 0.3 * (fbm(dx / 60, dz / 60 + 4, 3) * 0.5 + 0.5));
+    return Math.max(top + 0.5 * smooth((1 - d) * 3), 0) + shelf;
+  }
+  const bump = Math.pow(Math.max(0, 1 - d * d), 1.3) * is.h * (0.75 + 0.35 * (fbm(dx / 40, dz / 40 + 9, 4) * 0.5 + 0.5));
   return bump + shelf;
 }
 // 物理、水深與小地圖用的地形（只有大形，海岸線與完整地形一致）
@@ -89,14 +147,14 @@ function terrainFull(x, z) {
   const tb = taiwanBase(x, z);
   if (tb > -40) {
     let t = tb;
-    const m = clamp((tb - 8) / 50, 0, 1);
+    const m = clamp((tb - 8) / 40, 0, 1);
     if (m > 0) {
       const wx = x + 70 * vnoise(x / 320, z / 320 + 7), wz = z + 70 * vnoise(x / 320 + 3, z / 320);
-      const r = ridged(wx / 480, wz / 480, 6);
-      t += (r - 0.33) * (tb - 6) * 0.8 * m;
-      t += (ridged(wx / 160, wz / 160, 4) - 0.36) * Math.min(tb - 6, 220) * 0.4 * m;  // 細密的溪谷與稜線
-      t += fbm(x / 70, z / 70, 3) * 7 * m;
-      t += (vnoise(x / 11, z / 11) * 0.5 + 0.5) * 3.2 * m * (1 - clamp((tb - 450) / 250, 0, 1));
+      const r = ridged(wx / 420, wz / 420, 6);
+      t += (r - 0.33) * (tb - 6) * 0.85 * m;
+      t += (ridged(wx / 150, wz / 150, 4) - 0.36) * Math.min(tb - 6, 200) * 0.4 * m;  // 細密的溪谷與稜線
+      t += fbm(x / 70, z / 70, 3) * 6 * m;
+      t += (vnoise(x / 11, z / 11) * 0.5 + 0.5) * 3.0 * m * (1 - clamp((tb - 350) / 200, 0, 1));
     }
     h = Math.max(h, t);
   }
@@ -105,14 +163,14 @@ function terrainFull(x, z) {
     if (b <= -40) continue;
     let t = b;
     const m = clamp(b / 8, 0, 1);
-    if (m > 0) {
+    if (m > 0 && is.kind !== 'mesa') {
       const dx = x - is.x, dz = z - is.z;
       const r = ridged(dx / 60 + is.x * 0.01, dz / 60, 5);
       t += (r - 0.38) * b * 0.75 * m;
       const cliff = smooth((vnoise(dx / 70 + 11, dz / 70) + 0.1) * 2);
       t += cliff * 16 * smooth(b / 3) * (1 - smooth((b - 18) / 30));
-      t += (vnoise(x / 9, z / 9) * 0.5 + 0.5) * 2.4 * m;
     }
+    if (m > 0) t += (vnoise(x / 9, z / 9) * 0.5 + 0.5) * (is.kind === 'mesa' ? 0.8 : 2.4) * m;
     h = Math.max(h, t);
   }
   return h;
@@ -121,19 +179,21 @@ function terrainFull(x, z) {
 // --- Gerstner 海浪 ---
 const SEA_STATES = {
   // 風速與浪高大致對應蒲福風級 3、4、5、7 級
-  calm: { label: '晴朗', en: 'Clear', hs: 0.5, wind: 5.0, time: 1020, icon: 'sun', gust: 0.18, dirVar: 1 },
-  moderate: { label: '晴時多雲', en: 'Partly cloudy', hs: 1.0, wind: 7.2, time: 780, icon: 'cloud', gust: 0.2, dirVar: 1 },
-  rough: { label: '陰有陣風', en: 'Windy, overcast', hs: 1.9, wind: 10.0, time: 660, icon: 'wind', gust: 0.22, dirVar: 1.2 },
-  storm: { label: '暴風雨', en: 'Storm', hs: 4.0, wind: 15.0, time: 600, icon: 'storm', gust: 0.32, dirVar: 1.8 }
+  calm: { label: '晴朗', en: 'Clear', hs: 0.5, wind: 5.0, time: 1320, icon: 'sun', gust: 0.18, dirVar: 1 },
+  moderate: { label: '晴時多雲', en: 'Partly cloudy', hs: 1.0, wind: 7.2, time: 1020, icon: 'cloud', gust: 0.2, dirVar: 1 },
+  rough: { label: '陰有陣風', en: 'Windy, overcast', hs: 1.9, wind: 10.0, time: 860, icon: 'wind', gust: 0.22, dirVar: 1.2 },
+  storm: { label: '暴風雨', en: 'Storm', hs: 4.0, wind: 15.0, time: 780, icon: 'storm', gust: 0.32, dirVar: 1.8 },
+  // 港灣強風：風很強但風域（風吹過的水面距離）短，浪來不及長大——SailGP 這類比賽多半在這種水域
+  harbor: { label: '港灣強風', en: 'Gusty bay', hs: 0.45, wind: 11.0, time: 660, icon: 'wind', gust: 0.26, dirVar: 1.3, Ls: 0.42 }
 };
-function makeWaves(hs, windFromDeg) {
+function makeWaves(hs, windFromDeg, lenScale) {
   const toward = (windFromDeg + 180) * D2R; // 浪往下風處傳遞
   const specs = [
     [72, 0, 0.32], [44, 22, 0.24], [29, -31, 0.17], [19, 48, 0.12], [13, -58, 0.08], [9, 80, 0.05]
   ];
   const waves = [];
   let chopBudget = 0.78;
-  const Ls = clamp(0.8 + 0.2 * hs, 0.9, 1.6);   // 風浪越大，波長越長
+  const Ls = lenScale || clamp(0.8 + 0.2 * hs, 0.9, 1.6);   // 風浪越大，波長越長；風域短的港灣是又短又碎的浪
   for (const [L0, off, w] of specs) {
     const L = L0 * Ls;
     const k = TAU / L;
@@ -337,7 +397,7 @@ function idealSheet(s) {
   const depower = clamp((Math.abs(s.heel) - 0.33) * 2.4, 0, 0.8);
   return clamp(Math.abs(s.deltaFree) - 20 * D2R + depower, BOAT.sheetMin, BOAT.sheetMax);
 }
-if (typeof module !== 'undefined') module.exports = { terrainFull, gustField, WORLD, SEA_STATES, makeWaves, waveHeight, waveDisp, terrainHeight, createBoatState, stepBoat, idealSheet, windAt, D2R, R2D, BOAT };
+if (typeof module !== 'undefined') module.exports = { ll, taiwanDist, terrainFull, gustField, WORLD, SEA_STATES, makeWaves, waveHeight, waveDisp, terrainHeight, createBoatState, stepBoat, idealSheet, windAt, D2R, R2D, BOAT };
 // 海面雅可比行列式：<1 表示水面被擠壓（浪峰），越小越容易碎浪起白沫
 function waveJacobian(waves, x, z, t) {
   let jxx = 0, jzz = 0, jxz = 0;
@@ -362,14 +422,20 @@ const FOILER = {
   sheetMin: 3 * D2R, sheetMax: 80 * D2R, rMin: 30, heelI: 90000, yawI: 60000,
   rideDefault: 1.3
 };
-function createFoilerState() {
+// 極速版：較小的水翼（阻力小、起飛速度高）、向外伸更遠的水翼與船員壓舷（扶正力矩大）、
+// 升阻比更高的帆翼、更低的風阻，以及延後空蝕的翼型——參考記錄挑戰時的配置
+const FOILER_FAST = Object.assign({}, FOILER, {
+  foilArea: 1.0, foilOut: 2.4, rightExtra: 110000, sailArea: 100, ar: 6.5, cd0: 0.03, cdA: 0.9, cavV: 29, rMin: 42, ce: 8.6
+});
+function createFoilerState(cfg) {
   const s = createBoatState();
-  Object.assign(s, { kind: 'foiler', y: -0.2, yV: 0, rake: 0.1, rideTarget: FOILER.rideDefault, board: -1, boardDown: 1,
+  Object.assign(s, { kind: 'foiler', cfg: cfg || FOILER, y: -0.2, yV: 0, rake: 0.1, rideTarget: FOILER.rideDefault, board: -1, boardDown: 1,
     vent: 0, foiling: 0, crash: 0, depth: 2, imm: [0.2, 0.2], liftFrac: 0, sheet: 20 * D2R, delta: -15 * D2R });
   return s;
 }
 function stepFoiler(s, env, input, t, dt) {
-  const B = FOILER, m = B.mass;
+  const B = s.cfg || FOILER, m = B.mass;
+  const cavV = B.cavV || 24;
   const W = windAt(env, t, s.x, s.z);
   const fx = Math.sin(s.psi), fz = -Math.cos(s.psi), rx = Math.cos(s.psi), rz = Math.sin(s.psi);
   const u = s.vx * fx + s.vz * fz, v = s.vx * rx + s.vz * rz, au = Math.abs(u);
@@ -379,7 +445,7 @@ function stepFoiler(s, env, input, t, dt) {
 
   s.sheet = clamp(s.sheet + clamp(input.sheetTarget - s.sheet, -1.4 * dt, 1.4 * dt), B.sheetMin, B.sheetMax);
   s.rudder += clamp(clamp(input.rudder, -1, 1) - s.rudder, -2.5 * dt, 2.5 * dt);
-  if (input.ride) s.rideTarget = clamp(s.rideTarget + input.ride * 0.8 * dt, 0.6, 2.0);
+  if (input.ride) s.rideTarget = clamp(s.rideTarget + input.ride * 0.8 * dt, 0.5, 2.0);
 
   // 硬帆翼：與軟帆相同的視風與迎角計算，但升阻比高得多
   const deltaFree = Math.atan2(Var, -Vaf);
@@ -395,7 +461,7 @@ function stepFoiler(s, env, input, t, dt) {
   const Lx = alpha < 0 ? -Dy : Dy, Ly = alpha < 0 ? Dx : -Dx;
   let Fx = q * (CL * Lx + CD * Dx), Fy = q * (CL * Ly + CD * Dy);
   const FySail = Fy;
-  Fx -= 0.5 * 1.225 * 2.0 * u * au;                          // 船體與人員的空氣阻力
+  Fx -= 0.5 * 1.225 * (B.cdA || 2.0) * u * au;                          // 船體與人員的空氣阻力
 
   // 哪一邊的水翼放下：永遠用下風側那片（搶風或順風換舷後要重新放板）
   const windSide = Math.sign(Var) || 1;                     // 視風吹向右舷 → 右舷是下風
@@ -430,7 +496,7 @@ function stepFoiler(s, env, input, t, dt) {
   // 水翼接近水面會失去升力；一旦破水吸入空氣（通氣）升力幾乎歸零，要沉回水下才恢復
   if (depth < 0.08) s.vent = 1; else if (depth > 0.45) s.vent = Math.max(0, s.vent - dt * 2.5);
   const surf = smooth(depth / 0.55) * (1 - s.vent) * s.boardDown;
-  const cav = 1 - 0.55 * smooth((au - 24) / 4);            // 約 48 節以上開始空蝕，升力下降
+  const cav = 1 - 0.55 * smooth((au - cavV) / 4);            // 約 48 節以上開始空蝕，升力下降
   const aoa = s.rake + s.pitch * 0.8 - s.yV / vf;
   const CLf = clamp(5.2 * aoa, -0.4, 1.0) * cav;
   const qwu = 0.5 * 1025 * B.foilArea * u * au;
@@ -439,7 +505,7 @@ function stepFoiler(s, env, input, t, dt) {
   // 水翼與支柱阻力
   const immStrut = clamp(depth, 0, B.foilDepth);
   let Df = 0.5 * 1025 * u * au * (B.foilArea * surf * (0.007 + CLf * CLf / (Math.PI * 8 * 0.85)) + 0.3 * immStrut * 0.012 + 0.35 * 0.01);
-  Df *= 1 + 1.6 * smooth((au - 24) / 4);
+  Df *= 1 + 1.6 * smooth((au - cavV) / 4);
   Fx -= Df;
   // 船身入水時的阻力（細長船身，接近船速極限時急遽增加）與浮力
   const immT = immL + immR;
@@ -479,7 +545,7 @@ function stepFoiler(s, env, input, t, dt) {
   // 橫傾：雙體船在一個船身抬離水面前幾乎不傾斜；
   // 扶正力矩上限 ≈ 重量 ×（下風水翼到重心的距離），超過就開始翻，而且越翻越快
   const arm = B.hullX + (s.foiling > 0.5 ? B.foilOut * 0.7 : 0);
-  const Kmax = m * G * arm;
+  const Kmax = m * G * arm + (B.rightExtra || 0) * (s.foiling > 0.5 ? 1 : 0.4);
   const Mheel = -FySail * (B.ce + Math.max(ride, 0) + 1.2);
   const Mright = -Math.sign(s.heel) * Kmax * Math.min(1, Math.abs(s.heel) / 0.05) * Math.cos(s.heel);
   const M = Mheel + Mright - 60000 * s.heelV;
@@ -505,4 +571,4 @@ function idealSheetFoiler(s) {
   const depower = clamp((lim - 0.75) * 1.6, 0, 0.9) + clamp((Math.abs(s.heel) - 0.05) * 5, 0, 0.6);
   return clamp(Math.abs(s.deltaFree) - 12 * D2R + depower, FOILER.sheetMin, FOILER.sheetMax);
 }
-if (typeof module !== 'undefined') Object.assign(module.exports, { FOILER, createFoilerState, stepFoiler, idealSheetFoiler });
+if (typeof module !== 'undefined') Object.assign(module.exports, { FOILER, FOILER_FAST, createFoilerState, stepFoiler, idealSheetFoiler });

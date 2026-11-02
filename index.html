@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>東海岸帆船航行模擬</title>
+<title>臺灣帆船航行模擬</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -49,8 +49,9 @@ button { font-family: inherit; }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
 
 /* ---------- HUD ---------- */
-.hud { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s; }
-.hud.on { opacity: 1; }
+/* 用 visibility 切換顯示，不依賴淡入動畫，畫面卡頓時也一定會出現 */
+.hud { position: fixed; inset: 0; pointer-events: none; visibility: hidden; }
+.hud.on { visibility: visible; }
 .stats {
   position: absolute; left: calc(12px + env(safe-area-inset-left, 0px)); top: calc(12px + env(safe-area-inset-top, 0px));
   display: grid; gap: 4px; width: clamp(150px, 19vw, 210px);
@@ -73,7 +74,9 @@ svg.ico { width: 22px; height: 22px; display: block; }
 
 .nav { position: absolute; right: calc(10px + env(safe-area-inset-right, 0px)); top: calc(10px + env(safe-area-inset-top, 0px)); display: grid; justify-items: center; gap: 4px; pointer-events: auto; }
 #map { width: clamp(132px, 21vw, 230px); height: clamp(132px, 21vw, 230px); display: block; cursor: pointer; filter: drop-shadow(0 4px 10px rgba(0,0,0,.25)); }
-.nav { position: absolute; }
+.nav { position: absolute; width: clamp(150px, 21vw, 230px); }   /* 固定欄寬：長的站名換行，不把整欄撐寬 */
+.nav .twa, .nav .perf { box-sizing: border-box; width: 100%; max-width: none; }
+.twa .next { overflow-wrap: anywhere; line-height: 1.3; }
 .menu-btn { position: absolute; top: -4px; right: -4px; z-index: 2; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--panel-line); background: var(--panel); color: var(--ink); font-size: 0; line-height: 0; padding: 0; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .menu-btn:active { background: rgba(63,174,124,.75); }
 .twa { text-align: center; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 4px; padding: 4px 12px; min-width: 60%; }
@@ -107,8 +110,8 @@ svg.ico { width: 22px; height: 22px; display: block; }
 .perf[hidden] { display: none; }
 
 /* ---------- Controls ---------- */
-.controls { position: fixed; left: 0; right: 0; bottom: 0; padding: 0 calc(12px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px)); display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; pointer-events: none; opacity: 0; transition: opacity .5s; }
-.controls.on { opacity: 1; }
+.controls { position: fixed; left: 0; right: 0; bottom: 0; padding: 0 calc(12px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px)); display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; pointer-events: none; visibility: hidden; }
+.controls.on { visibility: visible; }
 .controls > * { pointer-events: auto; }
 .helm { display: flex; gap: 10px; align-items: flex-end; }
 .helm button {
@@ -128,17 +131,19 @@ svg.ico { width: 22px; height: 22px; display: block; }
 .sheet { background: var(--panel); border: 1px solid var(--panel-line); border-radius: 6px; padding: 8px 12px 10px; width: clamp(200px, 26vw, 300px); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .sheet .lab { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
 .sheet .lab b { font-variant-numeric: tabular-nums; }
-.track { position: relative; height: 34px; touch-action: none; cursor: pointer; }
+.track { position: relative; height: 34px; margin: 0 10px; touch-action: none; cursor: pointer; }   /* 左右留空，圓鈕到兩端也不會超出面板 */
 .track .rail { position: absolute; left: 0; right: 0; top: 14px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #2d4a66, #6a8fb1); }
 .track .ideal { position: absolute; top: 8px; width: 16px; height: 18px; margin-left: -8px; border-radius: 3px; background: rgba(63,174,124,.45); border: 1px solid var(--jade); transition: left .25s; }
 .track .knob { position: absolute; top: 5px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: #f3f6f8; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
-.track .ends { position: absolute; top: 24px; left: 0; right: 0; display: flex; justify-content: space-between; font-size: 10px; color: var(--ink-dim); }
+.track .ends { position: absolute; top: 24px; left: -10px; right: -10px; display: flex; justify-content: space-between; font-size: 10px; color: var(--ink-dim); }
 .keys { font-size: 10px; color: var(--ink-dim); margin-top: 2px; }
 .ride { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-top: 6px; gap: 6px; white-space: nowrap; }
 .ride > span:last-child { display: flex; }
 .ride[hidden] { display: none; }
 .ride .mini { width: 34px; height: 28px; margin-left: 6px; border-radius: 5px; border: 1px solid var(--panel-line); background: rgba(255,255,255,.08); color: var(--ink); font-size: 12px; touch-action: none; }
 .ride .mini.down { background: rgba(63,174,124,.7); }
+.ride > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ride .mini:first-child { margin-left: 0; }
 .chip[hidden] { display: none; }
 
 /* ---------- Cards ---------- */
@@ -149,14 +154,21 @@ svg.ico { width: 22px; height: 22px; display: block; }
 .card .en { font-size: 15px; letter-spacing: .04em; margin: 4px 0 14px; color: var(--card-dim); }
 .card p { font-size: 14.5px; line-height: 1.75; margin: 0 0 14px; }
 .card h2 { font-size: 13px; font-weight: 700; margin: 16px 0 8px; }
-.seas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-@media (max-width: 520px) { .seas { grid-template-columns: repeat(2, 1fr); } }
+.seas { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.card { position: relative; }
+.lang-btn { position: absolute; top: 14px; right: 14px; border: 1px solid var(--card-line); background: transparent; color: var(--card-ink); border-radius: 999px; padding: 5px 12px; font: 500 12.5px var(--font); cursor: pointer; }
+.lang-btn:hover { border-color: var(--jade); }
+.helm button em { font-style: normal; }
+#startOv .card h1 { padding-right: 78px; }
+html[lang="en"] .card h1 { letter-spacing: 0; font-size: clamp(26px, 4vw, 34px); }
+html[lang="en"] .row .k { font-size: 11.5px; }
+@media (max-width: 520px) { .seas { grid-template-columns: repeat(2, 1fr); } .card h1 { padding-right: 70px; } }
 .seas label { border: 1px solid var(--card-line); border-radius: 6px; padding: 9px 8px; cursor: pointer; font-size: 13px; line-height: 1.35; display: block; }
 .seas label b { display: block; font-size: 14px; }
 .seas label span { color: var(--card-dim); font-size: 11.5px; }
 .seas input { position: absolute; opacity: 0; pointer-events: none; }
 .seas label:has(input:checked) { border-color: var(--jade); box-shadow: inset 0 0 0 1px var(--jade); background: rgba(63,174,124,.1); }
-.boats { grid-template-columns: repeat(2, 1fr) !important; }
+.boats { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)) !important; }
 .seas label.off { opacity: .45; cursor: not-allowed; }
 .seas label:has(input:focus-visible) { outline: 2px solid var(--warn); outline-offset: 2px; }
 .missions { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
@@ -192,6 +204,11 @@ svg.ico { width: 22px; height: 22px; display: block; }
 .result { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 6px 0 4px; }
 .result div { border-top: 2px solid var(--jade); padding-top: 6px; font-size: 12px; color: var(--card-dim); }
 .result b { display: block; font-size: 22px; color: var(--card-ink); font-variant-numeric: tabular-nums; }
+.ranklist h2 { margin: 14px 0 6px; }
+.ranklist ol { margin: 0; padding-left: 22px; font-size: 13.5px; }
+.ranklist li { padding: 3px 0; border-bottom: 1px solid var(--card-line); }
+.ranklist li span { float: right; font-variant-numeric: tabular-nums; }
+.ranklist li i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 .err { position: fixed; inset: 0; display: grid; place-items: center; background: #1c2733; color: #fff; font-size: 15px; padding: 24px; text-align: center; }
 
 @media (max-width: 760px), (max-height: 520px) {
@@ -213,9 +230,12 @@ svg.ico { width: 22px; height: 22px; display: block; }
   .card p { font-size: 13.5px; line-height: 1.65; }
 }
 @media (max-height: 520px) {
-  .topc { top: calc(8px + env(safe-area-inset-top, 0px)); gap: 6px; width: min(400px, 39vw); }
+  .topc { top: calc(8px + env(safe-area-inset-top, 0px)); gap: 6px; width: min(400px, 37vw); }
   .coach { padding: 6px 10px 7px; }
+  /* 橫式高度有限：有提示或警告跳出時，教室說明先收成只剩標題 */
+  .topc:has(.notices .show) .coach p, .topc:has(.notices .show) .coachBar { display: none; }
   #map { width: 112px; height: 112px; }
+  .nav { width: 150px; }
   .twa { padding: 2px 8px; }
   .twa .k small { display: none; }
   .twa .v { font-size: 14px; }
@@ -239,7 +259,7 @@ svg.ico { width: 22px; height: 22px; display: block; }
     flex-direction: column; align-items: flex-start; max-width: calc(52vw - 16px); gap: 4px; }
   .chip { white-space: normal; }
   .trimbar { width: 40px; }
-  .coach { position: absolute; left: 12px; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); width: calc(100vw - 24px); padding: 7px 11px 8px; }
+  .coach { position: absolute; left: 12px; bottom: calc(122px + env(safe-area-inset-bottom, 0px)); width: calc(100vw - 24px); padding: 7px 11px 8px; }
   .coach b { font-size: 13.5px; }
   .coach p { font-size: 11.5px; line-height: 1.5; }
   .controls { align-items: flex-end; }
@@ -258,29 +278,28 @@ svg.ico { width: 22px; height: 22px; display: block; }
   .ride .mini { width: 30px; height: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hud, .controls { transition: none; }
   .toast, .banner { animation: none; }
 }
 </style>
 </head>
 <body>
-<canvas id="gl" aria-label="3D 帆船航行場景"></canvas>
+<canvas id="gl" data-i18n-aria="a.scene" aria-label="3D 帆船航行場景"></canvas>
 
 <div class="hud" id="hud" aria-live="off">
   <div class="stats">
-    <div class="row"><div class="k">天氣<small>Weather</small></div><div class="v" id="hWeather"></div></div>
-    <div class="row"><div class="k">浪高<small>Wave height</small></div><div class="v" id="hWave">0.0 m</div></div>
-    <div class="row"><div class="k">風向<small>Wind direction</small></div><div class="v"><span class="arrow" id="hWindArrow">↑</span><small id="hWindDir">東北風</small></div></div>
-    <div class="row"><div class="k">風速<small>Wind speed</small></div><div class="v" id="hWindSpd">0 m/s<small>0 kn</small></div></div>
-    <div class="row"><div class="k">船速<small>Boat speed</small></div><div class="v" id="hSpeed">0.0 kn<small>0.0 m/s</small></div></div>
+    <div class="row"><div class="k" data-i18n-html="hud.weather">天氣<small>Weather</small></div><div class="v" id="hWeather"></div></div>
+    <div class="row"><div class="k" data-i18n-html="hud.wave">浪高<small>Wave height</small></div><div class="v" id="hWave">0.0 m</div></div>
+    <div class="row"><div class="k" data-i18n-html="hud.windDir">風向<small>Wind direction</small></div><div class="v"><span class="arrow" id="hWindArrow">↑</span><small id="hWindDir">東北風</small></div></div>
+    <div class="row"><div class="k" data-i18n-html="hud.windSpd">風速<small>Wind speed</small></div><div class="v" id="hWindSpd">0 m/s<small>0 kn</small></div></div>
+    <div class="row"><div class="k" data-i18n-html="hud.speed">船速<small>Boat speed</small></div><div class="v" id="hSpeed">0.0 kn<small>0.0 m/s</small></div></div>
     <div class="row time" id="hTimeRow"><div class="k" id="timeLabel">剩餘時間<small>Remaining time</small></div><div class="v" id="hTime">0:00</div></div>
   </div>
 
   <div class="nav">
-    <button class="menu-btn" id="menuBtn" aria-label="選單：暫停、重新開始、回主選單"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button>
-    <canvas id="map" width="460" height="460" title="點擊切換地圖範圍"></canvas>
+    <button class="menu-btn" id="menuBtn" data-i18n-aria="a.menu" aria-label="選單：暫停、重新開始、回主選單"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button>
+    <canvas id="map" width="460" height="460" data-i18n-title="a.map" title="點擊切換地圖範圍"></canvas>
     <div class="twa">
-      <div class="k">航行風角<small>True wind angle</small></div>
+      <div class="k" data-i18n-html="hud.twa">航行風角<small>True wind angle</small></div>
       <div class="v" id="hTwa">0°</div>
       <div class="next" id="hNext">—</div>
     </div>
@@ -289,9 +308,10 @@ svg.ico { width: 22px; height: 22px; display: block; }
 
   <div class="topc">
   <div class="status">
-    <div class="chip" id="cTrim">帆況 <b id="cTrimTxt">—</b><span class="trimbar"><i id="cTrimBar"></i></span></div>
-    <div class="chip" id="cHeel">橫傾 <b id="cHeelTxt">0°</b></div>
-    <div class="chip" id="cRide" hidden>水翼 <b id="cRideTxt">—</b></div>
+    <div class="chip" id="cTrim"><span data-i18n="chip.trim">帆況</span> <b id="cTrimTxt">—</b><span class="trimbar"><i id="cTrimBar"></i></span></div>
+    <div class="chip" id="cHeel"><span data-i18n="chip.heel">橫傾</span> <b id="cHeelTxt">0°</b></div>
+    <div class="chip" id="cRank" hidden><span data-i18n="chip.rank">名次</span> <b id="cRankTxt">—</b></div>
+    <div class="chip" id="cRide" hidden><span data-i18n="chip.ride">水翼</span> <b id="cRideTxt">—</b></div>
   </div>
 
   <div class="coach" id="coach" hidden>
@@ -309,58 +329,53 @@ svg.ico { width: 22px; height: 22px; display: block; }
 
 <div class="controls" id="controls">
   <div class="helm">
-    <button id="bLeft" aria-label="向左轉舵"><div><span>◀</span>左舵</div></button>
-    <button id="bRight" aria-label="向右轉舵"><div><span>▶</span>右舵</div></button>
-    <div class="rudderview">舵角<div class="dial"><i id="rudderDial"></i></div>A / D 或 ← →</div>
+    <button id="bLeft" data-i18n-aria="a.left" aria-label="向左轉舵"><div><span>◀</span><em data-i18n="c.left">左舵</em></div></button>
+    <button id="bRight" data-i18n-aria="a.right" aria-label="向右轉舵"><div><span>▶</span><em data-i18n="c.right">右舵</em></div></button>
+    <div class="rudderview"><span data-i18n="c.rudder">舵角</span><div class="dial"><i id="rudderDial"></i></div><span data-i18n="c.rudderKeys">A / D 或 ← →</span></div>
   </div>
   <div class="mid">
     <button class="pill" id="bCam">視角：船尾</button>
-    <button class="pill" id="bAuto" aria-pressed="false">自動調帆</button>
+    <button class="pill" id="bAuto" aria-pressed="false" data-i18n="c.auto">自動調帆</button>
   </div>
   <div class="sheet">
-    <div class="lab"><span>帆索 Sheet</span><b id="sheetVal">30°</b></div>
-    <div class="track" id="track" role="slider" tabindex="0" aria-label="帆索角度" aria-valuemin="7" aria-valuemax="88" aria-valuenow="30">
+    <div class="lab"><span data-i18n="c.sheet">帆索 Sheet</span><b id="sheetVal">30°</b></div>
+    <div class="track" id="track" role="slider" tabindex="0" data-i18n-aria="a.sheet" aria-label="帆索角度" aria-valuemin="7" aria-valuemax="88" aria-valuenow="30">
       <div class="rail"></div>
-      <div class="ideal" id="ideal" title="建議角度"></div>
+      <div class="ideal" id="ideal" data-i18n-title="a.ideal" title="建議角度"></div>
       <div class="knob" id="knob"></div>
-      <div class="ends"><span>收緊</span><span>放鬆</span></div>
+      <div class="ends"><span data-i18n="c.in">收緊</span><span data-i18n="c.out">放鬆</span></div>
     </div>
-    <div class="keys">W / S 或 ↑ ↓ 調整　綠框為建議角度</div>
-    <div class="ride" id="rideRow" hidden><span>目標高度 <b id="rideVal">1.3 m</b></span><span><button class="mini" id="bRideDn" aria-label="降低飛行高度">▼</button><button class="mini" id="bRideUp" aria-label="提高飛行高度">▲</button></span></div>
+    <div class="keys" data-i18n="c.keys">W / S 或 ↑ ↓ 調整　綠框為建議角度</div>
+    <div class="ride" id="rideRow" hidden><span><span data-i18n="c.ride">目標高度</span> <b id="rideVal">1.3 m</b></span><span><button class="mini" id="bRideDn" data-i18n-aria="a.rideDn" aria-label="降低飛行高度">▼</button><button class="mini" id="bRideUp" data-i18n-aria="a.rideUp" aria-label="提高飛行高度">▲</button></span></div>
   </div>
 </div>
 
 <div class="overlay" id="startOv">
   <div class="card">
-    <h1>東海岸帆船航行模擬</h1>
-    <div class="en">East Coast Sailing Simulator</div>
-    <h2>選擇任務</h2>
+    <button class="lang-btn" id="bLang" type="button">English</button>
+    <h1 data-i18n="app.title">臺灣帆船航行模擬</h1>
+    <div class="en" data-i18n="app.sub">Taiwan Sailing Simulator</div>
+    <h2 data-i18n="h.mission">選擇任務</h2>
     <div class="missions" id="missions"></div>
     <p class="desc" id="missionDesc"></p>
     <div class="meta" id="missionMeta"></div>
-    <h2>選擇船型</h2>
-    <div class="seas boats" id="boats">
-      <label><input type="radio" name="boat" value="outrigger" checked><b>邊架艇</b><span>南島語族傳統帆船・7 m・蟹爪帆</span></label>
-      <label><input type="radio" name="boat" value="foiler"><b>水翼雙體船</b><span>參考 SailGP F50・15 m・可以「飛」</span></label>
-    </div>
-    <h2>選擇海況</h2>
-    <div class="seas" id="seas">
-      <label><input type="radio" name="sea" value="calm"><b>平穩</b><span>風 5 m/s・浪 0.5 m</span></label>
-      <label><input type="radio" name="sea" value="moderate" checked><b>和風</b><span>風 7 m/s・浪 1.0 m</span></label>
-      <label><input type="radio" name="sea" value="rough"><b>大浪</b><span>風 10 m/s・浪 1.9 m</span></label>
-      <label><input type="radio" name="sea" value="storm"><b>暴風雨</b><span>風 15 m/s・浪 4 m・雷雨</span></label>
-    </div>
+    <h2 data-i18n="h.boat">選擇船型</h2>
+    <div class="seas boats" id="boats"></div>
+    <h2 data-i18n="h.opp">電腦對手</h2>
+    <div class="seas" id="opps"></div>
+    <h2 data-i18n="h.sea">選擇海況</h2>
+    <div class="seas" id="seas"></div>
     <details class="how">
-      <summary>怎麼開船</summary>
+      <summary data-i18n="how">怎麼開船</summary>
       <ul>
-        <li><b>舵</b>決定船頭方向，按住越久打得越多；船要有速度，舵才有效。</li>
-        <li><b>帆索</b>控制帆能張開多大：帆抖動就收緊，帆失速就放鬆。</li>
-        <li>船無法正對風前進，目標在上風處時要「之」字形搶風。傳統邊架艇大約只能開到離風 60° 左右。</li>
-        <li><b>水翼船</b>任何任務都能選，飛不飛得起來看當下的風和浪：船速到約 11–14 節才有足夠升力。Q / E 或 ▼▲ 調整飛行高度；浪大時飛低一點，免得水翼破水。</li>
+        <li data-i18n-html="how.1"></li>
+        <li data-i18n-html="how.2"></li>
+        <li data-i18n-html="how.3"></li>
+        <li data-i18n-html="how.4"></li>
       </ul>
     </details>
     <div class="go">
-      <button class="btn" id="bStart">揚帆出發</button>
+      <button class="btn" id="bStart" data-i18n="b.start">揚帆出發</button>
       <span class="hint" id="orientHint"></span>
     </div>
   </div>
@@ -368,14 +383,15 @@ svg.ico { width: 22px; height: 22px; display: block; }
 
 <div class="overlay" id="pauseOv" hidden>
   <div class="card">
-    <h1>選單</h1>
+    <h1 data-i18n="menu">選單</h1>
     <div class="en" id="pauseMission"></div>
     <div class="go">
-      <button class="btn" id="bResume">繼續航行</button>
-      <button class="btn ghost" id="bRestart">重新開始</button>
-      <button class="btn ghost" id="bMenu">回主選單</button>
+      <button class="btn" id="bResume" data-i18n="b.resume">繼續航行</button>
+      <button class="btn ghost" id="bRestart" data-i18n="b.restart">重新開始</button>
+      <button class="btn ghost" id="bMenu" data-i18n="b.menu">回主選單</button>
       <button class="btn ghost" id="bPerf">顯示效能資訊</button>
       <button class="btn ghost" id="bQuality">畫質：自動</button>
+      <button class="btn ghost" id="bLang2" type="button">English</button>
     </div>
   </div>
 </div>
@@ -386,10 +402,11 @@ svg.ico { width: 22px; height: 22px; display: block; }
     <div class="en" id="endEn">Arrived at Lanyu</div>
     <p id="endText"></p>
     <div class="result" id="endStats"></div>
+    <div class="ranklist" id="endRank" hidden></div>
     <div class="go">
-      <button class="btn" id="bAgain">再航一次</button>
-      <button class="btn ghost" id="bEndMenu">換個任務</button>
-      <button class="btn ghost" id="bFree">繼續自由航行</button>
+      <button class="btn" id="bAgain" data-i18n="b.again">再航一次</button>
+      <button class="btn ghost" id="bEndMenu" data-i18n="b.endMenu">換個任務</button>
+      <button class="btn ghost" id="bFree" data-i18n="b.free">繼續自由航行</button>
     </div>
   </div>
 </div>
@@ -423,23 +440,81 @@ function fbm(x, y, oct) {
 }
 function noise1(t) { return vnoise(t, 17.3); }
 
-// --- 世界：x 向東, z 向南（北 = -z），單位公尺，比例約 1:65 ---
+// --- 世界：x 向東, z 向南（北 = -z），單位公尺 ---
+// 以臺東市外海為原點，依真實經緯度換算，水平比例 1:40（1 公里 = 25 公尺）。
+// 為了在海上看得出山形，臺灣本島高度放大 5 倍、離島放大 7 倍。
+const KM = 25;
+function ll(lat, lon) { return { x: (lon - 121.15) * 102.6 * KM, z: -(lat - 22.75) * 110.9 * KM }; }
+// 臺灣本島海岸線（順時針，自富貴角起）
+const TW_LL = [[25.30, 121.54], [25.27, 121.70], [25.15, 121.77], [25.10, 121.90], [25.01, 122.00], [24.87, 121.84], [24.70, 121.82],
+  [24.59, 121.87], [24.35, 121.75], [24.10, 121.65], [23.98, 121.62], [23.70, 121.55], [23.45, 121.50], [23.10, 121.40], [22.95, 121.30],
+  [22.75, 121.17], [22.55, 121.02], [22.35, 120.90], [22.10, 120.88], [21.90, 120.85], [21.93, 120.72], [22.10, 120.70], [22.37, 120.59],
+  [22.50, 120.42], [22.62, 120.27], [22.80, 120.18], [23.00, 120.12], [23.20, 120.10], [23.38, 120.14], [23.60, 120.18], [23.80, 120.25],
+  [24.00, 120.40], [24.15, 120.47], [24.28, 120.52], [24.50, 120.68], [24.70, 120.88], [24.85, 120.95], [25.00, 121.05], [25.07, 121.12],
+  [25.12, 121.30], [25.18, 121.41], [25.25, 121.48]];
+const TW = TW_LL.map(([a, b]) => ll(a, b));
+const TW_BOX = TW.reduce((b, p) => ({ x0: Math.min(b.x0, p.x), x1: Math.max(b.x1, p.x), z0: Math.min(b.z0, p.z), z1: Math.max(b.z1, p.z) }), { x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9 });
+// 中央山脈主脊（緯度、經度、高度）：雪山、玉山一帶最高，往恆春半島逐漸降低
+const SPINE = [[25.00, 121.62, 30], [24.70, 121.45, 260], [24.38, 121.23, 470], [24.00, 121.15, 430], [23.47, 120.96, 494],
+  [23.10, 120.88, 420], [22.60, 120.75, 300], [22.15, 120.80, 150], [21.95, 120.80, 50]].map(([a, b, h]) => ({ ...ll(a, b), h }));
+// 海岸山脈（花蓮到臺東，夾在花東縱谷與太平洋之間）
+const COASTAL = [[23.98, 121.57, 60], [23.70, 121.49, 150], [23.30, 121.40, 190], [23.00, 121.28, 160], [22.82, 121.19, 80]].map(([a, b, h]) => ({ ...ll(a, b), h }));
+function isl(name, en, lat, lon, rKm, hReal, kind) { const p = ll(lat, lon); return { name, en, x: p.x, z: p.z, r: rKm * KM, h: hReal / 40 * 7, kind }; }
 const WORLD = {
-  start: { x: 0, z: 0 },
+  ll, KM, taiwan: TW,
+  start: { x: 200, z: 0 },
   islands: [
-    { name: '綠島', en: 'Green Island', x: 537, z: 154, r: 58, h: 62 },
-    { name: '蘭嶼', en: 'Lanyu', x: 640, z: 1200, r: 105, h: 128 },
-    { name: '', x: 700, z: 1335, r: 18, h: 14 } // 小蘭嶼附近礁岩
+    isl('綠島', 'Green Island', 22.66, 121.49, 2.2, 281, 'volcano'),
+    isl('蘭嶼', 'Orchid Island', 22.05, 121.55, 4.0, 548, 'volcano'),
+    isl('小蘭嶼', 'Little Orchid Island', 21.95, 121.62, 0.8, 185, 'volcano'),
+    isl('龜山島', 'Guishan Island', 24.84, 121.95, 1.3, 398, 'volcano'),
+    isl('小琉球', 'Xiaoliuqiu', 22.34, 120.37, 1.4, 87, 'mesa'),
+    isl('澎湖本島', 'Penghu', 23.57, 119.62, 5.0, 50, 'mesa'),
+    isl('白沙島', 'Baisha', 23.67, 119.57, 3.0, 30, 'mesa'),
+    isl('西嶼', 'Xiyu', 23.60, 119.49, 3.0, 50, 'mesa'),
+    isl('吉貝', 'Jibei', 23.74, 119.60, 1.2, 20, 'mesa'),
+    isl('望安', 'Wang-an', 23.37, 119.50, 2.4, 50, 'mesa'),
+    isl('七美', 'Qimei', 23.21, 119.43, 1.8, 60, 'mesa')
   ],
-  waypoints: [
-    { x: 440, z: 250, r: 42, name: '綠島西側', en: 'West of Green Island' },
-    { x: 525, z: 305, r: 42, name: '綠島南側', en: 'South of Green Island' },
-    { x: 640, z: 1062, r: 55, name: '蘭嶼', en: 'Lanyu', finish: true }
-  ]
+  waypoints: []
 };
-function coastX(z) { // 臺灣東岸海岸線 x 座標
-  return -170 + 55 * Math.sin(z / 340 + 0.6) + 28 * fbm(z / 160, 3.1, 3);
+// 地圖範圍（包含所有陸地，外加一圈海）
+WORLD.box = { x0: -4700, x1: 2700, z0: -7500, z1: 2700 };
+
+// 點到線段的距離與投影參數
+function segInfo(px, pz, a, b) {
+  const vx = b.x - a.x, vz = b.z - a.z, wx = px - a.x, wz = pz - a.z;
+  const t = clamp((wx * vx + wz * vz) / (vx * vx + vz * vz), 0, 1);
+  const dx = wx - vx * t, dz = wz - vz * t;
+  return { d: Math.sqrt(dx * dx + dz * dz), t };
 }
+// 臺灣本島的「有號距離」：陸地內為正、海上為負（公尺），海岸線再加一點不規則起伏
+function taiwanDist(x, z) {
+  const B = TW_BOX, m = 260;
+  if (x < B.x0 - m || x > B.x1 + m || z < B.z0 - m || z > B.z1 + m) return -1e4;
+  let inside = false, dmin = 1e9;
+  for (let i = 0, j = TW.length - 1; i < TW.length; j = i++) {
+    const a = TW[i], b = TW[j];
+    if (((a.z > z) !== (b.z > z)) && (x < (b.x - a.x) * (z - a.z) / (b.z - a.z) + a.x)) inside = !inside;
+    const d = segInfo(x, z, a, b).d; if (d < dmin) dmin = d;
+  }
+  return (inside ? dmin : -dmin) + fbm(x / 170, z / 170, 3) * 32 + fbm(x / 55, z / 55, 2) * 8;
+}
+// 沿一條稜線的高度：離稜線越遠越低（高斯剖面），西側比東側平緩
+function ridgeLine(pts, x, z, wWest, wEast) {
+  let best = 1e9, side = 1, h = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const s = segInfo(x, z, pts[i], pts[i + 1]);
+    if (s.d < best) {
+      best = s.d; h = lerp(pts[i].h, pts[i + 1].h, s.t);
+      const vx = pts[i + 1].x - pts[i].x, vz = pts[i + 1].z - pts[i].z;
+      side = vx * (z - pts[i].z) - vz * (x - pts[i].x) < 0 ? 1 : -1;   // 1＝稜線東側（線由北往南畫）
+    }
+  }
+  const w = side > 0 ? wEast : wWest;
+  return h * Math.exp(-(best / w) * (best / w));
+}
+function coastX(z) { return 0; }   // （舊版東岸海岸線函式，保留介面相容）
 // 脊狀多重分形：山脊尖銳、山谷圓滑，像被侵蝕過的山
 function ridged(x, z, oct) {
   let s = 0, a = 0.5, f = 1, w = 1, norm = 0;
@@ -450,29 +525,29 @@ function ridged(x, z, oct) {
   }
   return s / norm;
 }
-// 臺灣東部剖面：海岸 → 海岸山脈 → 花東縱谷 → 中央山脈
+// 臺灣本島大形：海岸 → 平原（西部寬廣）→ 山地；東部另有海岸山脈
 function taiwanBase(x, z) {
-  const din = coastX(z) - x;
-  if (din < -130) return -40;
-  if (din < 0) return Math.max(-40, din / 420 * 180 + 6);
-  const D1 = 330 + 80 * vnoise(z / 700, 1.7);
-  const H1 = 215 + 80 * vnoise(z / 900, 5.1);
-  const cliff = smooth((vnoise(z / 380, 9.3) - 0.05) * 2.2);
-  const rise = smooth(din / D1);
-  const valley = smooth((din - D1 - 260) / 320);
-  const coastal = H1 * Math.pow(rise, 0.8) * (1 - 0.82 * valley);
-  const central = 720 * smooth((din - 1000) / 1700) * (0.85 + 0.25 * vnoise(z / 1400, 2.2));
-  return 6 + 9 * smooth(din / 45) + cliff * 42 * smooth(din / 26) * (1 - rise * 0.6) + coastal + central;
+  const din = taiwanDist(x, z);
+  if (din < -170) return -40;
+  if (din < 0) return Math.max(-40, din * 0.43 + 4);
+  const r = smooth(din / 120);
+  const mountain = ridgeLine(SPINE, x, z, 880, 640) * (0.88 + 0.24 * vnoise(x / 900, z / 900));
+  const coastal = ridgeLine(COASTAL, x, z, 200, 170);
+  return 4 + Math.min(20, din * 0.012) + 7 * smooth(din / 40) + r * (mountain + coastal);
 }
 function islandBase(is, x, z) {
   const dx = x - is.x, dz = z - is.z;
   const rq = is.r * 2.85;                        // 島的最大影響半徑（2.2 × 雜訊上限 1.28），外面直接跳過
   if (dx * dx + dz * dz > rq * rq) return -40;
-  const n = fbm(dx / (is.r * 0.9) + is.x, dz / (is.r * 0.9), 4);
+  const n = fbm(dx / (is.r * 0.9) + is.x * 0.01, dz / (is.r * 0.9), 4);
   const d = Math.sqrt(dx * dx + dz * dz) / (is.r * (1 + 0.28 * n));
   if (d >= 2.2) return -40;
-  const bump = Math.pow(Math.max(0, 1 - d * d), 1.3) * is.h * (0.75 + 0.35 * (fbm(dx / 40, dz / 40 + 9, 4) * 0.5 + 0.5));
   const shelf = (1 - smooth(d)) * 10 - 9;
+  if (is.kind === 'mesa') {                      // 澎湖、小琉球：平頂台地，邊緣是玄武岩或珊瑚礁崖
+    const top = smooth((1 - d) * 5) * is.h * (0.8 + 0.3 * (fbm(dx / 60, dz / 60 + 4, 3) * 0.5 + 0.5));
+    return Math.max(top + 0.5 * smooth((1 - d) * 3), 0) + shelf;
+  }
+  const bump = Math.pow(Math.max(0, 1 - d * d), 1.3) * is.h * (0.75 + 0.35 * (fbm(dx / 40, dz / 40 + 9, 4) * 0.5 + 0.5));
   return bump + shelf;
 }
 // 物理、水深與小地圖用的地形（只有大形，海岸線與完整地形一致）
@@ -487,14 +562,14 @@ function terrainFull(x, z) {
   const tb = taiwanBase(x, z);
   if (tb > -40) {
     let t = tb;
-    const m = clamp((tb - 8) / 50, 0, 1);
+    const m = clamp((tb - 8) / 40, 0, 1);
     if (m > 0) {
       const wx = x + 70 * vnoise(x / 320, z / 320 + 7), wz = z + 70 * vnoise(x / 320 + 3, z / 320);
-      const r = ridged(wx / 480, wz / 480, 6);
-      t += (r - 0.33) * (tb - 6) * 0.8 * m;
-      t += (ridged(wx / 160, wz / 160, 4) - 0.36) * Math.min(tb - 6, 220) * 0.4 * m;  // 細密的溪谷與稜線
-      t += fbm(x / 70, z / 70, 3) * 7 * m;
-      t += (vnoise(x / 11, z / 11) * 0.5 + 0.5) * 3.2 * m * (1 - clamp((tb - 450) / 250, 0, 1));
+      const r = ridged(wx / 420, wz / 420, 6);
+      t += (r - 0.33) * (tb - 6) * 0.85 * m;
+      t += (ridged(wx / 150, wz / 150, 4) - 0.36) * Math.min(tb - 6, 200) * 0.4 * m;  // 細密的溪谷與稜線
+      t += fbm(x / 70, z / 70, 3) * 6 * m;
+      t += (vnoise(x / 11, z / 11) * 0.5 + 0.5) * 3.0 * m * (1 - clamp((tb - 350) / 200, 0, 1));
     }
     h = Math.max(h, t);
   }
@@ -503,14 +578,14 @@ function terrainFull(x, z) {
     if (b <= -40) continue;
     let t = b;
     const m = clamp(b / 8, 0, 1);
-    if (m > 0) {
+    if (m > 0 && is.kind !== 'mesa') {
       const dx = x - is.x, dz = z - is.z;
       const r = ridged(dx / 60 + is.x * 0.01, dz / 60, 5);
       t += (r - 0.38) * b * 0.75 * m;
       const cliff = smooth((vnoise(dx / 70 + 11, dz / 70) + 0.1) * 2);
       t += cliff * 16 * smooth(b / 3) * (1 - smooth((b - 18) / 30));
-      t += (vnoise(x / 9, z / 9) * 0.5 + 0.5) * 2.4 * m;
     }
+    if (m > 0) t += (vnoise(x / 9, z / 9) * 0.5 + 0.5) * (is.kind === 'mesa' ? 0.8 : 2.4) * m;
     h = Math.max(h, t);
   }
   return h;
@@ -519,19 +594,21 @@ function terrainFull(x, z) {
 // --- Gerstner 海浪 ---
 const SEA_STATES = {
   // 風速與浪高大致對應蒲福風級 3、4、5、7 級
-  calm: { label: '晴朗', en: 'Clear', hs: 0.5, wind: 5.0, time: 1020, icon: 'sun', gust: 0.18, dirVar: 1 },
-  moderate: { label: '晴時多雲', en: 'Partly cloudy', hs: 1.0, wind: 7.2, time: 780, icon: 'cloud', gust: 0.2, dirVar: 1 },
-  rough: { label: '陰有陣風', en: 'Windy, overcast', hs: 1.9, wind: 10.0, time: 660, icon: 'wind', gust: 0.22, dirVar: 1.2 },
-  storm: { label: '暴風雨', en: 'Storm', hs: 4.0, wind: 15.0, time: 600, icon: 'storm', gust: 0.32, dirVar: 1.8 }
+  calm: { label: '晴朗', en: 'Clear', hs: 0.5, wind: 5.0, time: 1320, icon: 'sun', gust: 0.18, dirVar: 1 },
+  moderate: { label: '晴時多雲', en: 'Partly cloudy', hs: 1.0, wind: 7.2, time: 1020, icon: 'cloud', gust: 0.2, dirVar: 1 },
+  rough: { label: '陰有陣風', en: 'Windy, overcast', hs: 1.9, wind: 10.0, time: 860, icon: 'wind', gust: 0.22, dirVar: 1.2 },
+  storm: { label: '暴風雨', en: 'Storm', hs: 4.0, wind: 15.0, time: 780, icon: 'storm', gust: 0.32, dirVar: 1.8 },
+  // 港灣強風：風很強但風域（風吹過的水面距離）短，浪來不及長大——SailGP 這類比賽多半在這種水域
+  harbor: { label: '港灣強風', en: 'Gusty bay', hs: 0.45, wind: 11.0, time: 660, icon: 'wind', gust: 0.26, dirVar: 1.3, Ls: 0.42 }
 };
-function makeWaves(hs, windFromDeg) {
+function makeWaves(hs, windFromDeg, lenScale) {
   const toward = (windFromDeg + 180) * D2R; // 浪往下風處傳遞
   const specs = [
     [72, 0, 0.32], [44, 22, 0.24], [29, -31, 0.17], [19, 48, 0.12], [13, -58, 0.08], [9, 80, 0.05]
   ];
   const waves = [];
   let chopBudget = 0.78;
-  const Ls = clamp(0.8 + 0.2 * hs, 0.9, 1.6);   // 風浪越大，波長越長
+  const Ls = lenScale || clamp(0.8 + 0.2 * hs, 0.9, 1.6);   // 風浪越大，波長越長；風域短的港灣是又短又碎的浪
   for (const [L0, off, w] of specs) {
     const L = L0 * Ls;
     const k = TAU / L;
@@ -735,7 +812,7 @@ function idealSheet(s) {
   const depower = clamp((Math.abs(s.heel) - 0.33) * 2.4, 0, 0.8);
   return clamp(Math.abs(s.deltaFree) - 20 * D2R + depower, BOAT.sheetMin, BOAT.sheetMax);
 }
-if (typeof module !== 'undefined') module.exports = { terrainFull, gustField, WORLD, SEA_STATES, makeWaves, waveHeight, waveDisp, terrainHeight, createBoatState, stepBoat, idealSheet, windAt, D2R, R2D, BOAT };
+if (typeof module !== 'undefined') module.exports = { ll, taiwanDist, terrainFull, gustField, WORLD, SEA_STATES, makeWaves, waveHeight, waveDisp, terrainHeight, createBoatState, stepBoat, idealSheet, windAt, D2R, R2D, BOAT };
 // 海面雅可比行列式：<1 表示水面被擠壓（浪峰），越小越容易碎浪起白沫
 function waveJacobian(waves, x, z, t) {
   let jxx = 0, jzz = 0, jxz = 0;
@@ -760,14 +837,20 @@ const FOILER = {
   sheetMin: 3 * D2R, sheetMax: 80 * D2R, rMin: 30, heelI: 90000, yawI: 60000,
   rideDefault: 1.3
 };
-function createFoilerState() {
+// 極速版：較小的水翼（阻力小、起飛速度高）、向外伸更遠的水翼與船員壓舷（扶正力矩大）、
+// 升阻比更高的帆翼、更低的風阻，以及延後空蝕的翼型——參考記錄挑戰時的配置
+const FOILER_FAST = Object.assign({}, FOILER, {
+  foilArea: 1.0, foilOut: 2.4, rightExtra: 110000, sailArea: 100, ar: 6.5, cd0: 0.03, cdA: 0.9, cavV: 29, rMin: 42, ce: 8.6
+});
+function createFoilerState(cfg) {
   const s = createBoatState();
-  Object.assign(s, { kind: 'foiler', y: -0.2, yV: 0, rake: 0.1, rideTarget: FOILER.rideDefault, board: -1, boardDown: 1,
+  Object.assign(s, { kind: 'foiler', cfg: cfg || FOILER, y: -0.2, yV: 0, rake: 0.1, rideTarget: FOILER.rideDefault, board: -1, boardDown: 1,
     vent: 0, foiling: 0, crash: 0, depth: 2, imm: [0.2, 0.2], liftFrac: 0, sheet: 20 * D2R, delta: -15 * D2R });
   return s;
 }
 function stepFoiler(s, env, input, t, dt) {
-  const B = FOILER, m = B.mass;
+  const B = s.cfg || FOILER, m = B.mass;
+  const cavV = B.cavV || 24;
   const W = windAt(env, t, s.x, s.z);
   const fx = Math.sin(s.psi), fz = -Math.cos(s.psi), rx = Math.cos(s.psi), rz = Math.sin(s.psi);
   const u = s.vx * fx + s.vz * fz, v = s.vx * rx + s.vz * rz, au = Math.abs(u);
@@ -777,7 +860,7 @@ function stepFoiler(s, env, input, t, dt) {
 
   s.sheet = clamp(s.sheet + clamp(input.sheetTarget - s.sheet, -1.4 * dt, 1.4 * dt), B.sheetMin, B.sheetMax);
   s.rudder += clamp(clamp(input.rudder, -1, 1) - s.rudder, -2.5 * dt, 2.5 * dt);
-  if (input.ride) s.rideTarget = clamp(s.rideTarget + input.ride * 0.8 * dt, 0.6, 2.0);
+  if (input.ride) s.rideTarget = clamp(s.rideTarget + input.ride * 0.8 * dt, 0.5, 2.0);
 
   // 硬帆翼：與軟帆相同的視風與迎角計算，但升阻比高得多
   const deltaFree = Math.atan2(Var, -Vaf);
@@ -793,7 +876,7 @@ function stepFoiler(s, env, input, t, dt) {
   const Lx = alpha < 0 ? -Dy : Dy, Ly = alpha < 0 ? Dx : -Dx;
   let Fx = q * (CL * Lx + CD * Dx), Fy = q * (CL * Ly + CD * Dy);
   const FySail = Fy;
-  Fx -= 0.5 * 1.225 * 2.0 * u * au;                          // 船體與人員的空氣阻力
+  Fx -= 0.5 * 1.225 * (B.cdA || 2.0) * u * au;                          // 船體與人員的空氣阻力
 
   // 哪一邊的水翼放下：永遠用下風側那片（搶風或順風換舷後要重新放板）
   const windSide = Math.sign(Var) || 1;                     // 視風吹向右舷 → 右舷是下風
@@ -828,7 +911,7 @@ function stepFoiler(s, env, input, t, dt) {
   // 水翼接近水面會失去升力；一旦破水吸入空氣（通氣）升力幾乎歸零，要沉回水下才恢復
   if (depth < 0.08) s.vent = 1; else if (depth > 0.45) s.vent = Math.max(0, s.vent - dt * 2.5);
   const surf = smooth(depth / 0.55) * (1 - s.vent) * s.boardDown;
-  const cav = 1 - 0.55 * smooth((au - 24) / 4);            // 約 48 節以上開始空蝕，升力下降
+  const cav = 1 - 0.55 * smooth((au - cavV) / 4);            // 約 48 節以上開始空蝕，升力下降
   const aoa = s.rake + s.pitch * 0.8 - s.yV / vf;
   const CLf = clamp(5.2 * aoa, -0.4, 1.0) * cav;
   const qwu = 0.5 * 1025 * B.foilArea * u * au;
@@ -837,7 +920,7 @@ function stepFoiler(s, env, input, t, dt) {
   // 水翼與支柱阻力
   const immStrut = clamp(depth, 0, B.foilDepth);
   let Df = 0.5 * 1025 * u * au * (B.foilArea * surf * (0.007 + CLf * CLf / (Math.PI * 8 * 0.85)) + 0.3 * immStrut * 0.012 + 0.35 * 0.01);
-  Df *= 1 + 1.6 * smooth((au - 24) / 4);
+  Df *= 1 + 1.6 * smooth((au - cavV) / 4);
   Fx -= Df;
   // 船身入水時的阻力（細長船身，接近船速極限時急遽增加）與浮力
   const immT = immL + immR;
@@ -877,7 +960,7 @@ function stepFoiler(s, env, input, t, dt) {
   // 橫傾：雙體船在一個船身抬離水面前幾乎不傾斜；
   // 扶正力矩上限 ≈ 重量 ×（下風水翼到重心的距離），超過就開始翻，而且越翻越快
   const arm = B.hullX + (s.foiling > 0.5 ? B.foilOut * 0.7 : 0);
-  const Kmax = m * G * arm;
+  const Kmax = m * G * arm + (B.rightExtra || 0) * (s.foiling > 0.5 ? 1 : 0.4);
   const Mheel = -FySail * (B.ce + Math.max(ride, 0) + 1.2);
   const Mright = -Math.sign(s.heel) * Kmax * Math.min(1, Math.abs(s.heel) / 0.05) * Math.cos(s.heel);
   const M = Mheel + Mright - 60000 * s.heelV;
@@ -903,14 +986,159 @@ function idealSheetFoiler(s) {
   const depower = clamp((lim - 0.75) * 1.6, 0, 0.9) + clamp((Math.abs(s.heel) - 0.05) * 5, 0, 0.6);
   return clamp(Math.abs(s.deltaFree) - 12 * D2R + depower, FOILER.sheetMin, FOILER.sheetMax);
 }
-if (typeof module !== 'undefined') Object.assign(module.exports, { FOILER, createFoilerState, stepFoiler, idealSheetFoiler });
+if (typeof module !== 'undefined') Object.assign(module.exports, { FOILER, FOILER_FAST, createFoilerState, stepFoiler, idealSheetFoiler });
 
 </script>
 <script>
 (function () {
 'use strict';
+// ---------------- 介面文字（繁體中文／English） ----------------
+// 預設依瀏覽器語言：中文環境用中文，其他用英文；選擇會記在瀏覽器裡
+const STR = {
+  zh: {
+    'app.title': '臺灣帆船航行模擬', 'app.sub': 'Taiwan Sailing Simulator',
+    'h.mission': '選擇任務', 'h.boat': '選擇船型', 'h.sea': '選擇海況', 'how': '怎麼開船',
+    'how.1': '<b>舵</b>決定船頭方向，按住越久打得越多；船要有速度，舵才有效。',
+    'how.2': '<b>帆索</b>控制帆能張開多大：帆抖動就收緊，帆失速就放鬆。',
+    'how.3': '船無法正對風前進，目標在上風處時要「之」字形搶風。傳統邊架艇大約只能開到離風 60° 左右。',
+    'how.4': '<b>水翼船</b>飛不飛得起來看當下的風和浪：船速到約 11–16 節才有足夠升力。Q / E 或 ▼▲ 調整飛行高度；浪大時飛低一點，免得水翼破水。',
+    'b.start': '揚帆出發', 'b.resume': '繼續航行', 'b.restart': '重新開始', 'b.menu': '回主選單', 'b.again': '再航一次', 'b.endMenu': '換個任務', 'b.free': '繼續自由航行',
+    'b.perfOn': '顯示效能資訊', 'b.perfOff': '隱藏效能資訊', 'b.lang': 'English', 'menu': '選單',
+    'q.auto': '畫質：自動', 'q.native': (n) => `畫質：最高（原生 ${n}×）`, 'q.x2': '畫質：固定 2×', 'q.eco': '畫質：省電（1.5×）',
+    'hud.weather': '天氣<small>Weather</small>', 'hud.wave': '浪高<small>Wave height</small>', 'hud.windDir': '風向<small>Wind direction</small>',
+    'hud.windSpd': '風速<small>Wind speed</small>', 'hud.speed': '船速<small>Boat speed</small>',
+    'hud.remain': '剩餘時間<small>Remaining time</small>', 'hud.elapsed': '航行時間<small>Elapsed time</small>',
+    'hud.twa': '航行風角<small>True wind angle</small>', 'chip.trim': '帆況', 'chip.heel': '橫傾', 'chip.ride': '水翼',
+    'c.left': '左舵', 'c.right': '右舵', 'c.rudder': '舵角', 'c.rudderKeys': 'A / D 或 ← →', 'c.sheet': '帆索 Sheet', 'c.in': '收緊', 'c.out': '放鬆',
+    'c.keys': 'W / S 或 ↑ ↓ 調整　綠框為建議角度', 'c.ride': '目標高度', 'c.auto': '自動調帆', 'cam.chase': '視角：船尾', 'cam.deck': '視角：甲板',
+    'a.menu': '選單：暫停、重新開始、回主選單', 'a.map': '點擊切換地圖範圍', 'a.left': '向左轉舵', 'a.right': '向右轉舵', 'a.sheet': '帆索角度', 'a.ideal': '建議角度',
+    'a.rideDn': '降低飛行高度', 'a.rideUp': '提高飛行高度', 'a.scene': '3D 帆船航行場景',
+    'boat.outrigger': '邊架艇', 'boat.outrigger.d': '南島語族傳統帆船・7 m・蟹爪帆',
+    'boat.foiler': '水翼雙體船', 'boat.foiler.d': '參考 SailGP F50・15 m・可以「飛」',
+    'boat.foiler2': '極速水翼船', 'boat.foiler2.d': '記錄挑戰型・更快、更敏感',
+    'sea.calm': '平穩', 'sea.moderate': '和風', 'sea.rough': '大浪', 'sea.storm': '暴風雨', 'sea.harbor': '港灣強風',
+    'sea.detail': (w, h) => `風 ${w} m/s・浪 ${h} m`, 'sea.storm.x': '・雷雨', 'sea.harbor.x': '・風域短',
+    'dir': ['北', '東北', '東', '東南', '南', '西南', '西', '西北'], 'wind.from': (zh, en) => `${zh}風 ${en}`,
+    'stbd': ' 右舷', 'port': ' 左舷', 'next': (n, d) => `下一站 ${n}・${d}`, 'followCoach': '依照上方指示操作', 'freeSail': '自由航行',
+    'trim.irons': '逆風區', 'trim.depower': '洩力中，避免翻船', 'trim.luff': '帆在抖動，收緊帆索', 'trim.stall': '帆失速，放鬆帆索',
+    'trim.pinch': '太靠近風向，往下風轉', 'trim.good': '帆形良好',
+    'ride.fly': (h) => `飛行中 ${h} m`, 'ride.takeoff': (p) => `起飛中 ${p}%`, 'ride.hull': (k) => `船身在水中・約 ${k} 節起飛`,
+    'bn.capsize': ['翻船了！', '船身傾斜太久，被風壓倒了'], 'bn.heel': ['傾斜過大，快要翻船！', '立刻放鬆帆索讓帆洩風，或把船頭轉向上風一點'],
+    'bn.aground': ['擱淺了！', '轉舵離開淺灘，讓風把船帶出去'], 'bn.crash': ['落水！', '水翼破出水面失去升力，船身砸回海面。在大浪裡把飛行高度調低一點'],
+    'bn.irons': ['船頭正對著風', '帆無法產生推力。用舵把船頭轉離風向約 60° 以上'],
+    't.start': '揚帆出發', 't.first': (n) => `前往第一站：${n}`, 't.passed': (n) => `通過${n}`, 't.nextStop': (n) => `下一站：${n}`,
+    't.done': (n) => `完成：${n}`, 't.nextStep': (n) => `下一步：${n}`, 't.tack': '搶風成功', 't.tacks': (n) => `已換舷 ${n} 次`,
+    't.free': '自由航行', 't.freeSub': '不計時，盡情探索', 'step': (i, n) => `第 ${i} / ${n} 步`,
+    'end.capsize': '翻船了', 'end.capsizeEn': 'Capsized', 'end.timeout': '時間到', 'end.timeoutEn': 'Out of time',
+    'end.capsizeText': '陣風把船壓翻了。強風時要在船身開始大幅傾斜前就放鬆帆索讓帆洩風，或把船頭稍微轉向上風減少受力。「自動調帆」也會在傾斜過大時自動放帆。',
+    'end.timeoutText': (n, km) => `距離${n}還有約 ${km} 公里。試試讓帆索貼近綠框建議角度，並避免直接頂風。`,
+    'st.time': '用時', 'st.top': '最高船速', 'st.dist': '航程（實際比例）', 'st.first': ['紀錄', '首次完成'], 'st.newRec': (s) => ['新紀錄', `快 ${s} 秒`], 'st.best': '最佳紀錄',
+    'meta.limit': (m) => `限時 ${m} 分鐘`, 'meta.course': (k) => `航程約 ${k} 公里`,
+    'h.opp': '電腦對手', 'opp.0': '無', 'opp.1': '1 艘', 'opp.3': '3 艘', 'opp.0.d': '自己練習', 'opp.1.d': '一對一', 'opp.3.d': '小船隊',
+    'chip.rank': '名次', 'rank.n': (a, b) => `${a} / ${b}`, 'res.title': '成績', 'res.you': '你', 'res.rival': (i) => `對手 ${i}`, 'res.dnf': '翻船', 'res.racing': (k) => `還差 ${k} km`, 'meta.best': (t) => `這個海況與船型的最佳紀錄 ${t}`, 'meta.none': '還沒有紀錄',
+    'orient': '手機橫向握持，畫面更寬廣', 'map.radius': (k) => `半徑 ${k} km`, 'perf.auto': ' 自動',
+    'err.three': '3D 函式庫載入失敗，請檢查網路後重新整理頁面。', 'err.webgl': '這個瀏覽器無法啟用 WebGL，請改用較新的瀏覽器。',
+    'm.lesson.name': '帆船教室', 'm.lesson.tag': '新手入門',
+    'm.lesson.desc': '一步一步學會開帆船：先讓船動起來、找出最佳帆角，再練習順風、搶風和橫風回航。每一步都有提示。',
+    'm.lesson.win': ['結業！', 'Course complete', '你已經學會調帆、順風和搶風。接下來試試繞標賽，或挑戰臺灣玉之路。'],
+    'm.race.name': '迎風繞標賽', 'm.race.tag': '計時賽',
+    'm.race.desc': '經典帆船賽航線：上風標設在正上風，要靠之字形搶風繞過去，再順風衝回終點。賽道長度依船型調整。',
+    'm.race.win': ['衝線！', 'Finished', '上風段靠搶風角度，下風段靠放帆與順浪。再跑一次，看能不能刷新紀錄。'],
+    'm.green.name': '環繞綠島', 'm.green.tag': '計時賽',
+    'm.green.desc': '順時針繞綠島一圈：從西北角出發，依序經過東北、東南、西南三顆浮標，再回到西北角。一圈會遇到迎風、橫風和順風。',
+    'm.green.win': ['環島完成', 'Island rounded', '繞島時風從各個角度吹來，每一段都要重新調帆。'],
+    'm.jade.name': '臺灣玉之路', 'm.jade.tag': '限時運送',
+    'm.jade.desc': '約三千年前，卑南文化的居民把花蓮豐田的臺灣玉渡海運往鄰近島嶼。古代的船很難逆風，航海者會等待合適的季風：趁東北季風從臺東出發，經綠島西南側，限時把玉料送到蘭嶼。',
+    'm.jade.win': ['抵達蘭嶼', 'Arrived at Orchid Island', '臺灣玉平安送達。蘭嶼、巴丹群島到呂宋出土的玉器，許多正是這樣一段段渡海帶過去的。'],
+    'm.strait.name': '黑水溝橫渡', 'm.strait.tag': '跨海航行',
+    'm.strait.desc': '臺灣海峽的澎湖水道水深流急，古時被稱為「黑水溝」。從嘉義布袋外海出發，橫渡到澎湖馬公。東北季風從右側吹來，是一段漫長的橫風航程。',
+    'm.strait.win': ['抵達澎湖', 'Arrived at Penghu', '你橫渡了黑水溝。早年的移民與商船，就是在這片海上冒險往返臺灣與澎湖。'],
+    'm.sprint.name': '橫風衝刺', 'm.sprint.tag': '極速挑戰',
+    'm.sprint.desc': '一條橫風直線賽道，風從側面吹來，是帆船最快的航向。從靜止起步，看你多快衝過終點。水翼船能在這裡飛起來，賽道也會拉長。',
+    'm.sprint.win': ['衝線！', 'Finished', '橫風時視風會隨船速往前移，船越快，帆就要收得越緊。'],
+    'm.free.name': '自由航行', 'm.free.tag': '不計時',
+    'm.free.desc': '沒有任務也沒有時間限制。從臺東外海出發，可以一路開到綠島、蘭嶼、小琉球、澎湖，或繞臺灣一圈。點小地圖可以切到全臺範圍。',
+    'l.1.t': '讓船動起來', 'l.1.x': '船頭已經擺在橫風方向。拖動右下角的帆索滑桿（或按 W / S），把白色圓鈕移到綠框上，帆吃到風船就會前進。',
+    'l.2.t': '找出最佳帆角', 'l.2.x': '把帆索放鬆到帆開始抖動，再慢慢收緊到剛好不抖。帆面上紅綠兩色的風信帶都平順往後飄，就是最有效率的角度。讓「帆況」維持「帆形良好」4 秒。',
+    'l.3.t': '轉向下風', 'l.3.x': '前往紅色浮標。把船頭轉離風向時，帆索要跟著放鬆；風從船後方吹來時，帆幾乎要整個張開。',
+    'l.4.t': '迎風搶風', 'l.4.x': '下一顆浮標在正上風，船無法直接開過去。先往一側偏離風向約 60° 前進，再把船頭轉過風、換到另一舷，走「之」字形。轉向前先保持速度，舵才轉得過去。',
+    'l.5.t': '橫風回航', 'l.5.x': '最後一段讓風從船的正側面吹來。橫風通常是最快的航向，試著把船速衝到最快，然後抵達綠色終點浮標。'
+  },
+  en: {
+    'app.title': 'Taiwan Sailing Simulator', 'app.sub': '臺灣帆船航行模擬',
+    'h.mission': 'Mission', 'h.boat': 'Boat', 'h.sea': 'Conditions', 'how': 'How to sail',
+    'how.1': 'The <b>rudder</b> steers. Hold longer for more helm. It only bites when the boat is moving.',
+    'how.2': 'The <b>sheet</b> sets how far the sail can swing out: sheet in if it flutters, ease out if it stalls.',
+    'how.3': 'No boat can sail straight into the wind. To reach a mark upwind, zigzag (tack). A traditional outrigger points only about 60° off the wind.',
+    'how.4': 'Whether a <b>foiler</b> flies depends on the wind and waves: it needs about 11–16 knots of boat speed. Q / E or ▼▲ set ride height; fly lower in waves so the foil doesn’t break the surface.',
+    'b.start': 'Set sail', 'b.resume': 'Resume', 'b.restart': 'Restart', 'b.menu': 'Main menu', 'b.again': 'Sail again', 'b.endMenu': 'Change mission', 'b.free': 'Keep sailing freely',
+    'b.perfOn': 'Show performance', 'b.perfOff': 'Hide performance', 'b.lang': '中文', 'menu': 'Menu',
+    'q.auto': 'Quality: auto', 'q.native': (n) => `Quality: max (native ${n}×)`, 'q.x2': 'Quality: fixed 2×', 'q.eco': 'Quality: battery saver (1.5×)',
+    'hud.weather': 'Weather', 'hud.wave': 'Waves', 'hud.windDir': 'Wind dir', 'hud.windSpd': 'Wind', 'hud.speed': 'Speed',
+    'hud.remain': 'Time left', 'hud.elapsed': 'Elapsed', 'hud.twa': 'True wind angle', 'chip.trim': 'Sail', 'chip.heel': 'Heel', 'chip.ride': 'Foils',
+    'c.left': 'Port', 'c.right': 'Stbd', 'c.rudder': 'Rudder', 'c.rudderKeys': 'A / D or ← →', 'c.sheet': 'Sheet', 'c.in': 'In', 'c.out': 'Out',
+    'c.keys': 'W / S or ↑ ↓ · green box = suggested', 'c.ride': 'Ride', 'c.auto': 'Auto trim', 'cam.chase': 'View: chase', 'cam.deck': 'View: deck',
+    'a.menu': 'Menu: pause, restart, main menu', 'a.map': 'Tap to change map range', 'a.left': 'Steer to port', 'a.right': 'Steer to starboard', 'a.sheet': 'Sheet angle', 'a.ideal': 'Suggested angle',
+    'a.rideDn': 'Lower ride height', 'a.rideUp': 'Raise ride height', 'a.scene': '3D sailing scene',
+    'boat.outrigger': 'Outrigger canoe', 'boat.outrigger.d': 'Austronesian tradition · 7 m · crab-claw sail',
+    'boat.foiler': 'Foiling catamaran', 'boat.foiler.d': 'Like a SailGP F50 · 15 m · it flies',
+    'boat.foiler2': 'Speed foiler', 'boat.foiler2.d': 'Record-attempt setup · faster, twitchier',
+    'sea.calm': 'Calm', 'sea.moderate': 'Moderate', 'sea.rough': 'Rough', 'sea.storm': 'Storm', 'sea.harbor': 'Gusty bay',
+    'sea.detail': (w, h) => `Wind ${w} m/s · Waves ${h} m`, 'sea.storm.x': ' · thunder', 'sea.harbor.x': ' · short fetch',
+    'dir': ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], 'wind.from': (zh, en) => `from ${en}`,
+    'stbd': ' stbd', 'port': ' port', 'next': (n, d) => `Next: ${n} · ${d}`, 'followCoach': 'Follow the coach above', 'freeSail': 'Free sail',
+    'trim.irons': 'In irons', 'trim.depower': 'Depowering to stay upright', 'trim.luff': 'Luffing – sheet in', 'trim.stall': 'Stalled – ease out',
+    'trim.pinch': 'Too close to the wind – bear away', 'trim.good': 'Well trimmed',
+    'ride.fly': (h) => `Flying ${h} m`, 'ride.takeoff': (p) => `Taking off ${p}%`, 'ride.hull': (k) => `Hulls in water · lifts off ≈${k} kn`,
+    'bn.capsize': ['Capsized!', 'The boat heeled too far for too long'], 'bn.heel': ['Heeling hard – about to capsize!', 'Ease the sheet now to spill wind, or head up a little'],
+    'bn.aground': ['Aground!', 'Steer away from the shallows and let the wind carry you off'], 'bn.crash': ['Splashdown!', 'The foil broke the surface and lost lift. Fly lower in big waves'],
+    'bn.irons': ['Head to wind', 'The sail can’t drive the boat. Steer at least 60° away from the wind'],
+    't.start': 'Set sail', 't.first': (n) => `First mark: ${n}`, 't.passed': (n) => `Passed ${n}`, 't.nextStop': (n) => `Next: ${n}`,
+    't.done': (n) => `Done: ${n}`, 't.nextStep': (n) => `Next: ${n}`, 't.tack': 'Tacked!', 't.tacks': (n) => `Tacks: ${n}`,
+    't.free': 'Free sail', 't.freeSub': 'No clock – go explore', 'step': (i, n) => `Step ${i} / ${n}`,
+    'end.capsize': 'Capsized', 'end.capsizeEn': '翻船了', 'end.timeout': 'Out of time', 'end.timeoutEn': '時間到',
+    'end.capsizeText': 'A gust knocked the boat over. In strong wind, ease the sheet before the boat heels hard, or head up a little to unload the sail. Auto trim also eases out when heel gets too large.',
+    'end.timeoutText': (n, km) => `About ${km} km short of ${n}. Keep the sheet near the green suggestion and avoid pointing straight into the wind.`,
+    'st.time': 'Time', 'st.top': 'Top speed', 'st.dist': 'Distance (real scale)', 'st.first': ['Record', 'First finish'], 'st.newRec': (s) => ['New record', `${s} s faster`], 'st.best': 'Best',
+    'meta.limit': (m) => `Time limit ${m} min`, 'meta.course': (k) => `Course about ${k} km`,
+    'h.opp': 'Opponents', 'opp.0': 'None', 'opp.1': '1 boat', 'opp.3': '3 boats', 'opp.0.d': 'Practice alone', 'opp.1.d': 'Head to head', 'opp.3.d': 'Small fleet',
+    'chip.rank': 'Place', 'rank.n': (a, b) => `${a} / ${b}`, 'res.title': 'Results', 'res.you': 'You', 'res.rival': (i) => `Rival ${i}`, 'res.dnf': 'Capsized', 'res.racing': (k) => `${k} km to go`, 'meta.best': (t) => `Best with this boat and conditions: ${t}`, 'meta.none': 'No record yet',
+    'orient': 'Turn your phone sideways for a wider view', 'map.radius': (k) => `Radius ${k} km`, 'perf.auto': ' auto',
+    'err.three': 'The 3D library failed to load. Check your connection and reload.', 'err.webgl': 'This browser can’t start WebGL. Please try a newer browser.',
+    'm.lesson.name': 'Sailing school', 'm.lesson.tag': 'Beginner',
+    'm.lesson.desc': 'Learn step by step: get moving, find the best sail trim, then practise sailing downwind, tacking upwind and reaching home. Each step comes with tips.',
+    'm.lesson.win': ['Graduated!', '結業', 'You can trim, run and tack. Try the windward race next, or take on the Jade Route.'],
+    'm.race.name': 'Windward race', 'm.race.tag': 'Time trial',
+    'm.race.desc': 'A classic race course: the windward mark sits straight upwind. Tack your way up, round it, and run back to the finish. Course length depends on the boat.',
+    'm.race.win': ['Finished!', '衝線', 'Upwind it’s all about your tacking angle; downwind, ease out and ride the waves. Go again for a better time.'],
+    'm.green.name': 'Round Green Island', 'm.green.tag': 'Time trial',
+    'm.green.desc': 'Sail clockwise around Green Island: start at the northwest corner, pass the NE, SE and SW buoys, and finish back at the northwest. You’ll sail upwind, reaching and downwind in one lap.',
+    'm.green.win': ['Island rounded', '環島完成', 'The wind hits you from every angle on the way round, so every leg needs a fresh trim.'],
+    'm.jade.name': 'The Jade Route', 'm.jade.tag': 'Timed delivery',
+    'm.jade.desc': 'About 3,000 years ago, the Peinan people carried Taiwan jade from Hualien across the sea to nearby islands. Ancient boats sailed poorly upwind, so voyagers waited for the right monsoon. Leave Taitung on the northeast monsoon, pass southwest of Green Island, and deliver the jade to Orchid Island in time.',
+    'm.jade.win': ['Arrived at Orchid Island', '抵達蘭嶼', 'The jade arrived safely. Many jade artefacts found on Orchid Island, the Batanes and Luzon travelled exactly like this, one crossing at a time.'],
+    'm.strait.name': 'Crossing the Black Ditch', 'm.strait.tag': 'Strait crossing',
+    'm.strait.desc': 'The Penghu Channel of the Taiwan Strait, deep and fast-flowing, was once called the “Black Ditch”. Sail from off Budai, Chiayi, across to Magong in Penghu: a long beam reach on the northeast monsoon.',
+    'm.strait.win': ['Arrived at Penghu', '抵達澎湖', 'You crossed the Black Ditch, the stretch of sea early settlers and traders braved between Taiwan and Penghu.'],
+    'm.sprint.name': 'Reaching sprint', 'm.sprint.tag': 'Top speed',
+    'm.sprint.desc': 'A straight course with the wind on the beam, the fastest point of sail. Start from standstill and see how fast you can cross the line. Foilers can take off here, and get a longer course.',
+    'm.sprint.win': ['Finished!', '衝線', 'On a reach the apparent wind swings forward as you speed up. The faster you go, the more you sheet in.'],
+    'm.free.name': 'Free sail', 'm.free.tag': 'No clock',
+    'm.free.desc': 'No mission, no clock. Start off Taitung and sail to Green Island, Orchid Island, Xiaoliuqiu, Penghu, or all the way around Taiwan. Tap the minimap to zoom out to the whole island.',
+    'l.1.t': 'Get moving', 'l.1.x': 'The boat is pointing across the wind. Drag the sheet slider (bottom right, or press W / S) so the white knob sits on the green box. Once the sail fills, you’ll move.',
+    'l.2.t': 'Find the best trim', 'l.2.x': 'Ease the sheet until the sail starts to flutter, then sheet in until it just stops. When the red and green telltales both stream straight back, you have the most efficient angle. Keep “Well trimmed” for 4 seconds.',
+    'l.3.t': 'Bear away', 'l.3.x': 'Head for the red buoy. As you turn away from the wind, ease the sheet. With the wind from behind, let the sail swing almost all the way out.',
+    'l.4.t': 'Tack upwind', 'l.4.x': 'The next buoy is dead upwind and you can’t sail straight at it. Sail about 60° off the wind on one side, then turn through the wind onto the other side, zigzagging up. Keep your speed before each turn so the rudder works.',
+    'l.5.t': 'Reach home', 'l.5.x': 'For the last leg, put the wind on the beam. That’s usually the fastest point of sail. Push the speed as high as you can and reach the green finish buoy.'
+  }
+};
+let lang = 'zh';
+try { lang = localStorage.getItem('sail-lang') || ((navigator.language || 'zh').toLowerCase().startsWith('zh') ? 'zh' : 'en'); } catch (e) { lang = (navigator.language || 'zh').toLowerCase().startsWith('zh') ? 'zh' : 'en'; }
+function T(k, ...a) { const s = STR[lang][k] !== undefined ? STR[lang][k] : STR.zh[k]; return typeof s === 'function' ? s(...a) : s; }
+const wpName = (w) => (lang === 'en' ? w.en : w.name);
+
 if (typeof THREE === 'undefined') {
-  document.body.insertAdjacentHTML('beforeend', '<div class="err">3D 函式庫載入失敗，請檢查網路後重新整理頁面。</div>');
+  document.body.insertAdjacentHTML('beforeend', '<div class="err">' + T('err.three') + '</div>');
   return;
 }
 const $ = (id) => document.getElementById(id);
@@ -923,7 +1151,7 @@ let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });   // 多重取樣抗鋸齒（MSAA）：Apple GPU 在晶片內做，成本很低
 } catch (e) {
-  document.body.insertAdjacentHTML('beforeend', '<div class="err">這個瀏覽器無法啟用 WebGL，請改用較新的瀏覽器。</div>');
+  document.body.insertAdjacentHTML('beforeend', '<div class="err">' + T('err.webgl') + '</div>');
   return;
 }
 // 解析度：一開始用裝置能給的（最高 2 倍），如果實際幀率掉到約 48 fps 以下才逐步降低
@@ -940,7 +1168,8 @@ const PALETTES = {
   calm:     { zen: [0.16, 0.42, 0.86], hor: [0.70, 0.83, 0.95], sun: [1.0, 0.93, 0.8], deep: [0.02, 0.17, 0.40], sss: [0.04, 0.46, 0.62], fog: 0.00036, light: 1.05, cloud: 0.64 },
   moderate: { zen: [0.20, 0.44, 0.80], hor: [0.72, 0.82, 0.92], sun: [1.0, 0.92, 0.78], deep: [0.02, 0.16, 0.37], sss: [0.05, 0.44, 0.60], fog: 0.00042, light: 1.0, cloud: 0.52 },
   rough:    { zen: [0.36, 0.44, 0.54], hor: [0.66, 0.70, 0.74], sun: [0.75, 0.74, 0.70], deep: [0.03, 0.11, 0.18], sss: [0.06, 0.26, 0.30], fog: 0.00058, light: 0.78, cloud: 0.4 },
-  storm:    { zen: [0.20, 0.23, 0.27], hor: [0.40, 0.43, 0.46], sun: [0.42, 0.42, 0.43], deep: [0.015, 0.06, 0.085], sss: [0.04, 0.15, 0.16], fog: 0.00115, light: 0.42, cloud: 0.18, rain: 1 }
+  storm:    { zen: [0.20, 0.23, 0.27], hor: [0.40, 0.43, 0.46], sun: [0.42, 0.42, 0.43], deep: [0.015, 0.06, 0.085], sss: [0.04, 0.15, 0.16], fog: 0.00115, light: 0.42, cloud: 0.18, rain: 1 },
+  harbor:   { zen: [0.17, 0.43, 0.86], hor: [0.70, 0.83, 0.95], sun: [1.0, 0.94, 0.82], deep: [0.025, 0.19, 0.38], sss: [0.05, 0.42, 0.55], fog: 0.00034, light: 1.05, cloud: 0.62 }
 };
 const U = {
   uTime: { value: 0 }, uSunDir: { value: sunDir }, uSunCol: { value: new THREE.Color() },
@@ -953,7 +1182,7 @@ const U = {
   uTrail: { value: [] }, uBoat: { value: new THREE.Vector4() },
   uShadowOff: { value: new THREE.Vector2() }, uSailSh: { value: new THREE.Vector4() },
   uGust: { value: new THREE.Vector3(0, 1, 6) }, uCloudCov: { value: 0.55 }, uCloudOff: { value: new THREE.Vector2() },
-  uHaze: { value: 0.0004 }, uLight: { value: 1 }, uHullC: { value: new THREE.Vector4(0.52, 3.65, 1, 0) }, uHullS: { value: new THREE.Vector4(2.7, 0.2, 2.45, 0) }, uBeams: { value: new THREE.Vector3(-1.35, 1.45, 2.8) }, uFloatImm: { value: new THREE.Vector3(0, 0, 0) }, uRain: { value: 0 }, uCloudTex: { value: null }, uCirrus: { value: 0.4 }, uCirrusRot: { value: new THREE.Vector2(1, 0) }, uFoamMap: { value: null }, uFoamC: { value: new THREE.Vector3(0, 0, 256) }, uFoamD: { value: new THREE.Vector2() }
+  uHaze: { value: 0.0004 }, uLight: { value: 1 }, uHullC: { value: new THREE.Vector4(0.52, 3.65, 1, 0) }, uHullS: { value: new THREE.Vector4(2.7, 0.2, 2.45, 0) }, uBeams: { value: new THREE.Vector3(-1.35, 1.45, 2.8) }, uFloatImm: { value: new THREE.Vector3(0, 0, 0) }, uRain: { value: 0 }, uStreak: { value: 0 }, uCloudTex: { value: null }, uCirrus: { value: 0.4 }, uCirrusRot: { value: new THREE.Vector2(1, 0) }, uFoamMap: { value: null }, uFoamC: { value: new THREE.Vector3(0, 0, 256) }, uFoamD: { value: new THREE.Vector2() }
 };
 for (let i = 0; i < 6; i++) { U.uW.value.push(new THREE.Vector4()); U.uW2.value.push(new THREE.Vector4()); }
 const TRAIL_N = 20;
@@ -1150,7 +1379,7 @@ const cloudTex = canvasTex(512, 256, (g, w, h) => {
 });
 
 // ---------------- Terrain ----------------
-const BOX = { x: -900, z: -900, w: 2600, h: 2700, res: 6.5 };
+const BOX = { x: WORLD.box.x0, z: WORLD.box.z0, w: WORLD.box.x1 - WORLD.box.x0, h: WORLD.box.z1 - WORLD.box.z0, res: lowPower ? 16 : 12 };
 const DW = Math.round(BOX.w / BOX.res), DH = Math.round(BOX.h / BOX.res);
 const depthData = new Uint8Array(DW * DH * 4);
 for (let j = 0; j < DH; j++) for (let i = 0; i < DW; i++) {
@@ -1265,11 +1494,91 @@ function buildTerrain(x0, z0, x1, z1, nx, nz) {
   scene.add(mesh);
   return mesh;
 }
-// 臺灣：近景（海岸山脈，高解析）＋遠景（花東縱谷與中央山脈，低解析）
-buildTerrain(-1120, -2300, -30, 2700, lowPower ? 104 : 180, lowPower ? 340 : 620);
-buildTerrain(-6200, -7000, -1080, 7500, lowPower ? 60 : 90, lowPower ? 130 : 200);
+// 臺灣本島：先建一張 24 m 的粗網格（拿來算山的陰影與環境遮蔽，跨區塊也連續），
+// 再切成 480 m 見方的區塊各自建網格：東南部航行區域用細網格，其他地方用粗網格；
+// 區塊邊緣往下垂一圈「裙邊」，遮住不同解析度交界的細縫
+function buildTaiwan() {
+  const B = { x0: -3000, z0: -7400, x1: 2500, z1: 2600 };
+  const CR = 24, CW = Math.ceil((B.x1 - B.x0) / CR) + 1, CH = Math.ceil((B.z1 - B.z0) / CR) + 1;
+  const C = new Float32Array(CW * CH);
+  for (let j = 0; j < CH; j++) for (let i = 0; i < CW; i++) C[j * CW + i] = Math.max(-14, terrainFull(B.x0 + i * CR, B.z0 + j * CR));
+  const cAt = (i, j) => C[clamp(j, 0, CH - 1) * CW + clamp(i, 0, CW - 1)];
+  const cSample = (x, z) => {
+    const fi = (x - B.x0) / CR, fj = (z - B.z0) / CR;
+    if (fi < 0 || fj < 0 || fi >= CW - 1 || fj >= CH - 1) return -40;
+    const i = Math.floor(fi), j = Math.floor(fj), u = fi - i, v = fj - j;
+    return lerp(lerp(cAt(i, j), cAt(i + 1, j), u), lerp(cAt(i, j + 1), cAt(i + 1, j + 1), u), v);
+  };
+  let cMax = 0; for (const v of C) if (v > cMax) cMax = v;
+  const sl = Math.hypot(sunDir.x, sunDir.z), sx = sunDir.x / sl, sz = sunDir.z / sl, tanE = sunDir.y / sl;
+  const sunVis = (x, z, h) => {
+    let vis = 1;
+    for (let d = 20; d < 1400; d += 18 * (1 + d / 400)) {
+      const ray = h + d * tanE; if (ray > cMax) break;
+      const th = cSample(x + sx * d, z + sz * d);
+      vis = Math.min(vis, clamp(1 - (th - ray) / (5 + d * 0.06), 0, 1));
+      if (vis <= 0) break;
+    }
+    return vis;
+  };
+  const aoAt = (x, z, h) => {
+    const a1 = (cSample(x + 24, z) + cSample(x - 24, z) + cSample(x, z + 24) + cSample(x, z - 24)) * 0.25;
+    const a2 = (cSample(x + 80, z) + cSample(x - 80, z) + cSample(x, z + 80) + cSample(x, z - 80)) * 0.25;
+    return clamp(1 - Math.max(0, a1 - h) / 24 - Math.max(0, a2 - h) / 100, 0.35, 1);
+  };
+  const CS = 480;
+  for (let cz = B.z0; cz < B.z1; cz += CS) for (let cx = B.x0; cx < B.x1; cx += CS) {
+    // 這個區塊有沒有陸地？
+    let mx = -40;
+    for (let z = cz - CR; z <= cz + CS + CR; z += CR) for (let x = cx - CR; x <= cx + CS + CR; x += CR) mx = Math.max(mx, cSample(x, z));
+    if (mx < -3) continue;
+    const fine = cx + CS > -900 && cx < 1700 && cz + CS > -2800 && cz < 2700;   // 東南部航行區域
+    const res = fine ? (lowPower ? 12 : 8) : (lowPower ? 26 : 18);
+    const n = Math.ceil(CS / res), W = n + 1, dd = CS / n;
+    // 多算一圈邊界，讓法線在區塊交界處連續
+    const E = W + 2, H = new Float32Array(E * E);
+    for (let j = 0; j < E; j++) for (let i = 0; i < E; i++) H[j * E + i] = Math.max(-14, terrainFull(cx + (i - 1) * dd, cz + (j - 1) * dd));
+    const hAt = (i, j) => H[(j + 1) * E + (i + 1)];
+    const nV = W * W + 4 * W;
+    const pos = new Float32Array(nV * 3), nrm = new Float32Array(nV * 3), shade = new Float32Array(nV * 2);
+    const put = (k, x, y, z, nx, ny, nz, vis, ao) => { pos.set([x, y, z], k * 3); nrm.set([nx, ny, nz], k * 3); shade[k * 2] = vis; shade[k * 2 + 1] = ao; };
+    for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) {
+      const x = cx + i * dd, z = cz + j * dd, h = hAt(i, j);
+      const gx = (hAt(i + 1, j) - hAt(i - 1, j)) / (2 * dd), gz = (hAt(i, j + 1) - hAt(i, j - 1)) / (2 * dd), il = 1 / Math.hypot(gx, 1, gz);
+      put(j * W + i, x, h, z, -gx * il, il, -gz * il, h > -3 ? sunVis(x, z, h) : 1, aoAt(x, z, h));
+    }
+    const idx = [];
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const a = j * W + i, b = a + 1, c = a + W, d = c + 1;
+      if (pos[a * 3 + 1] < -12 && pos[b * 3 + 1] < -12 && pos[c * 3 + 1] < -12 && pos[d * 3 + 1] < -12) continue;
+      idx.push(a, c, b, b, c, d);
+    }
+    if (!idx.length) continue;
+    // 裙邊：四條邊各複製一排、往下 30 m
+    const edges = [[...Array(W).keys()].map((i) => i), [...Array(W).keys()].map((i) => (W - 1) * W + i), [...Array(W).keys()].map((j) => j * W), [...Array(W).keys()].map((j) => j * W + W - 1)];
+    let k = W * W;
+    edges.forEach((e, ei) => {
+      const base = k;
+      for (const v of e) { put(k, pos[v * 3], pos[v * 3 + 1] - 30, pos[v * 3 + 2], nrm[v * 3], nrm[v * 3 + 1], nrm[v * 3 + 2], shade[v * 2], shade[v * 2 + 1]); k++; }
+      for (let q = 0; q < e.length - 1; q++) {
+        if (pos[e[q] * 3 + 1] < -12 && pos[e[q + 1] * 3 + 1] < -12) continue;
+        idx.push(e[q], e[q + 1], base + q, e[q + 1], base + q + 1, base + q);
+      }
+    });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+    geo.setAttribute('aShade', new THREE.BufferAttribute(shade, 2));
+    geo.setIndex(nV > 65535 ? new THREE.Uint32BufferAttribute(idx, 1) : new THREE.Uint16BufferAttribute(idx, 1));
+    const mesh = new THREE.Mesh(geo, terrainMat);
+    mat_side_fix(mesh);
+    scene.add(mesh);
+  }
+}
+function mat_side_fix(mesh) { mesh.material.side = THREE.DoubleSide; }   // 裙邊兩面都要畫
+buildTaiwan();
 for (const is of WORLD.islands) {
-  const s = is.r * 2.3, n = is.r > 60 ? (lowPower ? 90 : 140) : is.r > 30 ? (lowPower ? 70 : 110) : 30;
+  const s = is.r * 2.3, n = clamp(Math.round(s * 2 / (lowPower ? 5 : 3.5)), 24, lowPower ? 110 : 160);
   buildTerrain(is.x - s, is.z - s, is.x + s, is.z + s, n, n);
 }
 
@@ -1380,7 +1689,7 @@ uniform float uTime; uniform vec3 uCamPos; uniform vec3 uDeep; uniform vec3 uSss
 uniform float uChop; uniform float uWindAng; uniform sampler2D uDepth; uniform vec4 uBox;
 uniform sampler2D uNormTex; uniform sampler2D uFoamTex; uniform float uFoamJ;
 uniform vec4 uTrail[${TRAIL_N}]; uniform vec4 uBoat; uniform vec2 uShadowOff; uniform vec4 uSailSh;
-uniform vec3 uGust; uniform vec3 uFloatImm; uniform float uRain; uniform float uLight; uniform vec4 uHullC; uniform vec4 uHullS; uniform vec3 uBeams;
+uniform vec3 uGust; uniform vec3 uFloatImm; uniform float uRain; uniform float uStreak; uniform float uLight; uniform vec4 uHullC; uniform vec4 uHullS; uniform vec3 uBeams;
 uniform sampler2D uFoamMap; uniform vec3 uFoamC; uniform vec2 uFoamD;
 varying vec3 vPos; varying vec3 vN; varying float vJac; varying float vH; varying vec2 vBase;
 float gustF(vec2 p) {
@@ -1411,11 +1720,13 @@ void main() {
          + ripple(vPos.xz, d2, e2, 4.7, 0.7, uTime) * 0.045;
   if (near > 0.0) g += ripple(vPos.xz, d3, e3, 1.7, 0.45, uTime) * 0.035 * near;   // 最細的一層只在近處取樣
   float gs = gustF(vPos.xz);
-  float rs = (0.55 + 0.45 * uChop) * mix(0.55, 1.0, 1.0 - smoothstep(200.0, 1400.0, dist)) * (0.62 + 0.6 * (gs * 0.5 + 0.5));
+  float rs = (0.55 + 0.45 * uChop) * mix(0.55, 1.0, 1.0 - smoothstep(200.0, 1400.0, dist) * (1.0 - 0.4 * uStreak)) * (0.62 + 0.6 * (gs * 0.5 + 0.5));
+  rs *= mix(1.0, 0.6, smoothstep(40.0, 300.0, dist) * uStreak);   // 強風時遠處波紋太密會閃爍，適度收斂
   if (uRain > 0.0) {
-    // 雨點打在海面：細碎、快速變化的小波紋
-    vec2 rp = vPos.xz * 3.2 + vec2(uTime * 7.0, -uTime * 5.0);
-    g += (vec2(vn(rp), vn(rp + 31.7)) - 0.5) * 0.22 * uRain * near;
+    // 大雨會壓平海面上最細的波紋，只留下雨點打出的小坑：近處加一點細碎擾動，遠處不加（否則會變成雜訊般的閃點）
+    float rnear = 1.0 - smoothstep(12.0, 55.0, dist);
+    vec2 rp = vPos.xz * 2.4 + vec2(uTime * 3.0, -uTime * 2.0);
+    g = g * (1.0 - 0.35 * uRain) + (vec2(vn(rp), vn(rp + 31.7)) - 0.5) * 0.07 * uRain * rnear;
   }
   N = normalize(N + vec3(-g.x, 0.0, -g.y) * rs);
 
@@ -1474,12 +1785,17 @@ void main() {
   // 船附近用「泡沫累積圖」：航跡、船身浪花、碎浪白沫會殘留、擴散再慢慢消失；遠處才用即時的碎浪判斷
   vec2 fuv = (vBase - uFoamD - uFoamC.xy + g * 6.0) / uFoamC.z + 0.5;   // 泡沫隨表層流漂移，並被細波紋輕微扭動
   float inside = smoothstep(0.5, 0.43, max(abs(fuv.x - 0.5), abs(fuv.y - 0.5)));
-  float mapF = 0.0;
-  if (inside > 0.0) { vec2 fm = texture2D(uFoamMap, fuv).rg; mapF = max(fm.r, fm.g) * inside; }
-  float cap = smoothstep(uFoamJ + 0.03, uFoamJ - 0.09, vJac) * smoothstep(-0.1, 0.35, vH) * 0.58 * (1.0 - inside);
+  float capMap = 0.0, wakeMap = 0.0;
+  if (inside > 0.0) { vec2 fm = texture2D(uFoamMap, fuv).rg; wakeMap = fm.r * inside; capMap = fm.g * inside; }
+  float cap = max(capMap, smoothstep(uFoamJ + 0.025, uFoamJ - 0.07, vJac) * smoothstep(-0.1, 0.35, vH) * 0.58 * (1.0 - inside));
   float shore = smoothstep(2.6, 0.2, depth + (ft - 0.5) * 2.4 - 0.35 * sin(uTime * 1.2 + (vPos.x + vPos.z) * 0.06));
-  float foamAmt = clamp(max(max(cap, shore), mapF), 0.0, 1.0);
-  float foam = smoothstep(1.0 - foamAmt * 0.85, 1.12 - foamAmt * 0.85, ft) * (0.25 + 0.7 * foamAmt);
+  float wakeAmt = clamp(max(shore, wakeMap), 0.0, 1.0);
+  // 碎浪白沫的紋理：強風時沿風向拉長成條紋（蒲福 7 級以上的典型海面），並且比較破碎
+  vec2 sq = vec2(dot(vPos.xz, d1) * mix(1.0, 0.18, uStreak), dot(vPos.xz, e1));
+  float ftc = mix(ft, texture2D(uFoamTex, sq / 6.0 + vec2(uTime * 0.05, 0.0)).r * 0.65 + texture2D(uFoamTex, sq / 2.2).r * 0.35, uStreak);
+  float foamW = smoothstep(1.0 - wakeAmt * 0.85, 1.12 - wakeAmt * 0.85, ft) * (0.25 + 0.7 * wakeAmt);
+  float foamC = smoothstep(1.0 - cap * 0.78, 1.16 - cap * 0.78, ftc) * (0.2 + 0.62 * cap);
+  float foam = max(foamW, foamC);
   foam *= 1.0 - smoothstep(600.0, 1600.0, dist) * 0.7;
   vec3 foamCol = vec3(0.93, 0.96, 0.98) * (0.58 + 0.42 * facing * lit) + skyCol(vec3(0.0, 1.0, 0.0)) * 0.12;
   col = mix(col, foamCol, clamp(foam, 0.0, 1.0));
@@ -1639,7 +1955,7 @@ const glareTex = canvasTex(256, 256, (g, w, h) => {
 });
 const glare = new THREE.Sprite(new THREE.SpriteMaterial({ map: glareTex, transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }));
 glare.scale.set(5200, 5200, 1); glare.renderOrder = 60; scene.add(glare);
-const GLARE = { calm: 0.8, moderate: 0.7, rough: 0.3, storm: 0 };
+const GLARE = { calm: 0.8, moderate: 0.7, rough: 0.3, storm: 0, harbor: 0.8 };
 // 在 CPU 讀同一張雲貼圖：算太陽在某點上空是不是被雲擋住（和著色器裡的雲影公式相同）
 function cloudShadeCPU(x, z) {
   const tex = U.uCloudTex.value; if (!tex) return 0;
@@ -2078,20 +2394,24 @@ const KINDS = {
     cam: 32, camH: 4.5, deck: [0, 1.9, 3.4], shadow: 17, heelWarn: 0.3, luff: 5, stall: 22,
     hullC: [0.001, 0.001, 0], hullS: [FOILER.hullX, 0.4, 7.3], beams: [-2.6, 3.4, FOILER.hullX], stern: 7 }
 };
+KINDS.foiler2 = Object.assign({}, KINDS.foiler, { create: () => createFoilerState(FOILER_FAST), cam: 34 });
 let boatKind = 'outrigger';
+const isFoil = () => boatKind !== 'outrigger';
 const K = () => KINDS[boatKind];
 function setBoatKind(kind) {
   boatKind = kind;
   const k = K();
-  outriggerBoat.visible = kind === 'outrigger'; foilerBoat.visible = kind === 'foiler';
+  outriggerBoat.visible = kind === 'outrigger'; foilerBoat.visible = kind !== 'outrigger';
+  // 極速版換上碳纖黑船身與橘色線條
+  hullPaint.color.set(kind === 'foiler2' ? 0x23282e : 0xe9eef0); jadePaint.color.set(kind === 'foiler2' ? 0xf07a2a : 0x1f8a5c);
   boat = kind === 'outrigger' ? outriggerBoat : foilerBoat;
   U.uHullC.value.set(k.hullC[0], k.hullC[1], k.hullC[2], 0);
   U.uHullS.value.set(k.hullS[0], k.hullS[1], k.hullS[2], 0);
   U.uBeams.value.set(k.beams[0], k.beams[1], k.beams[2]);
-  const sc = sunLight.shadow.camera; sc.left = sc.bottom = -k.shadow; sc.right = sc.top = k.shadow; sc.far = kind === 'foiler' ? 160 : 120; sc.updateProjectionMatrix();
+  const sc = sunLight.shadow.camera; sc.left = sc.bottom = -k.shadow; sc.right = sc.top = k.shadow; sc.far = kind !== 'outrigger' ? 160 : 120; sc.updateProjectionMatrix();
   camDist = k.cam;
-  $('rideRow').hidden = kind !== 'foiler';
-  $('cRide').hidden = kind !== 'foiler';
+  $('rideRow').hidden = kind === 'outrigger';
+  $('cRide').hidden = kind === 'outrigger';
 }
 
 // ---------------- Game state ----------------
@@ -2100,6 +2420,7 @@ let env = null, st = null;
 let simT = 0, acc = 0;
 let mode = 'title'; // title | play | paused | end | free
 let elapsed = 0, timeLimit = 600, wpIndex = 0, distSailed = 0, maxSpeed = 0;
+let lastBanner = '';
 let missionKey = 'jade', mission = null, wps = [], lesson = null, lastRecord = null;
 let rudCmd = 0;
 const sailPath = []; let trackT = 0;   // 小地圖上的航行軌跡
@@ -2115,7 +2436,7 @@ function applyPalette(key) {
   scene.fog.color.setRGB(P.hor[0] * 0.96, P.hor[1] * 0.97, P.hor[2]); scene.fog.density = P.fog;
   sunLight.intensity = P.light; hemi.intensity = 0.5 + P.light * 0.15;
   U.uLight.value = P.light; U.uCloudCov.value = P.cloud;
-  U.uCirrus.value = { calm: 0.75, moderate: 0.55, rough: 0.25, storm: 0 }[key];
+  U.uCirrus.value = { calm: 0.75, moderate: 0.55, rough: 0.25, storm: 0, harbor: 0.7 }[key];
   U.uCirrusRot.value.set(Math.cos(42 * D2R), Math.sin(42 * D2R));
   const cg = { rough: 0.72, storm: 0.42 }[key] || 1;
   for (const c of clouds.children) { c.material.color.setScalar(cg); c.material.opacity = key === 'storm' ? 1 : 0.85; }
@@ -2126,13 +2447,14 @@ function applyPalette(key) {
 function setupSea(key) {
   seaKey = key;
   const S = SEA_STATES[key];
-  env = { windBase: 42, windSpeed: S.wind, hs: S.hs, gustAmp: S.gust, dirVar: S.dirVar, waves: makeWaves(S.hs, 42) };
+  env = { windBase: 42, windSpeed: S.wind, hs: S.hs, gustAmp: S.gust, dirVar: S.dirVar, waves: makeWaves(S.hs, 42, S.Ls) };
   env.waves.forEach((w, i) => {
     U.uW.value[i].set(w.dx, w.dz, w.k, w.a);
     U.uW2.value[i].set(w.c, w.q, w.phase, w.L);
   });
-  U.uChop.value = Math.min(2.6, 0.6 + S.hs * 0.8);
-  U.uFoamJ.value = { calm: 0.9, moderate: 0.835, rough: 0.77, storm: 0.76 }[key];
+  U.uChop.value = clamp(0.35 + S.wind * 0.11, 0.8, 1.9);   // 細碎波紋主要由當下的風吹出來（和浪高無關）
+  U.uFoamJ.value = { calm: 0.9, moderate: 0.835, rough: 0.78, storm: 0.775, harbor: 0.84 }[key];
+  U.uStreak.value = smooth((S.wind - 8) / 6);   // 風越強，白沫越被吹成順風的條紋
   U.uGust.value.set(-Math.sin(42 * D2R), Math.cos(42 * D2R), S.wind * 0.9);
   applyPalette(key);
 }
@@ -2140,7 +2462,7 @@ function resetBoat(start) {
   st = K().create();
   if (start) { st.x = start.x; st.z = start.z; st.psi = ((start.psi % 360) + 360) % 360 * D2R; }
   st.wind = windAt(env, simT);
-  if (boatKind === 'foiler') { st.sheet = 60 * D2R; st.delta = -55 * D2R; }   // 水翼船起步先放開帆翼，免得強風一來就翻
+  if (isFoil()) { st.sheet = 60 * D2R; st.delta = -55 * D2R; }   // 水翼船起步先放開帆翼，免得強風一來就翻
   sheetTarget = st.sheet; rudCmd = 0;
   wpIndex = 0; elapsed = 0; distSailed = 0; maxSpeed = 0;
   for (const p of parts) { p.life = 0; p.y = -999; }
@@ -2149,7 +2471,7 @@ function resetBoat(start) {
   camYaw = -st.psi; updateMarkers();
 }
 setupSea('moderate');
-resetBoat({ x: 0, z: 0, psi: 118 });
+resetBoat({ x: 200, z: 0, psi: 118 });
 
 function updateMarkers() {
   markers.forEach((m, i) => {
@@ -2202,7 +2524,7 @@ track.addEventListener('keydown', (e) => {
 
 function toggleCam() {
   camMode = camMode === 'chase' ? 'deck' : 'chase';
-  $('bCam').textContent = camMode === 'chase' ? '視角：船尾' : '視角：甲板';
+  $('bCam').textContent = T(camMode === 'chase' ? 'cam.chase' : 'cam.deck');
   orbitYaw = 0; orbitPitch = 0;
 }
 function toggleAuto(force) {
@@ -2210,7 +2532,7 @@ function toggleAuto(force) {
   $('bAuto').setAttribute('aria-pressed', String(autoTrim));
 }
 function togglePause() {
-  if (mode === 'play') { mode = 'paused'; $('pauseOv').hidden = false; $('pauseMission').textContent = mission ? mission.name : ''; }
+  if (mode === 'play') { mode = 'paused'; $('pauseOv').hidden = false; $('pauseMission').textContent = mission ? MT(missionKey, 'name') : ''; }
   else if (mode === 'paused') { mode = 'play'; $('pauseOv').hidden = true; }
 }
 $('bCam').addEventListener('click', toggleCam);
@@ -2255,9 +2577,8 @@ function initAudio() {
 }
 
 // ---------------- HUD helpers ----------------
-const DIRS = ['北', '東北', '東', '東南', '南', '西南', '西', '西北'];
 const DIRS_EN = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-function dirName(deg) { const i = Math.round((((deg % 360) + 360) % 360) / 45) % 8; return [DIRS[i], DIRS_EN[i]]; }
+function dirName(deg) { const i = Math.round((((deg % 360) + 360) % 360) / 45) % 8; return [STR.zh.dir[i], DIRS_EN[i]]; }
 function fmtTime(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
 const WEATHER_ICON = {
   sun: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#ffd36b" stroke-width="2"><circle cx="12" cy="12" r="4.5" fill="#ffd36b"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
@@ -2283,7 +2604,7 @@ const landImg = document.createElement('canvas'); landImg.width = DW; landImg.he
   lc.putImageData(id, 0, 0);
 }
 let mapRange = 520;
-map.addEventListener('click', () => { mapRange = mapRange < 1000 ? 1500 : 520; });
+map.addEventListener('click', () => { mapRange = mapRange < 1000 ? 1600 : mapRange < 3000 ? 5200 : 520; });   // 近／中／全臺三段
 function drawMap() {
   const W = map.width, C = W / 2, R = W * 0.36;
   const g = mctx; g.clearRect(0, 0, W, W);
@@ -2305,15 +2626,10 @@ function drawMap() {
   const sc = R / mapRange;
   g.rotate(-psi); g.scale(sc, sc); g.translate(-st.x, -st.z);
   g.imageSmoothingEnabled = true;
-  // Taiwan coast polygon (covers land outside the raster box)
-  g.fillStyle = 'rgb(214,222,206)';
-  g.beginPath(); g.moveTo(-6000, -4000);
-  for (let z = -4000; z <= 4000; z += 60) g.lineTo(coastX(z) + 6, z);
-  g.lineTo(-6000, 4000); g.closePath(); g.fill();
   g.drawImage(landImg, BOX.x, BOX.z, BOX.w, BOX.h);
   // 航行軌跡：依當時船速分段上色（藍＝慢、黃紅＝快）
   if (sailPath.length > 1) {
-    const vmax = boatKind === 'foiler' ? 18 : 4.5, lim = (mapRange * 1.6) ** 2;
+    const vmax = isFoil() ? (boatKind === 'foiler2' ? 25 : 18) : 4.5, lim = (mapRange * 1.6) ** 2;
     g.lineWidth = 7 / sc; g.lineCap = 'round'; g.lineJoin = 'round'; g.globalAlpha = 0.9;
     const bins = TRACK_COLS.map(() => new Path2D());
     for (let i = 1; i <= sailPath.length; i++) {
@@ -2331,6 +2647,10 @@ function drawMap() {
   if (rest.length) {
     g.setLineDash([22 / sc * 0.5, 16 / sc * 0.5]); g.lineWidth = 5 / sc; g.strokeStyle = '#e0463c';
     g.beginPath(); g.moveTo(st.x, st.z); for (const w of rest) g.lineTo(w.x, w.z); g.stroke(); g.setLineDash([]);
+  }
+  for (const r of rivals) {   // 對手的位置
+    g.fillStyle = '#' + r.color.toString(16).padStart(6, '0'); g.strokeStyle = '#fff'; g.lineWidth = 2 / sc;
+    g.beginPath(); g.arc(r.s.x, r.s.z, 9 / sc, 0, TAU); g.fill(); g.stroke();
   }
   wps.forEach((w, i) => {
     g.beginPath(); g.arc(w.x, w.z, Math.max(w.r, 9 / sc), 0, TAU);
@@ -2358,7 +2678,7 @@ function drawMap() {
   g.restore();
   // range label
   g.fillStyle = 'rgba(40,52,66,.8)'; g.font = '500 17px "Noto Sans TC", sans-serif'; g.textAlign = 'center';
-  g.fillText('半徑 ' + (mapRange * 65 / 1000).toFixed(0) + ' km', C, C + R + 22);
+  g.fillText(T('map.radius', (mapRange / WORLD.KM).toFixed(0)), C, C + R + 22);
 }
 
 // ---------------- Sail cloth animation ----------------
@@ -2471,6 +2791,116 @@ function rideButton(el, dir) {
 }
 rideButton($('bRideDn'), -1); rideButton($('bRideUp'), 1);
 
+// ---------------- Computer opponents ----------------
+// 電腦對手和玩家用同一套物理（同一種船、同一個風場與浪），只是由自動駕駛來掌舵與調帆：
+// 目標在上風就沿最佳迎風角走到「layline」再換舷，目標在正下風就走寬角度順風；
+// 每艘船的技術略有不同（迎風角、調帆誤差、反應速度），所以不會每次都同一艘贏
+sailGroup.name = 'sailGroup'; pennant.name = 'pennant'; oar.name = 'oar'; wingGroup.name = 'wingGroup'; fPennant.name = 'fPennant';
+boards.forEach((b) => { b.g.name = 'board' + b.side; });
+const RIVAL_COLORS = [0xe0463c, 0x3f7fe0, 0xf2b33d, 0x9a5ce0];
+let rivals = [];
+function clearRivals() { for (const r of rivals) scene.remove(r.g); rivals = []; }
+function rivalModel(kind, color) {
+  const g = (kind === 'outrigger' ? outriggerBoat : foilerBoat).clone(true);
+  g.visible = true;
+  const tint = new THREE.Color(color).lerp(new THREE.Color(0xffffff), 0.35);
+  g.traverse((o) => {
+    if (!o.isMesh && !o.isLine) return;
+    if (o.geometry === ttGeo || o.geometry === sheetGeo || crew.some((c) => c.children.includes(o))) { o.visible = false; return; }
+    if (o.geometry === sailGeo || o.geometry === wingGeo) { o.material = o.material.clone(); o.material.color.copy(tint); }   // 每艘船的帆染上自己的顏色
+    if (o.geometry === fHullGeo) { o.material = o.material.clone(); o.material.color.set(color); }
+  });
+  scene.add(g);
+  return g;
+}
+function spawnRivals(n, start) {
+  clearRivals();
+  if (!n || missionKey === 'lesson' || missionKey === 'free') return;
+  const len = isFoil() ? 16 : 8;
+  const ux = Math.cos(start.psi * D2R), uz = Math.sin(start.psi * D2R);   // 起點橫向排開
+  for (let i = 0; i < n; i++) {
+    const side = i % 2 ? 1 : -1, k = Math.floor(i / 2) + 1;
+    let x = start.x + ux * side * k * len * 2.2, z = start.z + uz * side * k * len * 2.2;
+    if (terrainHeight(x, z) > -6) { x = start.x - ux * side * k * len * 2.2; z = start.z - uz * side * k * len * 2.2; }
+    const s = K().create();
+    s.x = x; s.z = z; s.psi = st.psi; s.wind = windAt(env, simT, x, z);
+    if (isFoil()) { s.sheet = 60 * D2R; s.delta = -55 * D2R; }
+    const skill = 0.86 + 0.14 * ((i * 0.618 + 0.3) % 1);
+    rivals.push({ s, kind: boatKind, g: rivalModel(boatKind, RIVAL_COLORS[i % 4]), color: RIVAL_COLORS[i % 4], wp: 0, done: false, time: 0, dnf: false,
+      skill, tack: 0, sheetErr: (Math.random() - 0.5) * 0.12 * (1 - skill) * 6, name: i, lastUp: false, tackT: 0 });
+  }
+}
+function rivalStep(r, dt) {
+  const s = r.s, foil = r.kind !== 'outrigger', step = foil ? stepFoiler : stepBoat, ideal = foil ? idealSheetFoiler : idealSheet;
+  let rud = 0, sheetT = s.sheet;
+  if (!r.done && wps.length) {
+    const W = windAt(env, simT, s.x, s.z), tg = wps[Math.min(r.wp, wps.length - 1)];
+    const brg = Math.atan2(tg.x - s.x, -(tg.z - s.z)) * R2D;
+    const rel = ((brg - W.dir + 540) % 360) - 180;                     // 目標相對於風來向的角度
+    const upA = (foil ? 46 : 60) + (1 - r.skill) * 25, downA = foil ? 145 : 170;
+    let head = brg;
+    r.tackT += dt;
+    if (Math.abs(rel) < upA + (r.lastUp ? 3 : 0)) {                     // 目標在上風：走迎風角，到 layline 才換舷
+      if (!r.tack) r.tack = Math.sign(wrapPi(s.psi - W.dir * D2R)) || 1;   // 先沿目前這一舷走，不要一開始就硬轉過風
+      const ahead = terrainHeight(s.x + Math.sin((W.dir + upA * r.tack) * D2R) * 90, s.z - Math.cos((W.dir + upA * r.tack) * D2R) * 90);
+      if (ahead > -6 && r.tackT > 6) { r.tack = -r.tack; r.tackT = 0; }   // 前面是陸地就提早換舷
+      head = W.dir + upA * r.tack; r.lastUp = true;
+    } else if (Math.abs(rel) > downA) {                                 // 目標在正下風：走寬角度順風、交替
+      if (!r.tack) r.tack = Math.sign(rel) || 1;
+      head = W.dir + downA * r.tack; r.lastUp = false;
+    } else { r.tack = 0; r.lastUp = false; }
+    const err = Math.atan2(Math.sin(head * D2R - s.psi), Math.cos(head * D2R - s.psi));
+    rud = clamp(err * (2.2 + r.skill) - s.r * 2, -1, 1);
+    sheetT = ideal(s) + r.sheetErr;
+    if (Math.hypot(tg.x - s.x, tg.z - s.z) < tg.r) {
+      if (tg.finish) { r.done = true; r.time = elapsed; } else r.wp++;
+    }
+  } else sheetT = (foil ? FOILER : BOAT).sheetMax;                      // 完賽後放帆慢下來
+  step(s, env, { rudder: rud, sheetTarget: sheetT, ride: 0 }, simT, dt);
+  if (s.overheel > 0.8) { s.capsized = true; r.dnf = true; r.done = true; }
+  // 與玩家、其他對手的碰撞：兩船重疊時互相推開並吸收一部分速度
+  const minD = foil ? 15 : 7.5;
+  for (const o of [st, ...rivals.map((q) => q.s)]) {
+    if (o === s) continue;
+    const dx = s.x - o.x, dz = s.z - o.z, d = Math.hypot(dx, dz);
+    if (d > 0.01 && d < minD) {
+      const push = (minD - d) * 0.5, nx = dx / d, nz = dz / d;
+      s.x += nx * push; s.z += nz * push; o.x -= nx * push; o.z -= nz * push;
+      const rv = (s.vx - o.vx) * nx + (s.vz - o.vz) * nz;
+      if (rv < 0) { s.vx -= nx * rv * 0.6; s.vz -= nz * rv * 0.6; o.vx += nx * rv * 0.6; o.vz += nz * rv * 0.6; }
+    }
+  }
+}
+function rivalVisuals(dt) {
+  for (const r of rivals) {
+    const s = r.s;
+    r.g.position.set(s.x, s.y + 0.02, s.z);
+    r.g.rotation.set(s.pitch, -s.psi, s.roll + s.heel);
+    if (r.kind === 'outrigger') {
+      r.g.getObjectByName('sailGroup').rotation.y = s.delta;
+      r.g.getObjectByName('pennant').rotation.y = s.deltaFree;
+      r.g.getObjectByName('oar').rotation.y = s.rudder * 0.5;
+    } else {
+      r.g.getObjectByName('wingGroup').rotation.y = s.delta;
+      r.g.getObjectByName('fPennant').rotation.y = s.deltaFree;
+      for (const sd of [-1, 1]) { const b = r.g.getObjectByName('board' + sd); if (b) b.position.y = (sd === s.board ? 1 - s.boardDown : 1) * (FOILER.foilDepth + 0.3); }
+    }
+  }
+}
+// 名次：已完賽的依完賽時間，其他的依「通過幾個標」與離下一個標的距離
+function standings() {
+  const prog = (s, wp, done, time, dnf) => {
+    if (dnf) return -1e9;
+    if (done) return 1e9 - time;
+    const t = wps[Math.min(wp, wps.length - 1)];
+    return wp * 1e6 - Math.hypot(t.x - s.x, t.z - s.z);
+  };
+  const list = [{ me: true, p: prog(st, wpIndex, mode === 'end' && finishedOk, elapsed, false), done: mode === 'end' && finishedOk, time: elapsed, s: st, wp: wpIndex },
+    ...rivals.map((r, i) => ({ me: false, i, p: prog(r.s, r.wp, r.done && !r.dnf, r.time, r.dnf), done: r.done && !r.dnf, dnf: r.dnf, time: r.time, s: r.s, wp: r.wp, color: r.color }))];
+  return list.sort((a, b) => b.p - a.p);
+}
+let finishedOk = false;
+
 // ---------------- Main loop ----------------
 const clock = new THREE.Clock();
 let hudT = 0;
@@ -2495,7 +2925,7 @@ function perfTick(raw) {
   pfAcc += raw; pfN++; pfT += raw;
   if (pfT > 0.5) {
     const ms = pfAcc / pfN * 1000;
-    $('perf').innerHTML = `${(1000 / ms).toFixed(0)} fps・${ms.toFixed(1)} ms<br>×${dpr.toFixed(2)}${qualityMode === 'auto' ? ' 自動' : ''}・${renderer.domElement.width}×${renderer.domElement.height}`;
+    $('perf').innerHTML = `${(1000 / ms).toFixed(0)} fps・${ms.toFixed(1)} ms<br>×${dpr.toFixed(2)}${qualityMode === 'auto' ? T('perf.auto') : ''}・${renderer.domElement.width}×${renderer.domElement.height}`;
     pfAcc = 0; pfN = 0; pfT = 0;
   }
 }
@@ -2524,7 +2954,7 @@ function applyQuality(q) {
   else if (q === 'eco') setDpr(Math.min(DPR_NATIVE, 1.5));
   else if (q === 'x2') setDpr(Math.min(DPR_NATIVE, 2));
   else { dprCeil = DPR_NATIVE; refFrame = 1; lastUp = -1; setDpr(Math.min(DPR_NATIVE, 2)); }
-  $('bQuality').textContent = { auto: '畫質：自動', native: '畫質：最高（原生 ' + DPR_NATIVE + '×）', x2: '畫質：固定 2×', eco: '畫質：省電（1.5×）' }[q];
+  $('bQuality').textContent = T('q.' + q, DPR_NATIVE);
 }
 
 function physics(dt) {
@@ -2546,6 +2976,7 @@ function physics(dt) {
   const ox = st.x, oz = st.z;
   if (st.capsized) { inp.sheetTarget = K().max; inp.rudder = 0; }
   K().step(st, env, inp, simT, dt);
+  if (mode === 'play' || mode === 'end') for (const r of rivals) rivalStep(r, dt);
   if (st.capsized) { st.heelV += Math.sign(st.heel || 1) * 3.5 * dt; st.vx *= 1 - dt; st.vz *= 1 - dt; }
   else if (st.overheel > 0.8 && mode === 'play') { st.capsized = true; setTimeout(() => { if (mode === 'play') finish(false, 'capsize'); }, 1600); }
   if (mode === 'play') {
@@ -2564,29 +2995,26 @@ function physics(dt) {
 const compass = (deg) => ({ x: Math.sin(deg * D2R), z: -Math.cos(deg * D2R) });
 const addv = (p, deg, d) => { const u = compass(deg); return { x: p.x + u.x * d, z: p.z + u.z * d }; };
 const deep = (p) => terrainHeight(p.x, p.z) < -6;
-const GI = WORLD.islands[0];
+const GI = WORLD.islands.find((i) => i.en === 'Green Island'), LY = WORLD.islands.find((i) => i.en === 'Orchid Island');
+// 開放水域的賽道長度依船型調整，讓每種船跑一趟大約都是五分鐘上下
+const COURSE = { race: { outrigger: 320, foiler: 1800, foiler2: 2300 }, sprint: { outrigger: 800, foiler: 4200, foiler2: 5400 } };
 const MISSIONS = {
   lesson: {
-    name: '帆船教室', tag: '新手入門', en: 'Sailing school', timer: 'up',
-    desc: '一步一步學會開帆船：先讓船動起來、找出最佳帆角，再練習順風、搶風和橫風回航。每一步都有提示。',
-    setup: () => ({ start: { x: 300, z: -520, psi: windAt(env, simT).dir + 90 }, wps: [] }),
-    win: ['結業！', 'Course complete', '你已經學會調帆、順風和搶風。接下來試試繞標賽，或挑戰臺灣玉之路。']
+    timer: 'up',
+    setup: () => ({ start: { x: 650, z: -150, psi: windAt(env, simT).dir + 90 }, wps: [] })
   },
   race: {
-    name: '迎風繞標賽', tag: '計時賽', en: 'Windward race', timer: 'up',
-    desc: '經典帆船賽航線：上風標設在正上風 3 百多公尺處，要靠之字形搶風繞過去，再順風衝回終點。挑戰你的最佳紀錄。',
+    timer: 'up',
     setup: () => {
-      const S = { x: 160, z: -640 }, W = addv(S, env.windBase, 320);
+      const S = { x: 720, z: -300 }, W = addv(S, env.windBase, COURSE.race[boatKind]);
       const st0 = addv(S, env.windBase + 180, 45);
       return { start: { x: st0.x, z: st0.z, psi: windAt(env, simT).dir + 65 }, wps: [
         { ...W, r: 20, name: '上風標', en: 'Windward mark', color: 0xf2b33d },
         { ...S, r: 24, name: '終點', en: 'Finish', finish: true }] };
-    },
-    win: ['衝線！', 'Finished', '上風段靠搶風角度，下風段靠放帆與順浪。再跑一次，看能不能刷新紀錄。']
+    }
   },
   green: {
-    name: '環繞綠島', tag: '計時賽', en: 'Round Green Island', timer: 'up',
-    desc: '順時針繞綠島一圈：從西北角出發，依序經過東北、東南、西南三顆浮標，再回到西北角。一圈會遇到迎風、橫風和順風。',
+    timer: 'up',
     setup: () => {
       const R = 85;
       return { start: { x: GI.x - 117, z: GI.z - 114, psi: Math.max(100, windAt(env, simT).dir + 70) }, wps: [
@@ -2594,67 +3022,79 @@ const MISSIONS = {
         { x: GI.x + R, z: GI.z + R, r: 30, name: '東南浮標', en: 'SE buoy' },
         { x: GI.x - R, z: GI.z + R, r: 30, name: '西南浮標', en: 'SW buoy' },
         { x: GI.x - R, z: GI.z - R, r: 30, name: '西北終點', en: 'NW finish', finish: true }] };
-    },
-    win: ['環島完成', 'Island rounded', '繞島時風從各個角度吹來，每一段都要重新調帆。']
+    }
   },
   jade: {
-    name: '臺灣玉之路', tag: '限時運送', en: 'The jade route', timer: 'down',
-    desc: '約三千年前，卑南文化的居民把花蓮豐田的臺灣玉渡海運往鄰近島嶼。古代的船很難逆風，航海者會等待合適的季風：趁東北季風出發，經綠島西南側，限時把玉料送到蘭嶼。',
-    setup: () => ({ start: { x: 0, z: 0, psi: Math.max(118, windAt(env, simT).dir + 70) }, wps: WORLD.waypoints.map((w) => ({ ...w })) }),
-    win: ['抵達蘭嶼', 'Arrived at Lanyu', '臺灣玉平安送達。蘭嶼、巴丹群島到呂宋出土的玉器，許多正是這樣一段段渡海帶過去的。']
+    timer: 'down',
+    setup: () => ({ start: { x: 200, z: 0, psi: Math.max(118, windAt(env, simT).dir + 70) }, wps: [
+      { x: GI.x - 112, z: GI.z + 30, r: 42, name: '綠島西側', en: 'West of Green Island' },
+      { x: GI.x + 8, z: GI.z + 120, r: 42, name: '綠島南側', en: 'South of Green Island' },
+      { x: LY.x, z: LY.z - 155, r: 55, name: '蘭嶼', en: 'Orchid Island', finish: true }] })
+  },
+  strait: {
+    timer: 'up',
+    setup: () => {
+      const S = WORLD.ll(23.38, 120.03), P = WORLD.islands.find((i) => i.en === 'Penghu');
+      return { start: { x: S.x, z: S.z, psi: windAt(env, simT).dir + 250 }, wps: [
+        { x: P.x + P.r + 65, z: P.z + 20, r: 50, name: '澎湖馬公', en: 'Magong, Penghu', finish: true }] };
+    }
   },
   sprint: {
-    name: '橫風衝刺', tag: '極速挑戰', en: 'Reaching sprint', timer: 'up',
-    desc: '一條 800 公尺的橫風直線賽道，風從側面吹來，是帆船最快的航向。從靜止起步，看你多快衝過終點。水翼船能在這裡飛起來。',
+    timer: 'up',
     setup: () => {
-      const S = { x: 150, z: -1150 }, dir = env.windBase + 95, E = addv(S, dir, 800);
+      const S = { x: 500, z: 500 }, dir = env.windBase + 95, E = addv(S, dir, COURSE.sprint[boatKind]);
       return { start: { x: S.x, z: S.z, psi: windAt(env, simT).dir + 95 }, wps: [{ ...E, r: 28, name: '終點', en: 'Finish', finish: true }] };
-    },
-    win: ['衝線！', 'Finished', '橫風時視風會隨船速往前移，船越快，帆就要收得越緊。']
+    }
   },
   free: {
-    name: '自由航行', tag: '不計時', en: 'Free sail', timer: 'none',
-    desc: '沒有任務也沒有時間限制。從臺東岸邊出發，隨意探索綠島、蘭嶼和東部海岸。',
-    setup: () => ({ start: { x: 0, z: 0, psi: 118 }, wps: [] })
+    timer: 'none',
+    setup: () => ({ start: { x: 200, z: 0, psi: Math.max(118, windAt(env, simT).dir + 70) }, wps: [] })
   }
 };
+const MT = (k, f) => T(`m.${k}.${f}`);
 
 // 帆船教室的步驟：每一步有說明、完成條件，必要時會放一顆浮標
 const LESSON_STEPS = [
-  { title: '讓船動起來', text: '船頭已經擺在橫風方向。拖動右下角的帆索滑桿（或按 W / S），把白色圓鈕移到綠框上，帆吃到風船就會前進。',
+  { key: 1,
     init: () => { toggleAuto(false); sheetTarget = K().max; },
     check: () => st.u > 1.6, prog: () => clamp(st.u / 1.6, 0, 1) },
-  { title: '找出最佳帆角', text: '把帆索放鬆到帆開始抖動，再慢慢收緊到剛好不抖。帆面上紅綠兩色的風信帶都平順往後飄，就是最有效率的角度。讓「帆況」維持「帆形良好」4 秒。',
+  { key: 2,
     init: (L) => { L.hold = 0; },
     tick: (L, dt) => { const aa = Math.abs(st.alpha) * R2D; if (aa >= K().luff + 1 && aa <= K().stall && st.u > 2) L.hold += dt; else L.hold = Math.max(0, L.hold - dt * 0.5); },
     check: (L) => L.hold >= 4, prog: (L) => L.hold / 4 },
-  { title: '轉向下風', text: '前往紅色浮標。把船頭轉離風向時，帆索要跟著放鬆；風從船後方吹來時，帆幾乎要整個張開。',
+  { key: 3,
     init: (L) => {
       const side = st.twa > 0 ? 1 : -1;
       let p = addv(st, st.wind.dir - 150 * side, 170);
       if (!deep(p)) p = addv(st, st.wind.dir + 150 * side, 170);
       L.wp = { ...p, r: 18, name: '順風浮標', en: 'Downwind buoy' };
     } },
-  { title: '迎風搶風', text: '下一顆浮標在正上風，船無法直接開過去。先往一側偏離風向約 60° 前進，再把船頭轉過風、換到另一舷，走「之」字形。轉向前先保持速度，舵才轉得過去。',
+  { key: 4,
     init: (L) => { L.wp = { ...addv(L.wp, env.windBase, 230), r: 20, name: '上風浮標', en: 'Upwind buoy' }; L.tacks = 0; L.side = Math.sign(st.twa); },
-    tick: (L) => { const s = Math.sign(st.twa); if (Math.abs(st.twa) < 80 * D2R && s !== L.side && s !== 0) { L.tacks++; L.side = s; toast('搶風成功', '已換舷 ' + L.tacks + ' 次'); } else if (Math.abs(st.twa) >= 80 * D2R) L.side = s; },
-    note: (L) => '已換舷 ' + L.tacks + ' 次' },
-  { title: '橫風回航', text: '最後一段讓風從船的正側面吹來。橫風通常是最快的航向，試著把船速衝到 8 節以上，然後抵達綠色終點浮標。',
+    tick: (L) => { const s = Math.sign(st.twa); if (Math.abs(st.twa) < 80 * D2R && s !== L.side && s !== 0) { L.tacks++; L.side = s; toast(T('t.tack'), T('t.tacks', L.tacks)); } else if (Math.abs(st.twa) >= 80 * D2R) L.side = s; },
+    note: (L) => T('t.tacks', L.tacks) },
+  { key: 5,
     init: (L) => {
       let p = addv(L.wp, env.windBase + 90, 210);
       if (!deep(p)) p = addv(L.wp, env.windBase - 90, 210);
       L.wp = { ...p, r: 22, name: '終點浮標', en: 'Finish buoy', finish: true };
     } }
 ];
+const stepT = (i) => T(`l.${LESSON_STEPS[i].key}.t`);
+function renderCoach() {
+  if (!lesson) return;
+  const i = lesson.step;
+  $('coachStep').textContent = T('step', i + 1, LESSON_STEPS.length);
+  $('coachTitle').textContent = stepT(i);
+  $('coachText').textContent = T(`l.${LESSON_STEPS[i].key}.x`);
+}
 function lessonEnter(i) {
   lesson.step = i;
   const S = LESSON_STEPS[i];
   if (S.init) S.init(lesson);
   wps = i >= 2 && lesson.wp ? [lesson.wp] : [];
   wpIndex = 0; buildMarkers(wps); updateMarkers();
-  $('coachStep').textContent = `第 ${i + 1} / ${LESSON_STEPS.length} 步`;
-  $('coachTitle').textContent = S.title;
-  $('coachText').textContent = S.text;
+  renderCoach();
 }
 function lessonTick(dt) {
   const S = LESSON_STEPS[lesson.step];
@@ -2667,7 +3107,7 @@ function lessonTick(dt) {
   $('coachNote').textContent = S.note ? S.note(lesson) : '';
   if (done) {
     if (lesson.step + 1 >= LESSON_STEPS.length) { finish(true); return; }
-    toast('完成：' + S.title, '下一步：' + LESSON_STEPS[lesson.step + 1].title);
+    toast(T('t.done', stepT(lesson.step)), T('t.nextStep', stepT(lesson.step + 1)));
     lessonEnter(lesson.step + 1);
   }
 }
@@ -2683,34 +3123,44 @@ function checkProgress(dt) {
   const w = wps[wpIndex];
   if (Math.hypot(w.x - st.x, w.z - st.z) < w.r) {
     if (w.finish) { finish(true); return; }
-    toast('通過' + w.name, w.en + '・下一站：' + wps[wpIndex + 1].name);
+    toast(T('t.passed', wpName(w)), T('t.nextStop', wpName(wps[wpIndex + 1])));
     wpIndex++; updateMarkers();
   }
   if (mission.timer === 'down' && elapsed >= timeLimit) finish(false);
 }
 
 function finish(ok, reason) {
-  mode = 'end';
-  const km = (distSailed * 65 / 1000).toFixed(1);
-  const W = mission.win || ['完成', 'Done', ''];
-  $('endTitle').textContent = ok ? W[0] : reason === 'capsize' ? '翻船了' : '時間到';
-  $('endEn').textContent = ok ? W[1] : reason === 'capsize' ? 'Capsized' : 'Out of time';
+  mode = 'end'; finishedOk = ok;
+  const km = (distSailed / WORLD.KM).toFixed(1);
+  const W = MT(missionKey, 'win') || ['', '', ''];
+  $('endTitle').textContent = ok ? W[0] : reason === 'capsize' ? T('end.capsize') : T('end.timeout');
+  $('endEn').textContent = ok ? W[1] : reason === 'capsize' ? T('end.capsizeEn') : T('end.timeoutEn');
   let text = W[2];
   if (reason === 'capsize') {
-    text = '陣風把船壓翻了。強風時要在船身開始大幅傾斜前就放鬆帆索讓帆洩風，或把船頭稍微轉向上風減少受力。「自動調帆」也會在傾斜過大時自動放帆。';
+    text = T('end.capsizeText');
   } else if (!ok) {
     const w = wps[wpIndex];
-    text = `距離${w.name}還有約 ${(Math.hypot(w.x - st.x, w.z - st.z) * 65 / 1000).toFixed(1)} 公里。試試讓帆索貼近綠框建議角度，並避免直接頂風。`;
+    text = T('end.timeoutText', wpName(w), (Math.hypot(w.x - st.x, w.z - st.z) / WORLD.KM).toFixed(1));
   }
   let rec = '';
   if (ok && mission.timer === 'up' && !lesson) {
     const best = readBest();
-    if (best === null || elapsed < best) { writeBest(elapsed); rec = best === null ? '<div>紀錄<b>首次完成</b></div>' : `<div>新紀錄<b>快 ${(best - elapsed).toFixed(1)} 秒</b></div>`; }
-    else rec = `<div>最佳紀錄<b>${fmtTime(best)}</b></div>`;
+    if (best === null || elapsed < best) { writeBest(elapsed); const R1 = best === null ? T('st.first') : T('st.newRec', (best - elapsed).toFixed(1)); rec = `<div>${R1[0]}<b>${R1[1]}</b></div>`; }
+    else rec = `<div>${T('st.best')}<b>${fmtTime(best)}</b></div>`;
   }
   $('endText').textContent = text;
-  $('endStats').innerHTML = `<div>用時<b>${fmtTime(elapsed)}</b></div><div>最高船速<b>${(maxSpeed * 1.944).toFixed(1)} kn</b></div>` +
-    (rec || `<div>航程（實際比例）<b>${km} km</b></div>`);
+  $('endStats').innerHTML = `<div>${T('st.time')}<b>${fmtTime(elapsed)}</b></div><div>${T('st.top')}<b>${(maxSpeed * 1.944).toFixed(1)} kn</b></div>` +
+    (rec || `<div>${T('st.dist')}<b>${km} km</b></div>`);
+  // 名次表
+  if (rivals.length) {
+    const L = standings();
+    $('endRank').innerHTML = `<h2>${T('res.title')}</h2><ol>` + L.map((e) => {
+      const who = e.me ? `<b>${T('res.you')}</b>` : `<i style="background:#${e.color.toString(16).padStart(6, '0')}"></i>${T('res.rival', e.i + 1)}`;
+      const t = wps[Math.min(e.wp, wps.length - 1)];
+      const res = e.dnf ? T('res.dnf') : e.done ? fmtTime(e.time) : T('res.racing', (Math.hypot(t.x - e.s.x, t.z - e.s.z) / WORLD.KM).toFixed(1));
+      return `<li>${who}<span>${res}</span></li>`; }).join('') + '</ol>';
+    $('endRank').hidden = false;
+  } else $('endRank').hidden = true;
   $('endOv').hidden = false;
   $('controls').classList.remove('on');
   $('coach').hidden = true;
@@ -2729,20 +3179,23 @@ function startGame() {
   const S = mission.setup();
   wps = S.wps;
   resetBoat(S.start);
+  finishedOk = false;
+  const oq = document.querySelector('input[name="opp"]:checked');
+  spawnRivals(oq ? +oq.value : 0, S.start);
   timeLimit = mission.timer === 'down' ? SEA_STATES[seaKey].time : 0;
   lesson = missionKey === 'lesson' ? { step: 0 } : null;
   buildMarkers(wps); updateMarkers();
   mode = 'play';
   $('startOv').hidden = true; $('endOv').hidden = true; $('pauseOv').hidden = true;
   $('hud').classList.add('on'); $('controls').classList.add('on');
-  $('timeLabel').innerHTML = mission.timer === 'down' ? '剩餘時間<small>Remaining time</small>' : '航行時間<small>Elapsed time</small>';
+  $('timeLabel').innerHTML = T(mission.timer === 'down' ? 'hud.remain' : 'hud.elapsed');
   $('coach').hidden = !lesson;
   if (lesson) lessonEnter(0);
   initAudio();
-  toast('揚帆出發', wps.length ? '前往第一站：' + wps[0].name : mission.name);
+  toast(T('t.start'), wps.length ? T('t.first', wpName(wps[0])) : MT(missionKey, 'name'));
 }
 function openMenu() {
-  mode = 'title';
+  mode = 'title'; clearRivals();
   $('pauseOv').hidden = true; $('endOv').hidden = true; $('startOv').hidden = false;
   $('hud').classList.remove('on'); $('controls').classList.remove('on'); $('coach').hidden = true;
   showBanner('', '', false); lastBanner = '';
@@ -2755,41 +3208,79 @@ $('bMenu').addEventListener('click', openMenu);
 $('bEndMenu').addEventListener('click', openMenu);
 $('bResume').addEventListener('click', togglePause);
 $('bQuality').addEventListener('click', () => applyQuality({ auto: 'native', native: 'x2', x2: 'eco', eco: 'auto' }[qualityMode]));
-$('bPerf').addEventListener('click', () => { perfOn = !perfOn; $('perf').hidden = !perfOn; document.body.classList.toggle('perf-on', perfOn); $('bPerf').textContent = perfOn ? '隱藏效能資訊' : '顯示效能資訊'; });
+$('bPerf').addEventListener('click', () => { perfOn = !perfOn; $('perf').hidden = !perfOn; document.body.classList.toggle('perf-on', perfOn); $('bPerf').textContent = T(perfOn ? 'b.perfOff' : 'b.perfOn'); });
 $('bFree').addEventListener('click', () => {
-  mode = 'play'; missionKey = 'free'; mission = MISSIONS.free; lesson = null;
+  mode = 'play'; missionKey = 'free'; mission = MISSIONS.free; lesson = null; clearRivals();
   wps = []; buildMarkers(wps); elapsed = 0; timeLimit = 0;
-  $('timeLabel').innerHTML = '航行時間<small>Elapsed time</small>';
+  $('timeLabel').innerHTML = T('hud.elapsed');
   $('endOv').hidden = true; $('controls').classList.add('on');
-  toast('自由航行', '不計時，盡情探索');
+  toast(T('t.free'), T('t.freeSub'));
 });
 
-// 任務選單
-{
-  const box = $('missions');
-  box.innerHTML = Object.entries(MISSIONS).map(([k, M]) =>
-    `<label><input type="radio" name="mission" value="${k}"${k === 'lesson' ? ' checked' : ''}><b>${M.name}</b><span>${M.tag}</span></label>`).join('');
-  box.addEventListener('change', refreshMissionInfo);
-  $('seas').addEventListener('change', refreshMissionInfo);
-  $('boats').addEventListener('change', refreshMissionInfo);
+// 任務、船型、海況選單（依目前語言產生，切換語言時保留原本的選擇）
+const SEA_ORDER = ['calm', 'moderate', 'rough', 'storm', 'harbor'], BOAT_ORDER = ['outrigger', 'foiler', 'foiler2'];
+function buildLists() {
+  const pick = (n, d) => { const e = document.querySelector(`input[name="${n}"]:checked`); return e ? e.value : d; };
+  const mSel = pick('mission', 'lesson'), bSel = pick('boat', 'outrigger'), sSel = pick('sea', 'moderate');
+  const radio = (name, v, sel, title, sub) => `<label><input type="radio" name="${name}" value="${v}"${v === sel ? ' checked' : ''}><b>${title}</b><span>${sub}</span></label>`;
+  $('missions').innerHTML = Object.keys(MISSIONS).map((k) => radio('mission', k, mSel, MT(k, 'name'), MT(k, 'tag'))).join('');
+  const oSel = pick('opp', '3');
+  $('opps').innerHTML = ['0', '1', '3'].map((k) => radio('opp', k, oSel, T('opp.' + k), T('opp.' + k + '.d'))).join('');
+  $('boats').innerHTML = BOAT_ORDER.map((k) => radio('boat', k, bSel, T('boat.' + k), T('boat.' + k + '.d'))).join('');
+  $('seas').innerHTML = SEA_ORDER.map((k) => { const S = SEA_STATES[k];
+    return radio('sea', k, sSel, T('sea.' + k), T('sea.detail', S.wind, S.hs) + (STR.zh['sea.' + k + '.x'] ? T('sea.' + k + '.x') : '')); }).join('');
 }
+$('missions').addEventListener('change', refreshMissionInfo);
+$('seas').addEventListener('change', refreshMissionInfo);
+$('boats').addEventListener('change', refreshMissionInfo);
+// 套用語言：所有標了 data-i18n 的文字、動態產生的清單、目前顯示中的提示
+function applyLang() {
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
+  document.title = T('app.title');
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = T(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = T(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => el.setAttribute('aria-label', T(el.dataset.i18nAria)));
+  document.querySelectorAll('[data-i18n-title]').forEach((el) => { el.title = T(el.dataset.i18nTitle); });
+  buildLists(); refreshMissionInfo(); renderCoach();
+  $('bCam').textContent = T(camMode === 'chase' ? 'cam.chase' : 'cam.deck');
+  $('bQuality').textContent = T('q.' + qualityMode, DPR_NATIVE);
+  $('bPerf').textContent = T(perfOn ? 'b.perfOff' : 'b.perfOn');
+  $('timeLabel').innerHTML = T(mission && mission.timer !== 'down' ? 'hud.elapsed' : 'hud.remain');
+  if (mission) $('pauseMission').textContent = MT(missionKey, 'name');
+  $('bLang').textContent = T('b.lang'); $('bLang2').textContent = T('b.lang');
+  if (innerWidth < innerHeight && isTouch) $('orientHint').textContent = T('orient');
+  lastBanner = '';
+}
+// 直式手機：狀態晶片緊接在左欄數據下方、通知緊接在右欄地圖下方。兩欄的高度會隨語言、效能資訊而變，
+// 所以用 ResizeObserver 量實際高度來擺，而不是寫死位置
+function layoutHud() {
+  const s = document.querySelector('.status'), n = $('notices');
+  if (!matchMedia('(max-width: 520px)').matches) { s.style.top = ''; n.style.top = ''; return; }
+  s.style.top = (document.querySelector('.stats').getBoundingClientRect().bottom + 6) + 'px';
+  n.style.top = (document.querySelector('.nav').getBoundingClientRect().bottom + 8) + 'px';
+}
+if (window.ResizeObserver) { const ro = new ResizeObserver(layoutHud); ro.observe(document.querySelector('.stats')); ro.observe(document.querySelector('.nav')); }
+addEventListener('resize', layoutHud);
+function toggleLang() { lang = lang === 'en' ? 'zh' : 'en'; try { localStorage.setItem('sail-lang', lang); } catch (e) { /* 無法儲存就算了 */ } applyLang(); }
+$('bLang').addEventListener('click', toggleLang); $('bLang2').addEventListener('click', toggleLang);
 function refreshMissionInfo() {
   const ms = document.querySelector('input[name="mission"]:checked');
   const sea = document.querySelector('input[name="sea"]:checked');
   const M = MISSIONS[ms ? ms.value : 'lesson'];
-  $('missionDesc').textContent = M.desc;
+  $('missionDesc').textContent = MT(ms ? ms.value : 'lesson', 'desc');
   let extra = '';
-  if (M.timer === 'down') extra = '限時 ' + Math.round(SEA_STATES[sea ? sea.value : 'moderate'].time / 60) + ' 分鐘';
+  if (M.timer === 'down') extra = T('meta.limit', Math.round(SEA_STATES[sea ? sea.value : 'moderate'].time / 60));
   else if (M.timer === 'up' && ms.value !== 'lesson') {
     const prevM = missionKey, prevS = seaKey, prevB = boatKind; missionKey = ms.value; seaKey = sea ? sea.value : 'moderate';
     const bq = document.querySelector('input[name="boat"]:checked'); boatKind = bq ? bq.value : 'outrigger';
     const b = readBest(); missionKey = prevM; seaKey = prevS; boatKind = prevB;
-    extra = b ? '這個海況的最佳紀錄 ' + fmtTime(b) : '還沒有紀錄';
+    extra = b ? T('meta.best', fmtTime(b)) : T('meta.none');
   }
+  const bq2 = document.querySelector('input[name="boat"]:checked'), bk = bq2 ? bq2.value : 'outrigger', mk = ms ? ms.value : 'lesson';
+  if (COURSE[mk]) extra = T('meta.course', (COURSE[mk][bk] * (mk === 'race' ? 2 : 1) / WORLD.KM).toFixed(0)) + (extra ? '・' + extra : '');
   $('missionMeta').textContent = extra;
 }
-refreshMissionInfo();
-if (innerWidth < innerHeight && isTouch) $('orientHint').textContent = '手機橫向握持，畫面更寬廣';
+applyLang();
 
 function frame() {
   requestAnimationFrame(frame);
@@ -2806,6 +3297,7 @@ function frame() {
   } else dt = 0;
   maxSpeed = Math.max(maxSpeed, st.u);
 
+  rivalVisuals(dt);
   // boat transform
   boat.position.set(st.x, st.y + 0.02, st.z);
   boat.rotation.set(st.pitch, -st.psi, st.roll + st.heel);
@@ -2830,7 +3322,7 @@ function frame() {
     const hs = env.hs;
     // 船首破浪：船首插進浪裡、或高速時，濺起水花
     boat.updateMatrixWorld();
-    if (boatKind === 'foiler') foilerSpray(dt, spd, fx, fz, rx, rz);
+    if (isFoil()) foilerSpray(dt, spd, fx, fz, rx, rz);
     else {
     tmpV.set(0, 0.15, -3.45); boat.localToWorld(tmpV);
     const bowWater = waveHeight(env.waves, tmpV.x, tmpV.z, simT);
@@ -2856,6 +3348,18 @@ function frame() {
       tmpV2.set(side * FX, 0, -2.3); boat.localToWorld(tmpV2);
       emit(tmpV2.x, waveHeight(env.waves, tmpV2.x, tmpV2.z, simT) + 0.05, tmpV2.z, st.vx * 0.5 + rx * side, 0.6 + Math.random(), st.vz * 0.5 + rz * side, 0.6, 0.2 + Math.random() * 0.25);
     }
+    }
+    // 拍岸浪花：在鏡頭附近的淺灘取樣，浪峰打到岸邊時往上噴起水花（每幀只查幾個點，計算量很小）
+    for (let k = 0; k < (lowPower ? 4 : 8); k++) {
+      const a = Math.random() * TAU, r = 15 + Math.random() * 170;
+      const sx = camera.position.x + Math.cos(a) * r, sz = camera.position.z + Math.sin(a) * r;
+      const th = terrainHeight(sx, sz);
+      if (th < -2.5 || th > 0.6) continue;                       // 只在水線附近
+      const wy = waveHeight(env.waves, sx, sz, simT);
+      if (wy < 0.15 * hs + 0.05 || Math.random() > 0.5 + hs * 0.2) continue;   // 浪峰經過時才濺起
+      const cnt = 2 + Math.floor(Math.random() * (2 + hs * 2));
+      for (let c = 0; c < cnt; c++) emit(sx + (Math.random() - 0.5) * 3, Math.max(wy, th) + 0.1, sz + (Math.random() - 0.5) * 3,
+        st.wind.x * 0.15 + (Math.random() - 0.5) * 1.5, 1.2 + Math.random() * (1.5 + hs * 1.2), st.wind.z * 0.15 + (Math.random() - 0.5) * 1.5, 0.9 + Math.random() * 0.8, 0.4 + Math.random() * 0.6);
     }
     // 碎浪浪花：在鏡頭附近取樣，雅可比低於門檻處被風吹起浪沫
     const tries = lowPower ? 5 : 10;
@@ -2888,7 +3392,7 @@ function frame() {
     // 航跡歷史點
     for (const t of trail) t.age += dt;
     let sx = st.x - fx * K().stern, sz = st.z - fz * K().stern;
-    if (boatKind === 'foiler') { const ox = st.board * (FOILER.hullX - (st.foiling > 0.5 ? 0 : 0)); sx = st.x - fx * (st.foiling > 0.5 ? 0.5 : 7) + rx * ox; sz = st.z - fz * (st.foiling > 0.5 ? 0.5 : 7) + rz * ox; }
+    if (isFoil()) { const ox = st.board * (FOILER.hullX - (st.foiling > 0.5 ? 0 : 0)); sx = st.x - fx * (st.foiling > 0.5 ? 0.5 : 7) + rx * ox; sz = st.z - fz * (st.foiling > 0.5 ? 0.5 : 7) + rz * ox; }
     trail[0].x = sx; trail[0].z = sz; trail[0].age = 0; trail[0].spd = spd;
     trailTimer += dt;
     if (Math.hypot(sx - trail[1].x, sz - trail[1].z) > 2.4 || trailTimer > 1.5) {
@@ -2899,7 +3403,7 @@ function frame() {
   }
   // 陰影：太陽方向投影到水面
   U.uBoat.value.set(st.x, st.z, st.psi, Math.max(0, st.u));
-  const shH = boatKind === 'foiler' ? 1.0 + Math.max(0, st.ride || 0) : 0.9;
+  const shH = isFoil() ? 1.0 + Math.max(0, st.ride || 0) : 0.9;
   U.uShadowOff.value.set(-sunDir.x / sunDir.y * shH, -sunDir.z / sunDir.y * shH);
   {
     if (boatKind === 'outrigger') { tmpV.set(0, BOOM_Y, BOOM_L * 0.45); sailGroup.localToWorld(tmpV); tmpV2.set(0, MAST_H * 0.72, 0.6); sailGroup.localToWorld(tmpV2); }
@@ -2936,7 +3440,7 @@ function frame() {
     sailor.visible = true; crew.forEach((c) => { c.visible = true; });
   } else {
     boat.updateMatrixWorld();
-    const dk = K().deck, dx0 = boatKind === 'foiler' ? -st.board * (FOILER.hullX - 0.9) : dk[0];
+    const dk = K().deck, dx0 = isFoil() ? -st.board * (FOILER.hullX - 0.9) : dk[0];
     tmpV.set(dx0, dk[1], dk[2]); boat.localToWorld(tmpV);
     const ly = orbitYaw, lp = -orbitPitch * 0.8 - 0.04;
     tmpV2.set(dx0 - Math.sin(ly) * 20, dk[1] + Math.sin(lp) * 20, dk[2] - Math.cos(ly) * 20); boat.localToWorld(tmpV2);
@@ -3011,7 +3515,7 @@ function frame() {
     audio.water.g.gain.setTargetAtTime(on * (0.05 + clamp(st.u / 6, 0, 1) * 0.2 + env.hs * 0.03), t, 0.3);
     audio.rain.g.gain.setTargetAtTime(on * U.uRain.value * 0.5, t, 0.5);
     // 水翼高速時會發出「唱歌」般的高頻嗡嗡聲
-    const hum = boatKind === 'foiler' && st.foiling > 0.5 ? clamp((st.u - 8) / 12, 0, 1) : 0;
+    const hum = isFoil() && st.foiling > 0.5 ? clamp((st.u - 8) / 12, 0, 1) : 0;
     audio.hum.og.gain.setTargetAtTime(on * hum * 0.03, t, 0.2);
     audio.hum.osc.frequency.setTargetAtTime(120 + st.u * 14, t, 0.2); audio.hum.of.frequency.setTargetAtTime(400 + st.u * 40, t, 0.2);
   }
@@ -3026,7 +3530,6 @@ function frame() {
   if (hudT <= 0 && mode !== 'title') { hudT = 0.1; updateHud(); drawMap(); }
 }
 
-let lastBanner = '';
 function updateHud() {
   const S = SEA_STATES[seaKey];
   $('hWeather').innerHTML = WEATHER_ICON[S.icon];
@@ -3034,7 +3537,7 @@ function updateHud() {
   const W = st.wind;
   const [zh, en] = dirName(W.dir);
   $('hWindArrow').style.transform = `rotate(${(W.dir + 180) - st.psi * R2D}deg)`;
-  $('hWindDir').textContent = zh + '風 ' + en;
+  $('hWindDir').textContent = T('wind.from', zh, en);
   $('hWindSpd').innerHTML = `${W.spd.toFixed(1)} m/s<small>${(W.spd * 1.944).toFixed(1)} kn</small>`;
   $('hSpeed').innerHTML = `${(Math.max(0, st.u) * 1.944).toFixed(1)} kn<small>${Math.max(0, st.u).toFixed(1)} m/s</small>`;
   const rem = timeLimit - elapsed;
@@ -3043,35 +3546,38 @@ function updateHud() {
   $('hTimeRow').classList.toggle('low', tm === 'down' && mode === 'play' && rem < 60);
 
   const twa = Math.abs(st.twa * R2D);
-  $('hTwa').textContent = twa.toFixed(0) + '°' + (st.twa > 0 ? ' 右舷' : ' 左舷');
+  $('hTwa').textContent = twa.toFixed(0) + '°' + T(st.twa > 0 ? 'stbd' : 'port');
   if (wps.length) {
     const w = wps[wpIndex];
     const d = Math.hypot(w.x - st.x, w.z - st.z);
-    $('hNext').textContent = `下一站 ${w.name}・` + (d < 600 ? `${d.toFixed(0)} m` : `${(d * 65 / 1000).toFixed(1)} km`);
-  } else $('hNext').textContent = mission && lesson ? '依照上方指示操作' : '自由航行';
+    const km = d / WORLD.KM;
+    $('hNext').textContent = T('next', wpName(w), km < 1 ? `${(km * 1000).toFixed(0)} m` : `${km.toFixed(1)} km`);
+  } else $('hNext').textContent = T(mission && lesson ? 'followCoach' : 'freeSail');
 
   // trim status
   const aa = Math.abs(st.alpha) * R2D;
   const atMin = st.sheet <= K().min + 0.02;
   let txt, cls;
-  if (twa < 36 && st.u < 2) { txt = '逆風區'; cls = 'bad'; }
-  else if (boatKind === 'foiler' && (st.heelLimit || 0) > 0.8 && autoTrim) { txt = '洩力中，避免翻船'; cls = 'good'; }
-  else if (aa < K().luff) { txt = '帆在抖動，收緊帆索'; cls = 'bad'; }
-  else if (aa > K().stall && !atMin) { txt = '帆失速，放鬆帆索'; cls = 'bad'; }
-  else if (aa > K().stall && atMin) { txt = '太靠近風向，往下風轉'; cls = 'bad'; }
-  else { txt = '帆形良好'; cls = 'good'; }
+  if (twa < 36 && st.u < 2) { txt = T('trim.irons'); cls = 'bad'; }
+  else if (isFoil() && (st.heelLimit || 0) > 0.8 && autoTrim) { txt = T('trim.depower'); cls = 'good'; }
+  else if (aa < K().luff) { txt = T('trim.luff'); cls = 'bad'; }
+  else if (aa > K().stall && !atMin) { txt = T('trim.stall'); cls = 'bad'; }
+  else if (aa > K().stall && atMin) { txt = T('trim.pinch'); cls = 'bad'; }
+  else { txt = T('trim.good'); cls = 'good'; }
   $('cTrimTxt').textContent = txt;
   $('cTrim').className = 'chip ' + cls;
   $('cTrimBar').style.width = clamp(st.cl / 1.45, 0, 1) * 100 + '%';
   $('cHeelTxt').textContent = Math.abs(st.heel * R2D).toFixed(0) + '°';
+  $('cRank').hidden = !rivals.length;
+  if (rivals.length) { const L = standings(); $('cRankTxt').textContent = T('rank.n', L.findIndex((e) => e.me) + 1, L.length); }
   $('cHeel').className = 'chip' + (Math.abs(st.heel) > K().heelWarn * 0.9 ? ' bad' : '');
-  if (boatKind === 'foiler') {
+  if (isFoil()) {
     const fl = st.foiling > 0.5, lf = st.liftFrac || 0;
     // 起飛速度直接由升力公式反推：船重 = ½ρ·S·CL最大·v²
-    const vTo = Math.sqrt(FOILER.mass * G / (0.5 * 1025 * FOILER.foilArea * 0.18 * 5.2));
-    $('cRideTxt').textContent = fl ? '飛行中 ' + Math.max(0, st.ride).toFixed(1) + ' m'
-      : lf > 0.25 ? '起飛中 ' + Math.round(lf * 100) + '%'
-      : '船身在水中・約 ' + (vTo * 1.944).toFixed(0) + ' 節起飛';
+    const cf = st.cfg || FOILER, vTo = Math.sqrt(cf.mass * G / (0.5 * 1025 * cf.foilArea * 0.18 * 5.2));
+    $('cRideTxt').textContent = fl ? T('ride.fly', Math.max(0, st.ride).toFixed(1))
+      : lf > 0.25 ? T('ride.takeoff', Math.round(lf * 100))
+      : T('ride.hull', (vTo * 1.944).toFixed(0));
     $('cRide').className = 'chip' + (fl ? ' good' : '');
     $('rideVal').textContent = st.rideTarget.toFixed(1) + ' m';
   }
@@ -3081,15 +3587,11 @@ function updateHud() {
   if (st.capsized) bn = 'capsize';
   else if (st.aground > 0) bn = 'aground';
   else if (Math.abs(st.heel) > K().heelWarn && mode === 'play') bn = 'heel';
-  else if (boatKind === 'foiler' && st.crash > 0.5 && mode === 'play') bn = 'crash';
+  else if (isFoil() && st.crash > 0.5 && mode === 'play') bn = 'crash';
   else if (twa < 36 && Math.max(0, st.u) < 1.2 && mode === 'play') bn = 'irons';
   if (bn !== lastBanner) {
     lastBanner = bn;
-    if (bn === 'capsize') showBanner('翻船了！', '船身傾斜太久，被風壓倒了', true);
-    else if (bn === 'heel') showBanner('傾斜過大，快要翻船！', '立刻放鬆帆索讓帆洩風，或把船頭轉向上風一點', true);
-    else if (bn === 'aground') showBanner('擱淺了！', '轉舵離開淺灘，讓風把船帶出去', true);
-    else if (bn === 'crash') showBanner('落水！', '水翼破出水面失去升力，船身砸回海面。在大浪裡把飛行高度調低一點', true);
-    else if (bn === 'irons') showBanner('船頭正對著風', '帆無法產生推力。用舵把船頭轉離風向約 60° 以上', true);
+    if (bn) { const B = T('bn.' + bn); showBanner(B[0], B[1], true); }
     else showBanner('', '', false);
   }
 

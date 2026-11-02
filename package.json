@@ -1,12 +1,15 @@
 {
-  "name": "east-coast-sailing-sim",
+  "name": "taiwan-sailing-sim",
   "version": "1.0.0",
-  "description": "東海岸帆船航行模擬：在瀏覽器裡開邊架艇與水翼雙體船的 3D 模擬器",
+  "description": "臺灣帆船航行模擬 Taiwan Sailing Simulator：邊架艇與水翼船的瀏覽器 3D 航行模擬",
   "private": true,
   "scripts": {
     "build": "node build.js",
     "polar": "node tools/polar.js",
-    "polar:foiler": "node tools/polar.js foiler"
+    "polar:foiler": "node tools/polar.js foiler",
+    "polar:fast": "node tools/polar.js fast"
   },
-  "engines": { "node": ">=16" }
+  "engines": {
+    "node": ">=16"
+  }
 }
