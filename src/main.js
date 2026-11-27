@@ -10,6 +10,7 @@ const STR = {
     'how.2': '<b>帆索</b>控制帆能張開多大：帆抖動就收緊，帆失速就放鬆。',
     'how.3': '船無法正對風前進，目標在上風處時要「之」字形搶風。傳統邊架艇大約只能開到離風 60° 左右。',
     'how.4': '<b>水翼船</b>飛不飛得起來看當下的風和浪：船速到約 11–16 節才有足夠升力。Q / E 或 ▼▲ 調整飛行高度；浪大時飛低一點，免得水翼破水。',
+    'how.5': '<b>手把</b>：左搖桿轉舵、右搖桿轉動視角、L2 / R2（或可於「手把設定」對調／自訂為類比 L1 / R1）收放帆索與調飛行高度、A 自動調帆、X 切換視角、Y 切換地圖範圍。iOS 若剛開頁或從背景回來沒反應，點一下畫面再按手把任一鍵即可抓回連線。',
     'b.start': '揚帆出發', 'b.resume': '繼續航行', 'b.restart': '重新開始', 'b.menu': '回主選單', 'b.again': '再航一次', 'b.endMenu': '換個任務', 'b.free': '繼續自由航行',
     'b.perfOn': '顯示效能資訊', 'b.perfOff': '隱藏效能資訊', 'b.lang': 'English', 'menu': '選單',
     'q.auto': '畫質：自動', 'q.native': (n) => `畫質：最高（原生 ${n}×）`, 'q.x2': '畫質：固定 2×', 'q.eco': '畫質：省電（1.5×）',
@@ -70,7 +71,20 @@ const STR = {
     'l.2.t': '找出最佳帆角', 'l.2.x': '把帆索放鬆到帆開始抖動，再慢慢收緊到剛好不抖。帆面上紅綠兩色的風信帶都平順往後飄，就是最有效率的角度。讓「帆況」維持「帆形良好」4 秒。',
     'l.3.t': '轉向下風', 'l.3.x': '前往紅色浮標。把船頭轉離風向時，帆索要跟著放鬆；風從船後方吹來時，帆幾乎要整個張開。',
     'l.4.t': '迎風搶風', 'l.4.x': '下一顆浮標在正上風，船無法直接開過去。先往一側偏離風向約 60° 前進，再把船頭轉過風、換到另一舷，走「之」字形。轉向前先保持速度，舵才轉得過去。',
-    'l.5.t': '橫風回航', 'l.5.x': '最後一段讓風從船的正側面吹來。橫風通常是最快的航向，試著把船速衝到最快，然後抵達綠色終點浮標。'
+    'l.5.t': '橫風回航', 'l.5.x': '最後一段讓風從船的正側面吹來。橫風通常是最快的航向，試著把船速衝到最快，然後抵達綠色終點浮標。',
+    'gp.title': '手把設定', 'gp.mapBtn': '手把設定', 'gp.swapShoulder': '對調 L1/R1 ↔ L2/R2', 'gp.reset': '恢復預設', 'gp.detect': '重新偵測', 'gp.done': '完成',
+    'gp.note': '所有按鍵皆會讀取類比壓感（0%–100%）。點右側按鍵後，按一下手把按鍵或推一下搖桿即可重新對應。',
+    'gp.connected': (n) => `手把已連線：${n}`, 'gp.connectedShort': '手把已連線',
+    'gp.waitIos': '未偵測到手把（iOS 請先按手把任一鍵喚醒）', 'gp.wait': '未偵測到手把（按手把任一鍵自動連線）',
+    'gp.reconnected': '手把已重新連線', 'gp.disconnected': '手把已斷線',
+    'gp.promptTitle': '請喚醒手把連線', 'gp.promptDiscTitle': '手把連線已中斷',
+    'gp.promptSteps': '從背景切換回瀏覽器時，iOS Safari 會暫停手把訊號：\n1. 先點一下畫面（或點下方「重新取得焦點」）\n2. 再按手把任意按鍵或撥動搖桿，即可抓回連線\n若仍無反應：重開手把電源或檢查「設定 › 藍牙」。',
+    'gp.wakeBtn': '重新取得焦點', 'gp.wakeRefocused': '焦點已恢復，請按手把任一鍵', 'gp.dismissBtn': '改用觸控',
+    'gp.listen': '請按手把按鍵 / 搖桿…', 'gp.liveIdle': '移動搖桿或輕按 L1 / R1 / L2 / R2 查看即時類比數值',
+    'gp.liveNone': '尚未抓到手把：請先按手把任意鍵（iOS 請先確認藍牙已配對並點一下此頁）',
+    'gp.a.steerLeft': '向左轉舵', 'gp.a.steerRight': '向右轉舵', 'gp.a.sheetIn': '收緊帆索（支援類比）', 'gp.a.sheetOut': '放鬆帆索（支援類比）',
+    'gp.a.rideDown': '降低飛行高度（支援類比）', 'gp.a.rideUp': '提高飛行高度（支援類比）', 'gp.a.autoTrim': '自動調帆', 'gp.a.cam': '切換視角',
+    'gp.a.mapRange': '切換地圖範圍', 'gp.a.pause': '選單／暫停'
   },
   en: {
     'app.title': 'Taiwan Sailing Simulator', 'app.sub': '臺灣帆船航行模擬',
@@ -79,6 +93,7 @@ const STR = {
     'how.2': 'The <b>sheet</b> sets how far the sail can swing out: sheet in if it flutters, ease out if it stalls.',
     'how.3': 'No boat can sail straight into the wind. To reach a mark upwind, zigzag (tack). A traditional outrigger points only about 60° off the wind.',
     'how.4': 'Whether a <b>foiler</b> flies depends on the wind and waves: it needs about 11–16 knots of boat speed. Q / E or ▼▲ set ride height; fly lower in waves so the foil doesn’t break the surface.',
+    'how.5': '<b>Gamepad</b>: Left stick steers, right stick orbits camera, L2 / R2 trim sheet and L1 / R1 adjust ride height (with full analog pressure support and remapping in Controller Setup). On iOS, press any controller button after opening or returning to the page to wake it.',
     'b.start': 'Set sail', 'b.resume': 'Resume', 'b.restart': 'Restart', 'b.menu': 'Main menu', 'b.again': 'Sail again', 'b.endMenu': 'Change mission', 'b.free': 'Keep sailing freely',
     'b.perfOn': 'Show performance', 'b.perfOff': 'Hide performance', 'b.lang': '中文', 'menu': 'Menu',
     'q.auto': 'Quality: auto', 'q.native': (n) => `Quality: max (native ${n}×)`, 'q.x2': 'Quality: fixed 2×', 'q.eco': 'Quality: battery saver (1.5×)',
@@ -137,7 +152,20 @@ const STR = {
     'l.2.t': 'Find the best trim', 'l.2.x': 'Ease the sheet until the sail starts to flutter, then sheet in until it just stops. When the red and green telltales both stream straight back, you have the most efficient angle. Keep “Well trimmed” for 4 seconds.',
     'l.3.t': 'Bear away', 'l.3.x': 'Head for the red buoy. As you turn away from the wind, ease the sheet. With the wind from behind, let the sail swing almost all the way out.',
     'l.4.t': 'Tack upwind', 'l.4.x': 'The next buoy is dead upwind and you can’t sail straight at it. Sail about 60° off the wind on one side, then turn through the wind onto the other side, zigzagging up. Keep your speed before each turn so the rudder works.',
-    'l.5.t': 'Reach home', 'l.5.x': 'For the last leg, put the wind on the beam. That’s usually the fastest point of sail. Push the speed as high as you can and reach the green finish buoy.'
+    'l.5.t': 'Reach home', 'l.5.x': 'For the last leg, put the wind on the beam. That’s usually the fastest point of sail. Push the speed as high as you can and reach the green finish buoy.',
+    'gp.title': 'Controller Setup', 'gp.mapBtn': 'Controller', 'gp.swapShoulder': 'Swap L1/R1 ↔ L2/R2', 'gp.reset': 'Reset defaults', 'gp.detect': 'Scan again', 'gp.done': 'Done',
+    'gp.note': 'All buttons read full analog pressure (0%–100%). Tap any binding button, then press a controller button or move a stick to remap.',
+    'gp.connected': (n) => `Connected: ${n}`, 'gp.connectedShort': 'Controller connected',
+    'gp.waitIos': 'No controller yet (on iOS, press any button to wake)', 'gp.wait': 'No controller yet (press any button)',
+    'gp.reconnected': 'Controller reconnected', 'gp.disconnected': 'Controller disconnected',
+    'gp.promptTitle': 'Wake your controller', 'gp.promptDiscTitle': 'Controller disconnected',
+    'gp.promptSteps': 'After switching apps or locking iPhone, iOS Safari pauses gamepad input:\n1. Tap the screen (or tap Refocus below)\n2. Press any controller button or move a stick to reconnect\nStill nothing? Power-cycle the controller or check iOS Settings › Bluetooth.',
+    'gp.wakeBtn': 'Refocus & scan', 'gp.wakeRefocused': 'Focused – now press any controller button', 'gp.dismissBtn': 'Use touch',
+    'gp.listen': 'Press button or stick…', 'gp.liveIdle': 'Move sticks or squeeze L1 / R1 / L2 / R2 to see live analog values',
+    'gp.liveNone': 'No controller detected yet: press any controller button to wake Safari Gamepad API',
+    'gp.a.steerLeft': 'Steer left (port)', 'gp.a.steerRight': 'Steer right (starboard)', 'gp.a.sheetIn': 'Sheet in (analog)', 'gp.a.sheetOut': 'Sheet out (analog)',
+    'gp.a.rideDown': 'Lower ride height (analog)', 'gp.a.rideUp': 'Raise ride height (analog)', 'gp.a.autoTrim': 'Auto trim', 'gp.a.cam': 'Switch view',
+    'gp.a.mapRange': 'Map range', 'gp.a.pause': 'Menu / Pause'
   }
 };
 let lang = 'zh';
@@ -162,10 +190,12 @@ try {
   document.body.insertAdjacentHTML('beforeend', '<div class="err">' + T('err.webgl') + '</div>');
   return;
 }
-// 解析度：一開始用裝置能給的（最高 2 倍），如果實際幀率掉到約 48 fps 以下才逐步降低
-const DPR_NATIVE = Math.min(devicePixelRatio || 1, 3), DPR_MIN = Math.min(DPR_NATIVE, 1.25);
-let dpr = Math.min(DPR_NATIVE, 2), dprCeil = DPR_NATIVE, qualityMode = 'auto';
+// 解析度：從 1.5 倍起步兼顧畫質與 60fps；幀率充裕再自動升至原生，不足則快速降至 1.0
+const MAX_ANISO = Math.min(8, renderer.capabilities && renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
+const DPR_NATIVE = Math.min(devicePixelRatio || 1, 3), DPR_MIN = Math.min(DPR_NATIVE, 1.0);
+let dpr = Math.min(DPR_NATIVE, 1.5), dprCeil = DPR_NATIVE, qualityMode = 'auto';
 renderer.setPixelRatio(dpr);
+renderer.toneMapping = THREE.NoToneMapping;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 14000);
 
@@ -190,7 +220,8 @@ const U = {
   uTrail: { value: [] }, uBoat: { value: new THREE.Vector4() },
   uShadowOff: { value: new THREE.Vector2() }, uSailSh: { value: new THREE.Vector4() },
   uGust: { value: new THREE.Vector3(0, 1, 6) }, uCloudCov: { value: 0.55 }, uCloudOff: { value: new THREE.Vector2() },
-  uHaze: { value: 0.0004 }, uLight: { value: 1 }, uHullC: { value: new THREE.Vector4(0.52, 3.65, 1, 0) }, uHullS: { value: new THREE.Vector4(2.7, 0.2, 2.45, 0) }, uBeams: { value: new THREE.Vector3(-1.35, 1.45, 2.8) }, uFloatImm: { value: new THREE.Vector3(0, 0, 0) }, uRain: { value: 0 }, uStreak: { value: 0 }, uCloudTex: { value: null }, uCirrus: { value: 0.4 }, uCirrusRot: { value: new THREE.Vector2(1, 0) }, uFoamMap: { value: null }, uFoamC: { value: new THREE.Vector3(0, 0, 256) }, uFoamD: { value: new THREE.Vector2() }
+  uLight: { value: 1 }, uHullC: { value: new THREE.Vector4(0.52, 3.65, 1, 0) }, uHullS: { value: new THREE.Vector4(2.7, 0.2, 2.45, 0) }, uBeams: { value: new THREE.Vector3(-1.35, 1.45, 2.8) }, uFloatImm: { value: new THREE.Vector3(0, 0, 0) }, uRain: { value: 0 }, uStreak: { value: 0 }, uCloudTex: { value: null }, uCirrus: { value: 0.4 }, uCirrusRot: { value: new THREE.Vector2(1, 0) }, uFoamMap: { value: null }, uFoamC: { value: new THREE.Vector3(0, 0, 256) }, uFoamD: { value: new THREE.Vector2() },
+  uBoatInv: { value: new THREE.Matrix4() }, uHullMask: { value: 1 }, uBoatUpY: { value: 1 }, uShadowFade: { value: 1 }
 };
 for (let i = 0; i < 6; i++) { U.uW.value.push(new THREE.Vector4()); U.uW2.value.push(new THREE.Vector4()); }
 const TRAIL_N = 20;
@@ -207,6 +238,10 @@ vec3 skyCol(vec3 d) {
   col += uSunCol * pow(sd, 3.0) * 0.07 * (1.0 - y);                 // 貼近地平線的柔和光暈（前向散射）
   if (d.y < 0.0) col = mix(uHorizon, uHorizon * 0.82, clamp(-d.y * 4.0, 0.0, 1.0));
   return col;
+}
+vec3 filmic(vec3 x) {
+  vec3 over = max(x - 0.65, 0.0);
+  return min(x, 0.65) + 0.35 * (over / (over + 0.35));
 }`;
 
 const NOISE_GLSL = `
@@ -232,7 +267,7 @@ float hgPhase(float c, float g) { float g2 = g * g; return (1.0 - g2) / pow(1.0 
 // 前向散射讓靠近太陽的雲邊發亮，「粉末效應」讓稀薄處不會過亮
 vec4 cumulus(vec3 d, vec3 o, float hq) {
   if (d.y < 0.01) return vec4(0.0);
-  float t = (1500.0 - o.y) / d.y;
+  float t = (1500.0 - o.y) / (d.y + 0.042);
   vec2 q = ((o.xz + d.xz * t) / 520.0 + uCloudOff) / 8.0;
   float dens = cdens(q);
   if (dens < 0.004) return vec4(0.0);
@@ -251,7 +286,7 @@ vec4 cumulus(vec3 d, vec3 o, float hq) {
   col += uSunCol * fwd * (1.0 - dens * 0.65) * trans * sunI;                   // 薄的雲邊透出銀邊
   col *= mix(0.55, 1.0, sunI);
   col = mix(col, uHorizon * 1.02, smoothstep(3500.0, 26000.0, t) * 0.7);           // 遠方的雲被大氣染成地平線的顏色
-  return vec4(col, dens * smoothstep(0.01, 0.1, d.y));
+  return vec4(col, dens * smoothstep(0.015, 0.16, d.y));
 }
 // 高空卷雲：約 6500 m，沿風向拉長的細絲，薄而透光
 vec4 cirrus(vec3 d, vec3 o) {
@@ -273,7 +308,6 @@ vec3 skyFull(vec3 d, vec3 o, float hq) {
 // G：高頻細胞雜訊，用來把雲邊「啃」出細碎的棉絮感；B：拉長的條紋雜訊，給高空卷雲用
 {
   const N = 256, d = new Uint8Array(N * N * 4);
-  const R0 = rnd(101);
   const lattice = (P, s) => { const R = rnd(s), g = new Float32Array(P * P); for (let k = 0; k < P * P; k++) g[k] = R(); return g; };
   const vnoiseP = (g, Px, Py, x, y) => {       // 週期性值雜訊，x,y ∈ [0,1)
     const fx = x * Px, fy = y * Py, xi = Math.floor(fx), yi = Math.floor(fy), u = fx - xi, w = fy - yi;
@@ -319,7 +353,7 @@ vec3 skyFull(vec3 d, vec3 o, float hq) {
 const skyMat = new THREE.ShaderMaterial({
   uniforms: U, side: THREE.BackSide, depthWrite: false, fog: false,
   vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); vec4 p = projectionMatrix * modelViewMatrix * vec4(position,1.0); gl_Position = p.xyww; }`,
-  fragmentShader: SKY_GLSL + NOISE_GLSL + `uniform vec3 uCamPos; varying vec3 vDir; void main(){ gl_FragColor = vec4(skyFull(normalize(vDir), uCamPos, 1.0), 1.0); }`
+  fragmentShader: SKY_GLSL + NOISE_GLSL + `uniform vec3 uCamPos; varying vec3 vDir; void main(){ gl_FragColor = vec4(filmic(skyFull(normalize(vDir), uCamPos, 1.0)), 1.0); }`
 });
 const sky = new THREE.Mesh(new THREE.SphereGeometry(10000, 32, 16), skyMat);
 sky.renderOrder = 50; sky.frustumCulled = false; skyMat.depthFunc = THREE.LessEqualDepth;  // 最後才畫，被海和山擋住的像素直接略過
@@ -331,12 +365,43 @@ sunLight.position.copy(sunDir).multiplyScalar(100);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 sunLight.castShadow = true;
-sunLight.shadow.mapSize.set(lowPower ? 1024 : 2048, lowPower ? 1024 : 2048);
+sunLight.shadow.mapSize.set(lowPower ? 512 : 1024, lowPower ? 512 : 1024);
 Object.assign(sunLight.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 120 });
 sunLight.shadow.bias = -0.0004; sunLight.shadow.normalBias = 0.03;
 scene.add(sunLight); scene.add(sunLight.target);
 const hemi = new THREE.HemisphereLight(0xcfe2f5, 0x3a4a3a, 0.62);
 scene.add(hemi);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envCanvas = document.createElement('canvas');
+envCanvas.width = 128; envCanvas.height = 64;
+const envCtx = envCanvas.getContext('2d');
+const envTex = new THREE.CanvasTexture(envCanvas);
+if (envTex.mapping !== undefined) envTex.mapping = THREE.EquirectangularReflectionMapping;
+let envRT = null;
+function updateEnvMap(P) {
+  if (!P) return;
+  const w = 128, h = 64, g = envCtx;
+  const rgb = (c, m = 1) => `rgb(${clamp(Math.round(c[0] * m * 255), 0, 255)},${clamp(Math.round(c[1] * m * 255), 0, 255)},${clamp(Math.round(c[2] * m * 255), 0, 255)})`;
+  const grad = g.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0.0, rgb(P.zen));
+  grad.addColorStop(0.47, rgb(P.hor));
+  grad.addColorStop(0.50, rgb(P.hor, 0.85));
+  grad.addColorStop(0.62, rgb(P.hor, 0.45));
+  grad.addColorStop(1.0, rgb([Math.max(P.deep[0] * 2.2, P.hor[0] * 0.25), Math.max(P.deep[1] * 2.2, P.hor[1] * 0.28), Math.max(P.deep[2] * 2.2, P.hor[2] * 0.32)]));
+  g.fillStyle = grad; g.fillRect(0, 0, w, h);
+  // 太陽方向柔和高光反射帶（控制在 [0..1] 安全範圍內，避免 RGBE 爆亮）
+  const sx = w * 0.72, sy = h * 0.34;
+  const sg = g.createRadialGradient(sx, sy, 0, sx, sy, w * 0.24);
+  sg.addColorStop(0.0, `rgba(${clamp(Math.round(P.sun[0] * 255), 0, 255)},${clamp(Math.round(P.sun[1] * 255), 0, 255)},${clamp(Math.round(P.sun[2] * 255), 0, 255)},0.55)`);
+  sg.addColorStop(1.0, 'rgba(255,255,255,0)');
+  g.fillStyle = sg; g.fillRect(0, 0, w, h * 0.5);
+  envTex.needsUpdate = true;
+  const rt = pmrem.fromEquirectangular ? pmrem.fromEquirectangular(envTex) : pmrem.fromScene(new THREE.Scene(), 0.04);
+  if (envRT) envRT.dispose();
+  envRT = rt;
+  scene.environment = rt.texture;
+}
 
 // ---------------- Canvas textures ----------------
 function canvasTex(w, h, draw, repeat) {
@@ -344,7 +409,7 @@ function canvasTex(w, h, draw, repeat) {
   draw(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c);
   if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; }
-  t.anisotropy = 4;
+  t.anisotropy = MAX_ANISO;
   return t;
 }
 function rnd(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
@@ -352,38 +417,201 @@ const woodTex = canvasTex(256, 256, (g, w, h) => {
   const R = rnd(11);
   g.fillStyle = '#6b4a2e'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 8; i++) {
-    const y = i * h / 8; g.fillStyle = `hsl(28, ${35 + R() * 15}%, ${22 + R() * 10}%)`; g.fillRect(0, y, w, h / 8 - 2);
-    g.strokeStyle = 'rgba(0,0,0,.18)';
-    for (let k = 0; k < 14; k++) { g.beginPath(); const yy = y + R() * h / 8; g.moveTo(0, yy); g.bezierCurveTo(w * .3, yy + R() * 4 - 2, w * .6, yy + R() * 4 - 2, w, yy); g.stroke(); }
-    g.fillStyle = 'rgba(20,10,5,.6)'; g.fillRect(0, y + h / 8 - 2, w, 2);
+    const y = i * h / 8; g.fillStyle = `hsl(28, ${36 + R() * 14}%, ${21 + R() * 9}%)`; g.fillRect(0, y, w, h / 8 - 2);
+    g.strokeStyle = 'rgba(0,0,0,.20)'; g.lineWidth = 1.2;
+    for (let k = 0; k < 16; k++) { g.beginPath(); const yy = y + R() * h / 8; g.moveTo(0, yy); g.bezierCurveTo(w * .3, yy + R() * 4 - 2, w * .6, yy + R() * 4 - 2, w, yy); g.stroke(); }
+    g.fillStyle = 'rgba(20,10,5,.65)'; g.fillRect(0, y + h / 8 - 2, w, 2);
   }
 }, true);
-const sailTex = canvasTex(256, 256, (g, w, h) => {
+const woodBump = canvasTex(256, 256, (g, w, h) => {
+  const R = rnd(17);
+  g.fillStyle = '#888'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 8; i++) {
+    const y = i * h / 8;
+    g.fillStyle = `rgb(${120 + (R() * 30 | 0)},${120 + (R() * 30 | 0)},${120 + (R() * 30 | 0)})`; g.fillRect(0, y, w, h / 8 - 2);
+    g.strokeStyle = 'rgba(90,90,90,.45)';
+    for (let k = 0; k < 18; k++) { g.beginPath(); const yy = y + R() * h / 8; g.moveTo(0, yy); g.bezierCurveTo(w * .35, yy + R() * 3 - 1.5, w * .7, yy + R() * 3 - 1.5, w, yy); g.stroke(); }
+    g.fillStyle = '#242424'; g.fillRect(0, y + h / 8 - 2, w, 2);
+  }
+}, true);
+const outriggerHullTex = canvasTex(512, 256, (g, w, h) => {
+  const R = rnd(23);
+  g.fillStyle = '#6a4427'; g.fillRect(0, 0, w, h);
+  const planks = 10;
+  for (let i = 0; i < planks; i++) {
+    const y = i * h / planks, ph = h / planks;
+    g.fillStyle = `hsl(26, ${38 + R() * 14}%, ${22 + R() * 8}%)`; g.fillRect(0, y, w, ph - 1.5);
+    g.strokeStyle = 'rgba(24,12,4,.22)'; g.lineWidth = 1.1;
+    for (let k = 0; k < 14; k++) { const yy = y + R() * ph; g.beginPath(); g.moveTo(0, yy); g.bezierCurveTo(w * .3, yy + R() * 4 - 2, w * .65, yy + R() * 4 - 2, w, yy); g.stroke(); }
+    g.fillStyle = 'rgba(18,9,3,.55)'; g.fillRect(0, y + ph - 1.5, w, 1.5);
+  }
+  // 船緣傳統雕刻紋飾帶（上下邊緣各一道南島幾何三角帶）
+  const bandH = h * 0.11;
+  for (const by of [0, h - bandH]) {
+    g.fillStyle = '#241b16'; g.fillRect(0, by, w, bandH);
+    g.fillStyle = '#d9ccb2';
+    const step = 24, dir = by === 0 ? 1 : -1, base = by === 0 ? bandH - 2 : by + 2;
+    for (let x = 0; x < w; x += step) {
+      g.beginPath(); g.moveTo(x + 2, base); g.lineTo(x + step * 0.5, base - dir * (bandH * 0.65)); g.lineTo(x + step - 2, base); g.closePath(); g.fill();
+    }
+    g.fillStyle = '#a33b28'; g.fillRect(0, by === 0 ? bandH : by - 4, w, 4);
+  }
+  // 吃水線以下呈現較深色的濕潤木材與防污底層
+  const wet = g.createLinearGradient(0, 0, 0, h);
+  wet.addColorStop(0.0, 'rgba(0,0,0,0)');
+  wet.addColorStop(0.24, 'rgba(12,8,4,0.06)');
+  wet.addColorStop(0.36, 'rgba(12,8,4,0.34)');
+  wet.addColorStop(0.50, 'rgba(8,6,4,0.44)');
+  wet.addColorStop(0.64, 'rgba(12,8,4,0.34)');
+  wet.addColorStop(0.76, 'rgba(12,8,4,0.06)');
+  wet.addColorStop(1.0, 'rgba(0,0,0,0)');
+  g.fillStyle = wet; g.fillRect(0, 0, w, h);
+});
+const outriggerHullRough = canvasTex(512, 256, (g, w, h) => {
+  const rg = g.createLinearGradient(0, 0, 0, h);
+  rg.addColorStop(0.0, 'rgb(174,174,174)');
+  rg.addColorStop(0.24, 'rgb(165,165,165)');
+  rg.addColorStop(0.36, 'rgb(70,70,70)');
+  rg.addColorStop(0.50, 'rgb(56,56,56)');
+  rg.addColorStop(0.64, 'rgb(70,70,70)');
+  rg.addColorStop(0.76, 'rgb(165,165,165)');
+  rg.addColorStop(1.0, 'rgb(174,174,174)');
+  g.fillStyle = rg; g.fillRect(0, 0, w, h);
+});
+const sailTex = canvasTex(512, 512, (g, w, h) => {
   const R = rnd(5);
-  g.fillStyle = '#c8b27f'; g.fillRect(0, 0, w, h);
-  for (let x = 0; x < w; x += 8) for (let y = 0; y < h; y += 8) {
-    const odd = ((x + y) / 8) % 2;
-    g.fillStyle = odd ? `rgba(120,90,40,${0.12 + R() * 0.08})` : `rgba(255,240,200,${0.08 + R() * 0.06})`;
-    g.fillRect(x, y, 8, 8);
+  g.fillStyle = '#cdb786'; g.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 6) for (let x = 0; x < w; x += 6) {
+    const odd = ((x + y) / 6) % 2;
+    g.fillStyle = odd ? `rgba(115,82,36,${0.10 + R() * 0.08})` : `rgba(255,244,210,${0.08 + R() * 0.06})`;
+    g.fillRect(x, y, 6, 6);
   }
-  g.strokeStyle = 'rgba(90,60,25,.55)'; g.lineWidth = 2;
-  for (let x = 0; x < w; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+  // 水平拼接縫線與竹製帆條壓紋
+  g.strokeStyle = 'rgba(85,55,24,.38)'; g.lineWidth = 2;
+  for (let y = h * 0.16; y < h; y += h * 0.16) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+  g.fillStyle = 'rgba(72,46,20,.28)';
+  for (const r of [0.30, 0.54, 0.76]) g.fillRect(w * 0.14, h * r - 2.5, w * 0.86, 5);
+  // 帆腳、帆耳、帆頭補強三角布
+  g.fillStyle = 'rgba(135,96,52,.45)';
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(w * 0.22, 0); g.lineTo(0, h * 0.18); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(0, h); g.lineTo(w * 0.2, h); g.lineTo(0, h * 0.8); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(w, h); g.lineTo(w * 0.78, h); g.lineTo(w, h * 0.82); g.closePath(); g.fill();
+  // 前緣滾邊與細索孔邊
+  g.fillStyle = 'rgba(90,62,30,.35)'; g.fillRect(0, 0, 10, h);
+});
+const sailBump = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 3) for (let x = 0; x < w; x += 3) {
+    g.fillStyle = ((x + y) / 3) % 2 ? '#989898' : '#6c6c6c';
+    g.fillRect(x, y, 3, 3);
+  }
+  g.fillStyle = '#b8b8b8';
+  for (const r of [0.30, 0.54, 0.76]) g.fillRect(w * 0.14, h * r - 2, w * 0.86, 4);
+});
+const carbonBump = canvasTex(128, 128, (g, w, h) => {
+  g.fillStyle = '#707070'; g.fillRect(0, 0, w, h);
+  const s = 16;
+  for (let y = 0; y < h; y += s) for (let x = 0; x < w; x += s) {
+    const diag = ((x + y) / s) % 2;
+    g.fillStyle = diag ? '#b4b4b4' : '#4a4a4a';
+    g.fillRect(x + 1, y + 1, s - 2, s - 2);
+  }
 }, true);
+carbonBump.repeat.set(8, 8);
+const fHullTex = canvasTex(512, 256, (g, w, h) => {
+  // 中性白色為主，讓 hullPaint.color 與 AI 船色染色維持準確；底部壓深濕水線與甲板止滑紋
+  g.fillStyle = '#f5f7f9'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#e2e8ed'; g.fillRect(0, 0, w, h * 0.14); g.fillRect(0, h * 0.86, w, h * 0.14);
+  // 座艙防滑紋
+  g.fillStyle = 'rgba(40,52,64,.22)';
+  g.fillRect(w * 0.54, 0, w * 0.25, h * 0.12);
+  g.fillRect(w * 0.54, h * 0.88, w * 0.25, h * 0.12);
+  // 水線防污底漆＋濕潤漸層
+  const wl = g.createLinearGradient(0, h * 0.28, 0, h * 0.72);
+  wl.addColorStop(0.0, 'rgba(30,38,46,0)');
+  wl.addColorStop(0.20, 'rgba(32,40,48,0.68)');
+  wl.addColorStop(0.50, 'rgba(22,28,34,0.82)');
+  wl.addColorStop(0.80, 'rgba(32,40,48,0.68)');
+  wl.addColorStop(1.0, 'rgba(30,38,46,0)');
+  g.fillStyle = wl; g.fillRect(0, h * 0.28, w, h * 0.44);
+  // 甲板接縫線
+  g.strokeStyle = 'rgba(90,104,118,.35)'; g.lineWidth = 2;
+  g.strokeRect(12, h * 0.15, w - 24, h * 0.70);
+});
+const fHullRough = canvasTex(512, 256, (g, w, h) => {
+  const rg = g.createLinearGradient(0, 0, 0, h);
+  rg.addColorStop(0.0, 'rgb(96,96,96)');
+  rg.addColorStop(0.28, 'rgb(88,88,88)');
+  rg.addColorStop(0.38, 'rgb(46,46,46)');
+  rg.addColorStop(0.50, 'rgb(40,40,40)');
+  rg.addColorStop(0.62, 'rgb(46,46,46)');
+  rg.addColorStop(0.72, 'rgb(88,88,88)');
+  rg.addColorStop(1.0, 'rgb(96,96,96)');
+  g.fillStyle = rg; g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgb(185,185,185)';
+  g.fillRect(w * 0.54, 0, w * 0.25, h * 0.12);
+  g.fillRect(w * 0.54, h * 0.88, w * 0.25, h * 0.12);
+});
+function makeWingTex(bg, accent, accent2, badge) {
+  return canvasTex(512, 512, (g, w, h) => {
+    g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    // 前緣碳纖 D 型鼻樑
+    const le = g.createLinearGradient(0, 0, w * 0.24, 0);
+    le.addColorStop(0, '#272f38'); le.addColorStop(0.85, '#313a45'); le.addColorStop(1, bg);
+    g.fillStyle = le; g.fillRect(0, 0, w * 0.24, h);
+    // 翼根塗裝與斜角賽車條紋
+    g.fillStyle = accent;
+    g.beginPath(); g.moveTo(0, h * 0.66); g.lineTo(w, h * 0.54); g.lineTo(w, h); g.lineTo(0, h); g.closePath(); g.fill();
+    g.fillStyle = accent2;
+    g.beginPath(); g.moveTo(w * 0.18, h * 0.635); g.lineTo(w, h * 0.525); g.lineTo(w, h * 0.56); g.lineTo(w * 0.18, h * 0.67); g.closePath(); g.fill();
+    // 翼肋與後緣襟翼轉軸陰影
+    g.fillStyle = 'rgba(20,26,32,.32)'; g.fillRect(w * 0.615, 0, 4, h);
+    g.strokeStyle = 'rgba(130,145,160,.45)'; g.lineWidth = 2;
+    for (let i = 1; i < 9; i++) { const y = i * h / 9; g.beginPath(); g.moveTo(w * 0.2, y); g.lineTo(w, y); g.stroke(); }
+    // 兩片高亮偏光透明 Mylar 觀景窗格
+    for (const [wy, wh] of [[h * 0.66, h * 0.12], [h * 0.45, h * 0.11]]) {
+      const wg = g.createLinearGradient(w * 0.26, wy, w * 0.58, wy + wh);
+      wg.addColorStop(0, '#6e879c'); wg.addColorStop(0.45, '#9cb6c9'); wg.addColorStop(1, '#587186');
+      g.fillStyle = wg; g.fillRect(w * 0.26, wy, w * 0.32, wh);
+      g.strokeStyle = '#252e37'; g.lineWidth = 5; g.strokeRect(w * 0.26, wy, w * 0.32, wh);
+    }
+    // 隊號標誌
+    g.fillStyle = '#f2f6f8'; g.font = 'bold 48px "Noto Sans TC", sans-serif'; g.textAlign = 'center';
+    g.fillText(badge, w * 0.42, h * 0.36);
+    g.fillStyle = accent; g.fillRect(w * 0.26, h * 0.12, w * 0.32, 12);
+  });
+}
+const wingTex = makeWingTex('#eef3f5', '#1d8a5b', '#e2b13b', 'TWN');
+wingTex.wrapS = wingTex.wrapT = THREE.ClampToEdgeWrapping; wingTex.flipY = true;
+const wingTexFast = makeWingTex('#343d48', '#ef6d22', '#f5b342', '01');
+wingTexFast.wrapS = wingTexFast.wrapT = THREE.ClampToEdgeWrapping; wingTexFast.flipY = true;
+const wingRough = canvasTex(512, 512, (g, w, h) => {
+  g.fillStyle = 'rgb(128,128,128)'; g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgb(155,155,155)'; g.fillRect(0, 0, w * 0.23, h);
+  g.fillStyle = 'rgb(44,44,44)';
+  g.fillRect(w * 0.26, h * 0.66, w * 0.32, h * 0.12);
+  g.fillRect(w * 0.26, h * 0.45, w * 0.32, h * 0.11);
+});
+wingRough.wrapS = wingRough.wrapT = THREE.ClampToEdgeWrapping; wingRough.flipY = true;
+const netTex = canvasTex(256, 256, (g, w, h) => {
+  g.clearRect(0, 0, w, h);
+  // 細密編織菱形網格
+  const step = 16;
+  g.strokeStyle = 'rgba(38,46,54,0.94)'; g.lineWidth = 3.2;
+  for (let i = -w; i <= w * 2; i += step) {
+    g.beginPath(); g.moveTo(i, 0); g.lineTo(i + h, h); g.stroke();
+    g.beginPath(); g.moveTo(i, 0); g.lineTo(i - h, h); g.stroke();
+  }
+  g.strokeStyle = 'rgba(78,90,102,0.45)'; g.lineWidth = 1.2;
+  for (let i = -w; i <= w * 2; i += step) {
+    g.beginPath(); g.moveTo(i + 1, 0); g.lineTo(i + h + 1, h); g.stroke();
+  }
+}, true);
+netTex.repeat.set(4, 4);
 const puffTex = canvasTex(128, 128, (g, w, h) => {
   const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
   gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.4, 'rgba(255,255,255,.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = gr; g.fillRect(0, 0, w, h);
-});
-const cloudTex = canvasTex(512, 256, (g, w, h) => {
-  const R = rnd(21);
-  for (let i = 0; i < 42; i++) {
-    const x = w * 0.12 + R() * w * 0.76, y = h * 0.4 + R() * h * 0.35 - Math.abs(x - w / 2) / w * 40;
-    const r = 26 + R() * 60;
-    const gr = g.createRadialGradient(x, y, 0, x, y, r);
-    const sh = 0.86 + R() * 0.14;
-    gr.addColorStop(0, `rgba(${255 * sh | 0},${255 * sh | 0},${255 * sh | 0},.55)`); gr.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
-  }
 });
 
 // ---------------- Terrain ----------------
@@ -439,7 +667,7 @@ void main() {
   float dens = uFogD * (1.0 - 0.45 * smoothstep(0.0, 700.0, h));
   float haze = 1.0 - exp(-pow(dens * dist, 1.55));
   vec3 hc = skyCol(normalize(vec3(V.x, 0.035 * length(V.xz), V.z)));
-  gl_FragColor = vec4(mix(col, hc * 0.97, haze), 1.0);
+  gl_FragColor = vec4(filmic(mix(col, hc * 0.97, haze)), 1.0);
 }`
 });
 
@@ -638,7 +866,7 @@ function rippleTexture(N, seed) {
   }
   const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true;
-  t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 4; t.needsUpdate = true;
+  t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = MAX_ANISO; t.needsUpdate = true;
   return t;
 }
 // 泡沫紋理：週期性脊狀雜訊，形成破碎、牽絲的白沫
@@ -668,6 +896,7 @@ const oceanMat = new THREE.ShaderMaterial({
   uniforms: U, side: THREE.DoubleSide, fog: false,
   vertexShader: `
 uniform float uTime; uniform vec4 uW[6]; uniform vec4 uW2[6]; uniform vec3 uCamPos;
+uniform vec4 uBoat; uniform vec4 uHullC; uniform mat4 uBoatInv; uniform float uHullMask; uniform float uBoatUpY;
 varying vec3 vPos; varying vec3 vN; varying float vJac; varying float vH; varying vec2 vBase;
 void main() {
   vec3 p = (modelMatrix * vec4(position, 1.0)).xyz;
@@ -689,7 +918,35 @@ void main() {
   p += disp;
   vN = vec3(-nx, 1.0 - ny, -nz);
   vJac = (1.0 - jxx) * (1.0 - jzz) - jxz * jxz;
-  vH = disp.y; vPos = p;
+  vH = disp.y;
+  vec2 bd = p.xz - uBoat.xy;
+  if (uHullMask > 0.001 && dot(bd, bd) < 169.0) {
+    vec3 lp = (uBoatInv * vec4(p, 1.0)).xyz;
+    float depress = 0.0;
+    if (uHullC.z > 0.5) {
+      float zc = clamp(lp.z, -3.6, 3.6);
+      float t = abs(zc) / 3.6;
+      float hb = 0.5 * pow(max(0.0, 1.0 - pow(t, 2.3)), 0.62);
+      float gy = 0.42 + 0.42 * pow(t, 4.0) - 0.08;
+      float mx = 1.0 - smoothstep(hb + 0.15, hb + 1.6, abs(lp.x));
+      float mz = 1.0 - smoothstep(3.55, 4.8, abs(lp.z));
+      float m = mx * mz;
+      if (m > 0.0 && lp.y > gy) depress = max(depress, (lp.y - gy) * m);
+    } else {
+      float zc = clamp(lp.z, -7.5, 7.5);
+      float tf = (zc + 7.5) / 15.0;
+      float bow = pow(min(1.0, tf / 0.55), 0.55);
+      float stern = 0.72 + 0.28 * min(1.0, (1.0 - tf) / 0.12);
+      float hb = 0.42 * bow * (tf > 0.88 ? stern : 1.0);
+      float topH = 0.52 + 0.14 * bow;
+      float mH = (1.0 - smoothstep(hb + 0.15, hb + 1.8, abs(abs(lp.x) - 4.4))) * (1.0 - smoothstep(7.4, 9.0, abs(lp.z)));
+      if (mH > 0.0 && lp.y > topH) depress = max(depress, (lp.y - topH) * mH);
+      float mT = (1.0 - smoothstep(4.2, 5.6, abs(lp.x))) * (1.0 - smoothstep(3.3, 4.7, abs(lp.z - 0.4)));
+      if (mT > 0.0 && lp.y > 0.56) depress = max(depress, (lp.y - 0.56) * mT);
+    }
+    p.y -= (depress / max(uBoatUpY, 0.55)) * uHullMask;
+  }
+  vPos = p;
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
 }`,
   fragmentShader: SKY_GLSL + NOISE_GLSL + `
@@ -699,6 +956,7 @@ uniform sampler2D uNormTex; uniform sampler2D uFoamTex; uniform float uFoamJ;
 uniform vec4 uTrail[${TRAIL_N}]; uniform vec4 uBoat; uniform vec2 uShadowOff; uniform vec4 uSailSh;
 uniform vec3 uGust; uniform vec3 uFloatImm; uniform float uRain; uniform float uStreak; uniform float uLight; uniform vec4 uHullC; uniform vec4 uHullS; uniform vec3 uBeams;
 uniform sampler2D uFoamMap; uniform vec3 uFoamC; uniform vec2 uFoamD;
+uniform mat4 uBoatInv; uniform float uHullMask; uniform float uShadowFade;
 varying vec3 vPos; varying vec3 vN; varying float vJac; varying float vH; varying vec2 vBase;
 float gustF(vec2 p) {
   vec2 q = p - uGust.xy * uGust.z * uTime;
@@ -716,6 +974,30 @@ float segDist(vec2 p, vec2 a, vec2 b) {
   return length(pa - ba * h);
 }
 void main() {
+  vec2 bp0 = vPos.xz - uBoat.xy;
+  if (uHullMask > 0.001 && dot(bp0, bp0) < 100.0) {
+    vec3 lp = (uBoatInv * vec4(vPos, 1.0)).xyz;
+    if (uHullC.z > 0.5) {
+      if (abs(lp.z) < 3.56) {
+        float t = abs(lp.z) / 3.6;
+        float hb = 0.5 * pow(max(0.0, 1.0 - pow(t, 2.3)), 0.62);
+        float gy = 0.42 + 0.42 * pow(t, 4.0);
+        float ky = -0.36 * pow(max(0.0, 1.0 - t * t), 0.55) + 0.1 * pow(t, 3.0);
+        if (abs(lp.x) < hb * 0.96 && lp.y < gy + 0.04 && lp.y > ky - 0.15) discard;
+      }
+    } else {
+      if (abs(lp.z) < 7.42) {
+        float tf = (lp.z + 7.5) / 15.0;
+        float bow = pow(min(1.0, tf / 0.55), 0.55);
+        float stern = 0.72 + 0.28 * min(1.0, (1.0 - tf) / 0.12);
+        float hb = 0.42 * bow * (tf > 0.88 ? stern : 1.0);
+        float topY = 0.55 + 0.18 * bow;
+        float botY = 0.55 - 0.62 * pow(min(1.0, tf / 0.4), 0.4);
+        if (abs(abs(lp.x) - 4.4) < hb * 0.94 && lp.y < topY + 0.02 && lp.y > botY - 0.1) discard;
+      }
+      if (abs(lp.x) < 0.34 && lp.z > -2.88 && lp.z < 3.68 && lp.y > 0.58 && lp.y < 1.12) discard;
+    }
+  }
   vec3 V = uCamPos - vPos; float dist = length(V); V /= dist;
   vec3 N = normalize(vN);
 
@@ -759,7 +1041,7 @@ void main() {
     float beam = min(abs(sf - uBeams.x), abs(sf - uBeams.y));
     shadow = max(shadow, step(abs(sr), uBeams.z) * smoothstep(0.16, 0.05, beam) * 0.7);
     shadow = max(shadow, smoothstep(0.9, 0.3, segDist(vPos.xz, uSailSh.xy, uSailSh.zw)) * 0.85);
-
+    shadow *= uShadowFade;
   }
 
   // --- 光照 ---
@@ -774,7 +1056,7 @@ void main() {
   float thru = pow(max(dot(V, -L) * 0.5 + 0.5, 0.0), 4.0);
   float facing = max(dot(N, L), 0.0);
   vec3 water = uDeep * (0.75 + 0.35 * N.y);
-  water += uSss * (crest * crest * (0.35 + 1.1 * thru) + facing * 0.12) * lit;
+  water += uSss * (smoothstep(0.12, 0.92, crest) * (0.35 + 1.25 * thru) + facing * 0.14) * lit;
   float sh = 1.0 - smoothstep(0.5, 14.0, depth);
   water = mix(water, vec3(0.10, 0.50, 0.48) * (0.7 + 0.3 * lit), sh * 0.75);
   vec3 col = mix(water, refl, fres);
@@ -810,17 +1092,17 @@ void main() {
 
   float fog = 1.0 - exp(-pow(uFogD * dist, 2.0));
   if (fog > 0.002) col = mix(col, skyCol(normalize(vec3(-V.x, 0.015, -V.z))), fog);   // 近處不必算霧色
-  gl_FragColor = vec4(col, 1.0);
+  gl_FragColor = vec4(filmic(col), 1.0);
 }`
 });
-const ocean = new THREE.Mesh(oceanGeometry(lowPower ? 150 : 210, lowPower ? 176 : 256), oceanMat);
+const ocean = new THREE.Mesh(oceanGeometry(lowPower ? 105 : 140, lowPower ? 120 : 168), oceanMat);
 ocean.frustumCulled = false; ocean.renderOrder = 2;
 scene.add(ocean);
 
 // ---------------- Foam accumulation map ----------------
 // 以船為中心、256 m 見方的俯視貼圖，每幀更新一次：舊的泡沫慢慢衰減、擴散，再疊上新的航跡、船身浪花與碎浪。
 // 這樣每個海面像素只要讀一次貼圖，不必每個像素都去算 19 段航跡；而且泡沫會真的「留下來」。
-const FOAM_N = 512, FOAM_S = 256;
+const FOAM_N = lowPower ? 256 : 384, FOAM_S = 256;
 const foamOpts = { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat, type: THREE.UnsignedByteType, depthBuffer: false, stencilBuffer: false, generateMipmaps: false };
 const foamRT = [new THREE.WebGLRenderTarget(FOAM_N, FOAM_N, foamOpts), new THREE.WebGLRenderTarget(FOAM_N, FOAM_N, foamOpts)];
 let foamIdx = 0;
@@ -909,12 +1191,13 @@ for (const rt of foamRT) { renderer.setRenderTarget(rt); renderer.clear(); }
 renderer.setRenderTarget(null);
 U.uFoamMap.value = foamRT[0].texture;
 // 表層漂流：風吹水面的漂流（約風速 3%）＋波浪的斯托克斯漂流（各成分 ω·k·a² 相加），方向朝下風
-const foamDrift = new THREE.Vector2();
+const foamDrift = new THREE.Vector2(), _drift = { x: 0, z: 0 };
 function surfaceDrift() {
   let stokes = 0;
   for (const w of env.waves) stokes += Math.sqrt(G * w.k) * w.k * w.a * w.a;
   const a = env.windBase * D2R, s = 0.03 * env.windSpeed + stokes;
-  return { x: -Math.sin(a) * s, z: Math.cos(a) * s };
+  _drift.x = -Math.sin(a) * s; _drift.z = Math.cos(a) * s;
+  return _drift;
 }
 function updateFoamMap(dt) {
   const tx = FOAM_S / FOAM_N;
@@ -936,21 +1219,6 @@ function updateFoamMap(dt) {
   renderer.setRenderTarget(foamRT[1 - foamIdx]); renderer.render(foamScene, foamCam); renderer.setRenderTarget(null);
   foamIdx = 1 - foamIdx;
   U.uFoamMap.value = foamRT[foamIdx].texture; U.uFoamC.value.set(cx, cz, FOAM_S); U.uFoamD.value.copy(foamDrift);
-}
-
-// ---------------- Clouds ----------------
-const clouds = new THREE.Group(); scene.add(clouds);
-{
-  const R = rnd(77);
-  for (let i = 0; i < 0; i++) {
-    const m = new THREE.SpriteMaterial({ map: cloudTex, transparent: true, depthWrite: false, fog: false, opacity: 0.85 });
-    const s = new THREE.Sprite(m);
-    const a = R() * TAU, d = 2600 + R() * 4500;
-    s.position.set(Math.cos(a) * d, 380 + R() * 520, Math.sin(a) * d);
-    const sc = 900 + R() * 1300; s.scale.set(sc, sc * 0.42, 1);
-    s.renderOrder = -5;
-    clouds.add(s);
-  }
 }
 
 // ---------------- Sun glare ----------------
@@ -977,6 +1245,165 @@ function cloudShadeCPU(x, z) {
 }
 let sunCover = 0;
 
+// ---------------- GPU Geometry Builders ----------------
+function bakeGeo(geo, pos, rot, scl) {
+  if (scl) {
+    geo.scale(scl[0], scl[1], scl[2]);
+    if (scl[0] * scl[1] * scl[2] < 0) {
+      if (!geo.index) {
+        const c = geo.attributes.position.count, idx = new Uint16Array(c);
+        for (let i = 0; i < c; i++) idx[i] = i;
+        geo.setIndex(new THREE.BufferAttribute(idx, 1));
+      }
+      const a = geo.index.array;
+      for (let i = 0; i < a.length; i += 3) { const t = a[i + 1]; a[i + 1] = a[i + 2]; a[i + 2] = t; }
+      geo.index.needsUpdate = true;
+    }
+    geo.computeVertexNormals();
+  }
+  if (rot) { if (rot[2]) geo.rotateZ(rot[2]); if (rot[1]) geo.rotateY(rot[1]); if (rot[0]) geo.rotateX(rot[0]); }
+  if (pos) geo.translate(pos[0], pos[1], pos[2]);
+  return geo;
+}
+function mergeGeos(geos) {
+  let totalV = 0, totalI = 0;
+  for (const g of geos) {
+    if (!g.attributes.normal) g.computeVertexNormals();
+    const nv = g.attributes.position.count;
+    totalV += nv;
+    totalI += g.index ? g.index.count : nv;
+  }
+  const pos = new Float32Array(totalV * 3), nrm = new Float32Array(totalV * 3), uv = new Float32Array(totalV * 2);
+  const idx = totalV > 65535 ? new Uint32Array(totalI) : new Uint16Array(totalI);
+  let vOff = 0, iOff = 0;
+  for (const g of geos) {
+    const p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv;
+    pos.set(p.array.subarray(0, p.count * 3), vOff * 3);
+    nrm.set(n.array.subarray(0, p.count * 3), vOff * 3);
+    if (u) uv.set(u.array.subarray(0, p.count * 2), vOff * 2);
+    if (g.index) {
+      const a = g.index.array, cnt = g.index.count;
+      for (let k = 0; k < cnt; k++) idx[iOff + k] = a[k] + vOff;
+      iOff += cnt;
+    } else {
+      for (let k = 0; k < p.count; k++) idx[iOff + k] = k + vOff;
+      iOff += p.count;
+    }
+    vOff += p.count;
+    g.dispose();
+  }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  out.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+  out.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  out.setIndex(new THREE.BufferAttribute(idx, 1));
+  return out;
+}
+function curvedTubeGeo(pts, r0, r1, segs = 16, radSegs = 8, cap = true) {
+  const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(p[0], p[1], p[2])));
+  const sampled = curve.getSpacedPoints(segs);
+  const pos = [], uvs = [], idx = [];
+  const tan = new THREE.Vector3(), nrm = new THREE.Vector3(), bin = new THREE.Vector3(), tmp = new THREE.Vector3();
+  for (let i = 0; i <= segs; i++) {
+    const u = i / segs, p = sampled[i];
+    if (i === 0) tan.subVectors(sampled[1], sampled[0]).normalize();
+    else if (i === segs) tan.subVectors(sampled[segs], sampled[segs - 1]).normalize();
+    else tan.subVectors(sampled[i + 1], sampled[i - 1]).normalize();
+    if (i === 0) {
+      tmp.set(Math.abs(tan.y) < 0.9 ? 0 : 1, Math.abs(tan.y) < 0.9 ? 1 : 0, 0);
+      nrm.crossVectors(tmp, tan).normalize();
+    } else {
+      nrm.addScaledVector(tan, -nrm.dot(tan)).normalize();
+    }
+    bin.crossVectors(tan, nrm).normalize();
+    const rad = typeof r0 === 'function' ? r0(u) : lerp(r0, r1, u);
+    for (let j = 0; j <= radSegs; j++) {
+      const a = (j / radSegs) * TAU, ca = Math.cos(a), sa = Math.sin(a);
+      pos.push(p.x + (nrm.x * ca + bin.x * sa) * rad, p.y + (nrm.y * ca + bin.y * sa) * rad, p.z + (nrm.z * ca + bin.z * sa) * rad);
+      uvs.push(u * 2, j / radSegs);
+    }
+  }
+  const stride = radSegs + 1;
+  for (let i = 0; i < segs; i++) for (let j = 0; j < radSegs; j++) {
+    const a = i * stride + j, b = a + stride;
+    idx.push(a, a + 1, b, a + 1, b + 1, b);
+  }
+  if (cap) {
+    for (const end of [0, 1]) {
+      const ring = end ? segs * stride : 0, p = end ? sampled[segs] : sampled[0];
+      const ci = pos.length / 3;
+      pos.push(p.x, p.y, p.z); uvs.push(end, 0.5);
+      for (let j = 0; j < radSegs; j++) {
+        if (end) idx.push(ci, ring + j + 1, ring + j);
+        else idx.push(ci, ring + j, ring + j + 1);
+      }
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+function airfoilBladeGeo(len, chord0, chord1, thick = 0.13, sweepZ = 0, segSpan = 10, segProf = 16) {
+  const pos = [], uvs = [], idx = [];
+  for (let k = 0; k <= segSpan; k++) {
+    const t = k / segSpan, yy = -t * len, c = lerp(chord0, chord1, t), sw = sweepZ * t;
+    for (let j = 0; j <= segProf; j++) {
+      const a = (j / segProf) * TAU, xc = (1 - Math.cos(a)) * 0.5;
+      const th = thick * c * (0.2969 * Math.sqrt(xc) - 0.126 * xc - 0.3516 * xc * xc + 0.2843 * xc ** 3 - 0.1015 * xc ** 4) * 5;
+      pos.push(Math.sin(a) >= 0 ? th : -th, yy, (xc - 0.25) * c + sw);
+      uvs.push(xc, t);
+    }
+  }
+  const stride = segProf + 1;
+  for (let k = 0; k < segSpan; k++) for (let j = 0; j < segProf; j++) {
+    const a = k * stride + j, b = a + 1, c = a + stride, d = c + 1;
+    idx.push(a, b, c, b, d, c);
+  }
+  // 兩端蓋
+  for (const end of [0, 1]) {
+    const ring = end ? segSpan * stride : 0, cy = end ? -len : 0, cz = (end ? sweepZ : 0) + (end ? chord1 : chord0) * 0.2;
+    const ci = pos.length / 3;
+    pos.push(0, cy, cz); uvs.push(0.5, end);
+    for (let j = 0; j < segProf; j++) {
+      if (end) idx.push(ci, ring + j, ring + j + 1);
+      else idx.push(ci, ring + j + 1, ring + j);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+function segGeo(ax, ay, az, bx, by, bz, r, radSegs = 6) {
+  const dx = bx - ax, dy = by - ay, dz = bz - az, len = Math.hypot(dx, dy, dz) || 1;
+  const tx = dx / len, ty = dy / len, tz = dz / len;
+  const rx = Math.abs(ty) < 0.9 ? 0 : 1, ry = Math.abs(ty) < 0.9 ? 1 : 0;
+  let nx = ry * tz, ny = -rx * tz, nz = rx * ty - ry * tx;
+  const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+  const kx = ty * nz - tz * ny, ky = tz * nx - tx * nz, kz = tx * ny - ty * nx;
+  const pos = [], nrm = [], uv = [], idx = [];
+  for (let i = 0; i < 2; i++) {
+    const px = i ? bx : ax, py = i ? by : ay, pz = i ? bz : az;
+    for (let j = 0; j <= radSegs; j++) {
+      const a = (j / radSegs) * TAU, ca = Math.cos(a), sa = Math.sin(a);
+      const vx = nx * ca + kx * sa, vy = ny * ca + ky * sa, vz = nz * ca + kz * sa;
+      pos.push(px + vx * r, py + vy * r, pz + vz * r);
+      nrm.push(vx, vy, vz); uv.push(i, j / radSegs);
+    }
+  }
+  const s = radSegs + 1;
+  for (let j = 0; j < radSegs; j++) idx.push(j, j + 1, s + j, j + 1, s + j + 1, s + j);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  return g;
+}
+
 // ---------------- Boat model ----------------
 const outriggerBoat = new THREE.Group(); outriggerBoat.rotation.order = 'YXZ'; scene.add(outriggerBoat);
 let boat = outriggerBoat;
@@ -985,7 +1412,7 @@ function halfBeam(z) { const t = Math.abs(z) / HL; return 0.5 * Math.pow(Math.ma
 function gunY(z) { const t = z / HL; return 0.42 + 0.42 * Math.pow(t, 4); }
 function keelY(z) { const t = Math.abs(z) / HL; return -0.36 * Math.pow(Math.max(0, 1 - t * t), 0.55) + 0.1 * Math.pow(t, 3); }
 {
-  const NS = 30, NM = 14;
+  const NS = 32, NM = 16;
   const pos = [], uv = [], idx = [];
   for (let i = 0; i <= NS; i++) {
     const z = -HL + (i / NS) * HL * 2;
@@ -993,7 +1420,7 @@ function keelY(z) { const t = Math.abs(z) / HL; return -0.36 * Math.pow(Math.max
     for (let j = 0; j <= NM; j++) {
       const ph = -Math.PI / 2 + (j / NM) * Math.PI;
       pos.push(b * Math.sin(ph), gy - (gy - ky) * Math.pow(Math.cos(ph), 0.75), z);
-      uv.push(i / NS * 3, j / NM);
+      uv.push(i / NS, j / NM);
     }
   }
   for (let i = 0; i < NS; i++) for (let j = 0; j < NM; j++) {
@@ -1004,10 +1431,13 @@ function keelY(z) { const t = Math.abs(z) / HL; return -0.36 * Math.pow(Math.max
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   g.setIndex(idx); g.computeVertexNormals();
-  const hull = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: woodTex, side: THREE.DoubleSide }));
+  const hull = new THREE.Mesh(g, new THREE.MeshStandardMaterial({
+    map: outriggerHullTex, roughnessMap: outriggerHullRough, bumpMap: woodBump, bumpScale: 0.024,
+    roughness: 1.0, metalness: 0.02, envMapIntensity: 1.05, side: THREE.DoubleSide
+  }));
   boat.add(hull);
 
-  // water-mask cap: writes depth only so the sea is not drawn inside the hull
+  // water-mask cap: writes depth only for rival outriggers (player hull uses exact shader cutout)
   const cpos = [], cidx = [];
   for (let i = 0; i <= NS; i++) {
     const z = -HL + (i / NS) * HL * 2, b = halfBeam(z) * 0.98, y = gunY(z) - 0.03;
@@ -1017,49 +1447,109 @@ function keelY(z) { const t = Math.abs(z) / HL; return -0.36 * Math.pow(Math.max
   const cg = new THREE.BufferGeometry();
   cg.setAttribute('position', new THREE.Float32BufferAttribute(cpos, 3)); cg.setIndex(cidx);
   const cap = new THREE.Mesh(cg, new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide }));
-  cap.renderOrder = 1; boat.add(cap);
+  cap.name = 'waterCap'; cap.visible = false; cap.renderOrder = 1; boat.add(cap);
 }
-const darkWood = new THREE.MeshLambertMaterial({ color: 0x4a3322 });
-const lightWood = new THREE.MeshLambertMaterial({ color: 0x8a6a45 });
-const ropeMat = new THREE.MeshLambertMaterial({ color: 0xc9b37a });
-function cyl(r, len, mat, seg) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg || 8), mat); return m; }
-// floor boards
-for (let k = -2; k <= 2; k++) {
-  const fb = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.03, 0.9), lightWood);
-  fb.position.set(0, -0.1, k * 1.05); boat.add(fb);
-}
-// outrigger booms (akas) + floats
-const FX = BOAT.floatX;
-for (const z of [-1.35, 1.45]) {
-  const aka = cyl(0.06, FX * 2 + 0.4, darkWood); aka.rotation.z = Math.PI / 2; aka.position.set(0, gunY(z) + 0.05, z); boat.add(aka);
-  for (const sx of [-1, 1]) {
-    const st = cyl(0.035, 0.52, darkWood); st.position.set(sx * FX, gunY(z) - 0.2, z); boat.add(st);
-    const lash = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.02, 5, 10), ropeMat); lash.position.set(sx * 0.46, gunY(z) + 0.05, z); lash.rotation.y = Math.PI / 2; boat.add(lash);
-  }
-}
-for (const sx of [-1, 1]) {
-  const fl = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), darkWood);
-  fl.scale.set(0.17, 0.15, 2.5); fl.position.set(sx * FX, 0.0, 0.05); boat.add(fl);
-}
-// mast
-const MAST_Z = -0.7, MAST_H = 6.6;
-const mast = cyl(0.075, MAST_H, darkWood, 10); mast.position.set(0, MAST_H / 2 - 0.1, MAST_Z); boat.add(mast);
-// stays (rope lines)
+const darkWood = new THREE.MeshStandardMaterial({ color: 0x563925, roughness: 0.60, metalness: 0.02, bumpMap: woodBump, bumpScale: 0.018, envMapIntensity: 1.05 });
+const lightWood = new THREE.MeshStandardMaterial({ color: 0x99754c, roughness: 0.64, metalness: 0.02, bumpMap: woodBump, bumpScale: 0.015, envMapIntensity: 1.0 });
+const ropeMat = new THREE.MeshStandardMaterial({ color: 0xcab47b, roughness: 0.84, metalness: 0, bumpMap: sailBump, bumpScale: 0.016, envMapIntensity: 0.9, side: THREE.DoubleSide });
+const FX = BOAT.floatX, MAST_Z = -0.7, MAST_H = 6.6;
 {
-  const lineMat = new THREE.LineBasicMaterial({ color: 0x8c7a55 });
-  const pts = [
-    [0, MAST_H - 0.2, MAST_Z, 0, gunY(-HL + 0.2) , -HL + 0.2],
-    [0, MAST_H - 0.2, MAST_Z, -FX, 0.5, -1.35], [0, MAST_H - 0.2, MAST_Z, FX, 0.5, -1.35],
-    [0, MAST_H - 0.2, MAST_Z, -0.45, gunY(1.8), 1.8], [0, MAST_H - 0.2, MAST_Z, 0.45, gunY(1.8), 1.8]
-  ];
-  const arr = []; for (const p of pts) arr.push(...p);
-  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
-  boat.add(new THREE.LineSegments(lg, lineMat));
+  const darkGeos = [], lightGeos = [], ropeGeos = [];
+  // 舷緣實木護欄
+  for (const sx of [-1, 1]) {
+    const pts = [];
+    for (let i = 0; i <= 14; i++) {
+      const z = -HL + 0.08 + (i / 14) * (HL * 2 - 0.16);
+      pts.push([sx * (halfBeam(z) + 0.012), gunY(z) + 0.02, z]);
+    }
+    darkGeos.push(curvedTubeGeo(pts, (u) => 0.026 + 0.015 * Math.sin(u * Math.PI), null, 20, 7));
+  }
+  // 船首與船尾南島翹角雕飾柱
+  darkGeos.push(curvedTubeGeo([[0, 0.72, -3.35], [0, 0.90, -3.64], [0, 1.24, -3.72], [0, 1.48, -3.50]], (u) => 0.056 * (1 - 0.55 * u), null, 14, 8));
+  darkGeos.push(curvedTubeGeo([[0, 0.74, 3.35], [0, 0.92, 3.60], [0, 1.20, 3.68], [0, 1.38, 3.50]], (u) => 0.050 * (1 - 0.52 * u), null, 14, 8));
+  // 船艙內部彎曲肋骨
+  for (const rz of [-2.0, -1.0, 0.0, 1.0, 2.0]) {
+    const pts = [], b = halfBeam(rz) * 0.93, gy = gunY(rz), ky = keelY(rz);
+    for (let j = 0; j <= 8; j++) {
+      const ph = -Math.PI * 0.46 + (j / 8) * Math.PI * 0.92;
+      pts.push([b * Math.sin(ph), gy - (gy - ky) * Math.pow(Math.cos(ph), 0.75) + 0.025, rz]);
+    }
+    darkGeos.push(curvedTubeGeo(pts, 0.02, 0.02, 10, 6));
+  }
+  // 拱形跨桿（aka）與撐腳
+  for (const z of [-1.35, 1.45]) {
+    const gy = gunY(z);
+    darkGeos.push(curvedTubeGeo([
+      [-FX - 0.16, 0.28, z], [-FX * 0.65, 0.47, z], [-0.45, gy + 0.05, z], [0, gy + 0.07, z],
+      [0.45, gy + 0.05, z], [FX * 0.65, 0.47, z], [FX + 0.16, 0.28, z]
+    ], 0.050, 0.050, 20, 8));
+    for (const sx of [-1, 1]) {
+      darkGeos.push(segGeo(sx * FX, 0.30, z, sx * FX, 0.04, z, 0.032, 7));
+      darkGeos.push(segGeo(sx * (FX - 0.32), 0.44, z, sx * FX, 0.10, z, 0.020, 6));
+      // 船緣與浮木綁紮藤繩
+      ropeGeos.push(bakeGeo(new THREE.TorusGeometry(0.068, 0.019, 5, 10), [sx * 0.44, gy + 0.05, z], [0, Math.PI / 2, 0]));
+      ropeGeos.push(bakeGeo(new THREE.TorusGeometry(0.062, 0.017, 5, 10), [sx * FX, 0.28, z], [0, Math.PI / 2, 0]));
+    }
+  }
+  // 流線尖首浮木（ama）
+  const FL = 2.5, FNS = 22, FNM = 12;
+  for (const sx of [-1, 1]) {
+    const fpos = [], fuv = [], fidx = [];
+    for (let i = 0; i <= FNS; i++) {
+      const t = i / FNS, z = -FL + t * FL * 2 + 0.05;
+      const bow = Math.pow(Math.sin(Math.pow(t, 0.85) * Math.PI), 0.72);
+      const lift = Math.max(0, 0.35 - t) * 0.42;
+      const rx = 0.17 * bow, ry = 0.145 * bow;
+      for (let j = 0; j <= FNM; j++) {
+        const a = (j / FNM) * TAU, ca = Math.cos(a), sa = Math.sin(a);
+        const y = lift + (sa < 0 ? Math.pow(-sa, 1.35) * -ry : sa * ry * 0.85);
+        fpos.push(sx * FX + ca * rx, y, z);
+        fuv.push(t * 2, j / FNM);
+      }
+    }
+    const stride = FNM + 1;
+    for (let i = 0; i < FNS; i++) for (let j = 0; j < FNM; j++) {
+      const a = i * stride + j, b = a + stride;
+      fidx.push(a, a + 1, b, a + 1, b + 1, b);
+    }
+    const fg = new THREE.BufferGeometry();
+    fg.setAttribute('position', new THREE.Float32BufferAttribute(fpos, 3));
+    fg.setAttribute('uv', new THREE.Float32BufferAttribute(fuv, 2));
+    fg.setIndex(fidx); fg.computeVertexNormals();
+    darkGeos.push(fg);
+  }
+  // 錐形木桅與頂帽
+  darkGeos.push(bakeGeo(new THREE.CylinderGeometry(0.046, 0.078, MAST_H, 10), [0, MAST_H / 2 - 0.1, MAST_Z]));
+  darkGeos.push(bakeGeo(new THREE.CylinderGeometry(0.068, 0.052, 0.09, 10), [0, MAST_H - 0.09, MAST_Z]));
+  boat.add(new THREE.Mesh(mergeGeos(darkGeos), darkWood));
+
+  // 甲板踏板與三張橫向木座墊
+  for (let k = -2; k <= 2; k++) lightGeos.push(bakeGeo(new THREE.BoxGeometry(0.60, 0.032, 0.86), [0, -0.10, k * 1.05]));
+  for (const sz of [-1.25, 0.25, 1.85]) {
+    const w = halfBeam(sz) * 1.92;
+    lightGeos.push(bakeGeo(new THREE.BoxGeometry(w, 0.045, 0.26), [0, gunY(sz) - 0.06, sz]));
+  }
+  lightGeos.push(bakeGeo(new THREE.BoxGeometry(0.32, 0.08, 0.34), [0, -0.05, MAST_Z]));
+  boat.add(new THREE.Mesh(mergeGeos(lightGeos), lightWood));
+
+  // 立體 3D 桅支索
+  for (const [bx, by, bz] of [
+    [0, gunY(-HL + 0.22), -HL + 0.22],
+    [-FX, 0.30, -1.35], [FX, 0.30, -1.35],
+    [-0.45, gunY(1.8), 1.8], [0.45, gunY(1.8), 1.8]
+  ]) ropeGeos.push(segGeo(0, MAST_H - 0.2, MAST_Z, bx, by, bz, 0.011, 5));
+  boat.add(new THREE.Mesh(mergeGeos(ropeGeos), ropeMat));
 }
 // sail group (rotates with boom angle delta)
 const sailGroup = new THREE.Group(); sailGroup.position.set(0, 0, MAST_Z); boat.add(sailGroup);
 const BOOM_L = 3.25, BOOM_Y = 1.15;
-const boom = cyl(0.05, BOOM_L, darkWood); boom.rotation.x = Math.PI / 2; boom.position.set(0, BOOM_Y, BOOM_L / 2); sailGroup.add(boom);
+{
+  const boomParts = [
+    bakeGeo(new THREE.CylinderGeometry(0.044, 0.054, BOOM_L, 8), [0, BOOM_Y, BOOM_L / 2], [Math.PI / 2, 0, 0]),
+    bakeGeo(new THREE.TorusGeometry(0.08, 0.022, 6, 12, Math.PI * 1.35), [0, BOOM_Y, 0.04], [Math.PI / 2, 0, -Math.PI * 0.18])
+  ];
+  sailGroup.add(new THREE.Mesh(mergeGeos(boomParts), darkWood));
+}
 const TACK = new THREE.Vector3(0, BOOM_Y + 0.05, 0.08), HEAD = new THREE.Vector3(0, MAST_H - 0.25, 0.08), CLEW = new THREE.Vector3(0, BOOM_Y + 0.05, BOOM_L - 0.05);
 const SN = 12, STN = 14;
 const sailGeo = new THREE.BufferGeometry();
@@ -1071,17 +1561,20 @@ const sailBase = new Float32Array((SN + 1) * (STN + 1) * 3);
     const s = i / SN, t = j / STN;
     tmp.copy(TACK).lerp(CLEW, s); tmp2.copy(tmp).lerp(HEAD, t);
     const o = (j * (SN + 1) + i) * 3; sailBase[o] = tmp2.x; sailBase[o + 1] = tmp2.y; sailBase[o + 2] = tmp2.z;
-    uvs.push(tmp2.z / 1.5, tmp2.y / 1.5);
+    uvs.push(s, t);
   }
   for (let j = 0; j < STN; j++) for (let i = 0; i < SN; i++) {
     const a = j * (SN + 1) + i, b = a + SN + 1;
     idx.push(a, a + 1, b, a + 1, b + 1, b);
   }
-  sailGeo.setAttribute('position', new THREE.BufferAttribute(sailBase.slice(), 3));
+  const sailPosAttr = new THREE.BufferAttribute(sailBase.slice(), 3);
+  if (sailPosAttr.setUsage) sailPosAttr.setUsage(THREE.DynamicDrawUsage);
+  sailGeo.setAttribute('position', sailPosAttr);
   sailGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
   sailGeo.setIndex(idx); sailGeo.computeVertexNormals();
 }
-const sail = new THREE.Mesh(sailGeo, new THREE.MeshLambertMaterial({ map: sailTex, side: THREE.DoubleSide }));
+const sailMat = new THREE.MeshStandardMaterial({ map: sailTex, bumpMap: sailBump, bumpScale: 0.018, roughness: 0.86, metalness: 0, side: THREE.DoubleSide, emissive: new THREE.Color(0x281e0f), emissiveIntensity: 0.25 });
+const sail = new THREE.Mesh(sailGeo, sailMat);
 sailGroup.add(sail);
 // 風信帶（telltales）：帆兩面各兩條小布條。氣流順著帆面走時會平順往後飄，
 // 帆收太緊（失速）下風面的會亂翻，放太鬆時上風面的會抖起來
@@ -1096,18 +1589,29 @@ TT.forEach((t, n) => {
   for (let k = 0; k < TT_SEG; k++) { const a = base + k * 2; ttIdx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
 });
 const ttGeo = new THREE.BufferGeometry();
-ttGeo.setAttribute('position', new THREE.BufferAttribute(ttPos, 3));
+const ttPosAttr = new THREE.BufferAttribute(ttPos, 3);
+if (ttPosAttr.setUsage) ttPosAttr.setUsage(THREE.DynamicDrawUsage);
+ttGeo.setAttribute('position', ttPosAttr);
 ttGeo.setAttribute('color', new THREE.BufferAttribute(ttCol, 3));
 ttGeo.setIndex(ttIdx);
 const telltales = new THREE.Mesh(ttGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }));
-telltales.frustumCulled = false; sailGroup.add(telltales);
+telltales.frustumCulled = false; telltales.userData.noRival = true; sailGroup.add(telltales);
 const ttFlut = TT.map(() => 0);
-// 帆索：從帆桁末端拉到船尾。帆被風壓在帆索上時繃直，沒吃到風時會垂下來
+// 立體帆索（mainsheet 3D rope ribbon）：從帆桁末端拉到船尾，吃風繃直、鬆弛自然下垂
 const SHEET_N = 12;
 const sheetGeo = new THREE.BufferGeometry();
-sheetGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((SHEET_N + 1) * 3), 3));
-const sheetLine = new THREE.Line(sheetGeo, new THREE.LineBasicMaterial({ color: 0xd8c690 }));
-sheetLine.frustumCulled = false; boat.add(sheetLine);
+{
+  const spos = new THREE.BufferAttribute(new Float32Array((SHEET_N + 1) * 2 * 3), 3);
+  if (spos.setUsage) spos.setUsage(THREE.DynamicDrawUsage);
+  sheetGeo.setAttribute('position', spos);
+  const suv = [], sidx = [];
+  for (let k = 0; k <= SHEET_N; k++) suv.push(k / SHEET_N, 0, k / SHEET_N, 1);
+  for (let k = 0; k < SHEET_N; k++) { const a = k * 2; sidx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  sheetGeo.setAttribute('uv', new THREE.Float32BufferAttribute(suv, 2));
+  sheetGeo.setIndex(sidx);
+}
+const sheetLine = new THREE.Mesh(sheetGeo, ropeMat);
+sheetLine.frustumCulled = false; sheetLine.userData.noRival = true; boat.add(sheetLine);
 
 // pennant at masthead (points where apparent wind blows)
 const pennant = new THREE.Group(); pennant.position.set(0, MAST_H - 0.05, MAST_Z); boat.add(pennant);
@@ -1117,89 +1621,204 @@ const pennant = new THREE.Group(); pennant.position.set(0, MAST_H - 0.05, MAST_Z
   g.computeVertexNormals();
   pennant.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xc8342c, side: THREE.DoubleSide })));
 }
-// steering oar
+// steering oar (merged shaft + tapered paddle blade)
 const oar = new THREE.Group(); oar.position.set(0.32, gunY(HL - 0.35) + 0.05, HL - 0.35); boat.add(oar);
 {
-  const shaft = cyl(0.035, 2.4, lightWood); shaft.rotation.x = 0.85; shaft.position.set(0, -0.35, 0.75); oar.add(shaft);
-  const blade = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.55, 0.28), lightWood); blade.position.set(0, -1.1, 1.55); blade.rotation.x = 0.85; oar.add(blade);
+  const oarGeos = [
+    bakeGeo(new THREE.CylinderGeometry(0.032, 0.038, 2.45, 8), [0, -0.35, 0.75], [0.85, 0, 0]),
+    bakeGeo(new THREE.CylinderGeometry(0.04, 0.15, 0.72, 8), [0, -1.12, 1.56], [0.85, 0, 0], [0.22, 1, 1])
+  ];
+  oar.add(new THREE.Mesh(mergeGeos(oarGeos), lightWood));
 }
-// cargo: jade pieces and bundles
-const jadeMat = new THREE.MeshStandardMaterial({ color: 0x2f8a5f, roughness: 0.35, metalness: 0.05, emissive: 0x0a2618 });
-const sackMat = new THREE.MeshLambertMaterial({ color: 0x9b8559 });
+// cargo: merged jade pieces and supply bundles
+const jadeMat = new THREE.MeshStandardMaterial({ color: 0x2f8a5f, roughness: 0.22, metalness: 0.05, emissive: 0x0a2618, envMapIntensity: 1.4 });
+const sackMat = new THREE.MeshStandardMaterial({ color: 0x9b8559, roughness: 0.86, metalness: 0, bumpMap: sailBump, bumpScale: 0.02 });
 {
-  const R = rnd(3);
+  const R = rnd(3), jadeGeos = [], sackGeos = [];
   for (let i = 0; i < 7; i++) {
-    const j = new THREE.Mesh(new THREE.DodecahedronGeometry(0.12 + R() * 0.08, 0), jadeMat);
-    j.scale.set(1.3, 0.6, 1); j.position.set((R() - 0.5) * 0.45, -0.02, 0.4 + R() * 1.0); j.rotation.set(R() * 3, R() * 3, R() * 3); boat.add(j);
+    jadeGeos.push(bakeGeo(new THREE.DodecahedronGeometry(0.12 + R() * 0.08, 0),
+      [(R() - 0.5) * 0.45, -0.02, 0.4 + R() * 1.0], [R() * 3, R() * 3, R() * 3], [1.3, 0.6, 1]));
   }
   for (let i = 0; i < 4; i++) {
-    const s = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), sackMat);
-    s.scale.set(1, 0.7, 1.3); s.position.set((i % 2 ? 0.14 : -0.14), 0.05, -1.9 + i * 0.35); boat.add(s);
+    sackGeos.push(bakeGeo(new THREE.SphereGeometry(0.22, 10, 8),
+      [(i % 2 ? 0.14 : -0.14), 0.05, -1.9 + i * 0.35], null, [1, 0.7, 1.3]));
   }
+  const jMesh = new THREE.Mesh(mergeGeos(jadeGeos), jadeMat); jMesh.userData.noRival = true; boat.add(jMesh);
+  const sMesh = new THREE.Mesh(mergeGeos(sackGeos), sackMat); sMesh.userData.noRival = true; boat.add(sMesh);
 }
-// sailor (hidden in deck view)
-const sailor = new THREE.Group(); sailor.position.set(0, 0.05, 2.75); boat.add(sailor);
+// sailor (hidden in deck view, seated with woven conical sun hat)
+const sailor = new THREE.Group(); sailor.position.set(0, 0.05, 2.65); sailor.userData.noRival = true; boat.add(sailor);
 {
-  const skin = new THREE.MeshLambertMaterial({ color: 0x7a4f33 });
-  const cloth = new THREE.MeshLambertMaterial({ color: 0x5a3f2a });
-  const body = cyl(0.17, 0.62, cloth, 8); body.position.y = 0.55; sailor.add(body);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10), skin); head.position.y = 1.0; sailor.add(head);
-  const arm = cyl(0.05, 0.55, skin); arm.position.set(0.2, 0.66, 0.15); arm.rotation.x = -1.0; sailor.add(arm);
+  const skinMat = new THREE.MeshStandardMaterial({ color: 0x845436, roughness: 0.68, metalness: 0 });
+  const tunicMat = new THREE.MeshStandardMaterial({ color: 0x563d29, roughness: 0.85, bumpMap: sailBump, bumpScale: 0.014 });
+  const hatMat = new THREE.MeshStandardMaterial({ color: 0xc8b27c, roughness: 0.82, bumpMap: sailBump, bumpScale: 0.018 });
+  const skinGeos = [
+    bakeGeo(new THREE.SphereGeometry(0.125, 12, 10), [0, 0.99, 0]),
+    bakeGeo(new THREE.CylinderGeometry(0.042, 0.048, 0.12, 8), [0, 0.86, 0]),
+    bakeGeo(new THREE.CylinderGeometry(0.04, 0.046, 0.48, 7), [0.22, 0.65, 0.24], [-1.05, 0, -0.15]),
+    bakeGeo(new THREE.CylinderGeometry(0.04, 0.046, 0.44, 7), [-0.21, 0.68, 0.16], [-0.95, 0, 0.22])
+  ];
+  const tunicGeos = [
+    bakeGeo(new THREE.CylinderGeometry(0.20, 0.17, 0.56, 10), [0, 0.55, 0]),
+    bakeGeo(new THREE.CylinderGeometry(0.18, 0.21, 0.26, 10), [0, 0.24, 0.05], [0.25, 0, 0]),
+    bakeGeo(new THREE.BoxGeometry(0.46, 0.12, 0.20), [0, 0.77, 0])
+  ];
+  const hatGeo = bakeGeo(new THREE.ConeGeometry(0.27, 0.14, 14), [0, 1.11, 0.01], [0.08, 0, 0]);
+  sailor.add(new THREE.Mesh(mergeGeos(skinGeos), skinMat));
+  sailor.add(new THREE.Mesh(mergeGeos(tunicGeos), tunicMat));
+  sailor.add(new THREE.Mesh(hatGeo, hatMat));
 }
 
 boat.traverse((o) => { if (o.isMesh && o.material.colorWrite !== false) { o.castShadow = true; o.receiveShadow = true; } });
 pennant.traverse((o) => { o.castShadow = false; });
+telltales.castShadow = false;
 
 // ---------------- Foiling catamaran model ----------------
-// 參考 SailGP F50 的比例：兩個細長船身、硬帆翼、L 型水翼（下風側放下、上風側收起）、T 型舵
+// 參考 SailGP F50 的比例：兩個細長穿浪船身、空氣動力碳纖翼座與雙橫樑、L 型翼型水翼、T 型舵
 const foilerBoat = new THREE.Group(); foilerBoat.rotation.order = 'YXZ'; foilerBoat.visible = false; scene.add(foilerBoat);
-const carbon = new THREE.MeshStandardMaterial({ color: 0x1b2127, roughness: 0.45, metalness: 0.2 });
-const hullPaint = new THREE.MeshStandardMaterial({ color: 0xe9eef0, roughness: 0.35, metalness: 0.05 });
-const jadePaint = new THREE.MeshStandardMaterial({ color: 0x1f8a5c, roughness: 0.4, metalness: 0.1 });
-const foilMat = new THREE.MeshStandardMaterial({ color: 0x2a3036, roughness: 0.3, metalness: 0.5 });
+const carbon = new THREE.MeshStandardMaterial({
+  color: 0x2c3540, roughness: 0.36, metalness: 0.22, bumpMap: carbonBump, bumpScale: 0.006, roughnessMap: carbonBump, envMapIntensity: 0.75
+});
+const hullPaint = new THREE.MeshStandardMaterial({
+  color: 0xe9eef0, map: fHullTex, roughnessMap: fHullRough, roughness: 1.0, metalness: 0.06, envMapIntensity: 0.68
+});
+const jadePaint = new THREE.MeshStandardMaterial({ color: 0x1f8a5c, roughness: 0.30, metalness: 0.10, envMapIntensity: 0.70 });
+const foilMat = new THREE.MeshStandardMaterial({
+  color: 0x343e48, roughness: 0.28, metalness: 0.40, bumpMap: carbonBump, bumpScale: 0.005, envMapIntensity: 0.80
+});
 const FH = FOILER.hullX, HALF_L = 7.5;
-// 船身：細長、船頭尖、船尾平，截面是上寬下窄的 U 形
-function foilerHullGeo() {
-  const NS = 36, NM = 16, pos = [], idx = [];
+// 船身：細長穿浪逆艏、硬折角舷側、凹陷式雙人座艙、方平船尾（合併左右兩側為單一 VBO）
+function foilerSingleHullGeo() {
+  const NS = 40, NM = 18, pos = [], uv = [], idx = [];
   for (let i = 0; i <= NS; i++) {
     const t = i / NS, z = -HALF_L + t * HALF_L * 2;
-    const bow = Math.pow(Math.min(1, t / 0.55), 0.55), stern = 0.72 + 0.28 * Math.min(1, (1 - t) / 0.12);
-    const hb = 0.42 * bow * (t > 0.88 ? stern : 1), dep = 0.62 * Math.pow(Math.min(1, t / 0.4), 0.4);
+    const bow = Math.pow(Math.min(1, t / 0.50), 0.50), stern = 0.72 + 0.28 * Math.min(1, (1 - t) / 0.12);
+    const hb = 0.42 * bow * (t > 0.88 ? stern : 1), dep = 0.62 * Math.pow(Math.min(1, t / 0.40), 0.42);
+    const cock = Math.sin(clamp((t - 0.54) / 0.24, 0, 1) * Math.PI);
+    const noseLift = t < 0.08 ? (0.08 - t) * 0.55 : 0;
     for (let j = 0; j <= NM; j++) {
       const a = (j / NM) * TAU;
       const x = Math.sin(a) * hb, yy = Math.cos(a);
-      const y = yy > 0 ? 0.55 + yy * 0.18 * bow : 0.55 + yy * dep;
+      const y = (yy > 0 ? 0.55 + yy * 0.19 * bow - cock * Math.pow(yy, 1.5) * 0.25 : 0.55 - Math.pow(-yy, 0.88) * dep) + noseLift;
       pos.push(x, y, z);
+      uv.push(t, j / NM);
     }
   }
   for (let i = 0; i < NS; i++) for (let j = 0; j < NM; j++) {
     const a = i * (NM + 1) + j, b = a + NM + 1;
-    idx.push(a, a + 1, b, a + 1, b + 1, b);
+    idx.push(a, b, a + 1, a + 1, b, b + 1);
   }
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals();
   return g;
 }
-const fHullGeo = foilerHullGeo();
-for (const sx of [-1, 1]) {
-  const h = new THREE.Mesh(fHullGeo, hullPaint); h.position.x = sx * FH; foilerBoat.add(h);
-  const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.12, 9), jadePaint); stripe.position.set(sx * (FH + sx * 0.41), 0.62, 0.8); foilerBoat.add(stripe);
+const fHullGeo = mergeGeos([bakeGeo(foilerSingleHullGeo(), [-FH, 0, 0]), bakeGeo(foilerSingleHullGeo(), [FH, 0, 0])]);
+foilerBoat.add(new THREE.Mesh(fHullGeo, hullPaint));
+// 貼合船型曲面的賽車彩繪飾條（合併左右兩側為 1 次繪製）
+{
+  const stripeGeos = [];
+  const ST = 20;
+  for (const sx of [-1, 1]) {
+    const pos = [], nrm = [], uv = [], idx = [];
+    for (let i = 0; i <= ST; i++) {
+      const t = lerp(0.16, 0.94, i / ST), z = -HALF_L + t * HALF_L * 2;
+      const bow = Math.pow(Math.min(1, t / 0.50), 0.50), stern = 0.72 + 0.28 * Math.min(1, (1 - t) / 0.12);
+      const hb = 0.42 * bow * (t > 0.88 ? stern : 1);
+      const x = sx * (FH + sx * (hb * 0.99 + 0.008));
+      pos.push(x, 0.50, z, x, 0.62, z);
+      nrm.push(sx, 0, 0, sx, 0, 0);
+      uv.push(i / ST, 0, i / ST, 1);
+    }
+    for (let i = 0; i < ST; i++) {
+      const a = i * 2;
+      if (sx > 0) idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+      else idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
+    }
+    const sg = new THREE.BufferGeometry();
+    sg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    sg.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
+    sg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    sg.setIndex(idx);
+    stripeGeos.push(sg);
+  }
+  foilerBoat.add(new THREE.Mesh(mergeGeos(stripeGeos), jadePaint));
 }
-// 橫樑與中央翼座、網床
-for (const z of [-2.6, 3.4]) {
-  const bm = new THREE.Mesh(new THREE.BoxGeometry(FH * 2, 0.26, 0.38), carbon); bm.position.set(0, 0.95, z); foilerBoat.add(bm);
+// 空氣動力中央翼座、翼型雙橫樑、前斜撐與操舵設備（全部合併為 1 個碳纖 GPU VBO）
+{
+  const carbGeos = [];
+  // 流線型中央翼座機艙（水滴翼型剖面）
+  const NPOD = 22, MPOD = 14, ppos = [], puv = [], pidx = [];
+  for (let i = 0; i <= NPOD; i++) {
+    const t = i / NPOD, z = lerp(-3.15, 4.10, t);
+    const prof = Math.sin(Math.pow(t, 0.78) * Math.PI);
+    const rx = 0.36 * Math.pow(prof, 0.65) + 0.04, ry = 0.25 * Math.pow(prof, 0.6) + 0.04;
+    const cy = 0.88 + 0.08 * Math.sin(t * Math.PI);
+    for (let j = 0; j <= MPOD; j++) {
+      const a = (j / MPOD) * TAU;
+      ppos.push(Math.sin(a) * rx, cy + Math.cos(a) * ry * (Math.cos(a) > 0 ? 1.15 : 0.78), z);
+      puv.push(t * 2, j / MPOD);
+    }
+  }
+  for (let i = 0; i < NPOD; i++) for (let j = 0; j < MPOD; j++) {
+    const a = i * (MPOD + 1) + j, b = a + MPOD + 1;
+    pidx.push(a, b, a + 1, a + 1, b, b + 1);
+  }
+  const podGeo = new THREE.BufferGeometry();
+  podGeo.setAttribute('position', new THREE.Float32BufferAttribute(ppos, 3));
+  podGeo.setAttribute('uv', new THREE.Float32BufferAttribute(puv, 2));
+  podGeo.setIndex(pidx); podGeo.computeVertexNormals();
+  carbGeos.push(podGeo);
+  carbGeos.push(bakeGeo(new THREE.CylinderGeometry(0.32, 0.44, 0.26, 14), [0, 1.04, -0.9]));
+  // 翼型雙橫樑＋船身接縫整流罩
+  for (const z of [-2.6, 3.4]) {
+    carbGeos.push(bakeGeo(airfoilBladeGeo(FH * 2 + 0.2, 0.44, 0.44, 0.14, 0, 4, 12), [-(FH + 0.1), 0.94, z], [0, 0, Math.PI / 2]));
+  }
+  // 船首碳纖斜撐（bowsprit）與前支索
+  carbGeos.push(curvedTubeGeo([[0, 0.88, -3.05], [0, 0.91, -5.4], [0, 0.96, -7.75]], 0.052, 0.022, 10, 7));
+  for (const sx of [-1, 1]) {
+    carbGeos.push(segGeo(0, 0.96, -7.70, sx * FH, 0.64, -6.15, 0.011, 5));
+    carbGeos.push(segGeo(0, 0.90, -3.10, sx * FH, 0.92, -2.6, 0.012, 5));
+    // 操舵手輪與絞盤座
+    carbGeos.push(bakeGeo(new THREE.TorusGeometry(0.18, 0.018, 6, 14), [sx * FH, 1.02, 2.75], [-0.45, 0, 0]));
+    carbGeos.push(bakeGeo(new THREE.CylinderGeometry(0.08, 0.10, 0.36, 8), [sx * FH, 0.85, 1.25]));
+  }
+  foilerBoat.add(new THREE.Mesh(mergeGeos(carbGeos), carbon));
 }
-const podF = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.5, 6.6), carbon); podF.position.set(0, 0.85, 0.4); foilerBoat.add(podF);
-const net = new THREE.Mesh(new THREE.PlaneGeometry(FH * 2 - 0.8, 5.8), new THREE.MeshStandardMaterial({ color: 0x30383f, roughness: 0.9, transparent: true, opacity: 0.75, side: THREE.DoubleSide }));
+// 座艙流線深色反光擋風罩（合併為 1 次繪製）
+{
+  const glassMat = new THREE.MeshStandardMaterial({ color: 0x162432, roughness: 0.08, metalness: 0.38, envMapIntensity: 1.7 });
+  const gParts = [-1, 1].map((sx) => bakeGeo(new THREE.CylinderGeometry(0.28, 0.33, 0.26, 10, 1, false, -Math.PI * 0.45, Math.PI * 0.9), [sx * FH, 0.78, 0.56], [0.42, 0, 0]));
+  const glass = new THREE.Mesh(mergeGeos(gParts), glassMat);
+  glass.userData.noRival = true;
+  foilerBoat.add(glass);
+}
+// 編織菱形網格跳床（alphaTest 硬體裁剪，無半透明混合耗損並可投射真實網影）
+const net = new THREE.Mesh(new THREE.PlaneGeometry(FH * 2 - 0.8, 5.8),
+  new THREE.MeshStandardMaterial({ map: netTex, alphaTest: 0.32, roughness: 0.85, metalness: 0.02, envMapIntensity: 0.9, side: THREE.DoubleSide }));
 net.rotation.x = -Math.PI / 2; net.position.set(0, 0.92, 0.4); foilerBoat.add(net);
-// 船員：分在兩個船身的座艙裡
-const crewMat = new THREE.MeshLambertMaterial({ color: 0x223a4f }), helmMat = new THREE.MeshLambertMaterial({ color: 0xf2b33d });
+// 船員：坐在雙船身凹陷座艙內，含緊身防撞背心、空力安全帽與深色護目鏡（共用 VBO、AI 對手自動隱藏）
 const crew = [];
-for (const [x, z] of [[-FH, 1.5], [-FH, 3.2], [FH, 1.5], [FH, 3.2]]) {
-  const c = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, 0.75, 8), crewMat); body.position.y = 1.35; c.add(body);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8), helmMat); head.position.y = 1.85; c.add(head);
-  c.position.set(x, 0, z); foilerBoat.add(c); crew.push(c);
+{
+  const crewVestMat = new THREE.MeshStandardMaterial({ color: 0x253e54, roughness: 0.72, metalness: 0.05, bumpMap: sailBump, bumpScale: 0.01 });
+  const helmMat = new THREE.MeshStandardMaterial({ color: 0xf2b33d, roughness: 0.24, metalness: 0.12, envMapIntensity: 1.3 });
+  const visorMat = new THREE.MeshStandardMaterial({ color: 0x121922, roughness: 0.08, metalness: 0.42, envMapIntensity: 1.6 });
+  const bodyGeo = mergeGeos([
+    bakeGeo(new THREE.CylinderGeometry(0.18, 0.20, 0.62, 10), [0, 1.02, 0]),
+    bakeGeo(new THREE.BoxGeometry(0.46, 0.12, 0.22), [0, 1.28, 0]),
+    bakeGeo(new THREE.CylinderGeometry(0.045, 0.055, 0.40, 7), [0.22, 1.12, 0.16], [-0.85, 0, 0]),
+    bakeGeo(new THREE.CylinderGeometry(0.045, 0.055, 0.40, 7), [-0.22, 1.12, 0.16], [-0.85, 0, 0])
+  ]);
+  const helmGeo = bakeGeo(new THREE.SphereGeometry(0.155, 12, 10), [0, 1.48, 0], null, [0.92, 0.96, 1.15]);
+  const visorGeo = bakeGeo(new THREE.CylinderGeometry(0.145, 0.145, 0.09, 10, 1, false, -0.75, 1.5), [0, 1.47, 0.02]);
+  for (const [x, z] of [[-FH, 1.5], [-FH, 3.2], [FH, 1.5], [FH, 3.2]]) {
+    const c = new THREE.Group(); c.userData.noRival = true;
+    c.add(new THREE.Mesh(bodyGeo, crewVestMat));
+    c.add(new THREE.Mesh(helmGeo, helmMat));
+    c.add(new THREE.Mesh(visorGeo, visorMat));
+    c.position.set(x, 0, z); foilerBoat.add(c); crew.push(c);
+  }
 }
 // 硬帆翼：以對稱翼型截面由下往上逐漸變窄，繞 25% 弦長處的桅桿旋轉；另有一片後緣襟翼跟著弧度彎
 const wingGroup = new THREE.Group(); wingGroup.position.set(0, 1.1, -0.9); foilerBoat.add(wingGroup);
@@ -1223,19 +1842,25 @@ const wingGeo = new THREE.BufferGeometry();
     const a = k * WING_NP + j, b = k * WING_NP + (j + 1) % WING_NP, c2 = a + WING_NP, d = b + WING_NP;
     idx.push(a, b, c2, b, d, c2);
   }
-  wingGeo.setAttribute('position', new THREE.BufferAttribute(wingBase.slice(), 3));
+  const wingPosAttr = new THREE.BufferAttribute(wingBase.slice(), 3);
+  if (wingPosAttr.setUsage) wingPosAttr.setUsage(THREE.DynamicDrawUsage);
+  wingGeo.setAttribute('position', wingPosAttr);
   wingGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
   wingGeo.setIndex(idx); wingGeo.computeVertexNormals();
 }
-const wingTex = canvasTex(64, 256, (g, w, h) => {
-  g.fillStyle = '#eef2f3'; g.fillRect(0, 0, w, h);
-  g.fillStyle = '#1f8a5c'; g.fillRect(0, h * 0.72, w, h * 0.28);
-  g.fillStyle = '#c8d0d4'; for (let i = 0; i < 8; i++) g.fillRect(0, i * h / 8, w, 2);
-  g.fillStyle = '#9aa4aa'; g.fillRect(w * 0.64, 0, 2, h);
-});
-wingTex.wrapS = wingTex.wrapT = THREE.ClampToEdgeWrapping; wingTex.flipY = true;
-const wing = new THREE.Mesh(wingGeo, new THREE.MeshStandardMaterial({ map: wingTex, roughness: 0.5, side: THREE.DoubleSide }));
+const wingMat = new THREE.MeshStandardMaterial({ map: wingTex, roughnessMap: wingRough, roughness: 1.0, metalness: 0.06, envMapIntensity: 0.65, side: THREE.DoubleSide });
+const wing = new THREE.Mesh(wingGeo, wingMat);
 wingGroup.add(wing);
+// 主翼鑽石撐桿（spreaders + diamond stays，隨帆翼一同轉動）
+{
+  const dGeos = [];
+  for (const sx of [-1, 1]) {
+    dGeos.push(segGeo(0, 12.2, 0.1, sx * 0.92, 12.2, 0.28, 0.018, 6));
+    dGeos.push(segGeo(0, WING_H - 0.5, 0.0, sx * 0.92, 12.2, 0.28, 0.009, 5));
+    dGeos.push(segGeo(sx * 0.92, 12.2, 0.28, sx * 0.16, 0.7, 0.0, 0.009, 5));
+  }
+  wingGroup.add(new THREE.Mesh(mergeGeos(dGeos), foilMat));
+}
 // 帆翼頂端的風向帶
 const fPennant = new THREE.Group(); fPennant.position.set(0, WING_H + 1.2, -0.9); foilerBoat.add(fPennant);
 {
@@ -1243,24 +1868,29 @@ const fPennant = new THREE.Group(); fPennant.position.set(0, WING_H + 1.2, -0.9)
   g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0.2, 0, 0, -0.2, 0, 0, 0, 1.8], 3));
   fPennant.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xc8342c, side: THREE.DoubleSide })));
 }
-// L 型水翼：垂直支柱 + 向內的水平翼；上風側那片整片收進船身上方
+// L 型翼型水翼：NACA 垂直支柱 + 圓弧彎折肘部 + 後掠錐形升力翼 + 小翼端（單一合併網格）
 const boards = [];
 for (const sx of [-1, 1]) {
   const g = new THREE.Group(); g.position.set(sx * FH, 0, -0.3); foilerBoat.add(g);
-  const strut = new THREE.Mesh(new THREE.BoxGeometry(0.07, FOILER.foilDepth + 0.6, 0.36), foilMat); strut.position.y = -(FOILER.foilDepth + 0.6) / 2 + 0.6; g.add(strut);
-  const tip = new THREE.Mesh(new THREE.BoxGeometry(FOILER.foilOut + 0.3, 0.05, 0.42), foilMat);
-  tip.position.set(-sx * (FOILER.foilOut + 0.3) / 2 + sx * 0.05, -FOILER.foilDepth, 0); g.add(tip);
+  const strut = bakeGeo(airfoilBladeGeo(FOILER.foilDepth + 0.52, 0.42, 0.30, 0.12, 0.12, 8, 14), [0, 0.56, 0]);
+  const elbow = curvedTubeGeo([[0, -FOILER.foilDepth + 0.22, 0.08], [-sx * 0.14, -FOILER.foilDepth - 0.01, 0.10], [-sx * 0.34, -FOILER.foilDepth - 0.03, 0.12]], 0.10, 0.075, 6, 8);
+  const lift = bakeGeo(airfoilBladeGeo(FOILER.foilOut + 0.05, 0.38, 0.20, 0.10, 0.22, 8, 14), [-sx * 0.30, -FOILER.foilDepth - 0.03, 0.12], [0, 0, -sx * Math.PI / 2]);
+  const tiplet = bakeGeo(airfoilBladeGeo(0.24, 0.20, 0.11, 0.10, 0.06, 4, 10), [-sx * (FOILER.foilOut + 0.34), -FOILER.foilDepth + 0.18, 0.34], [0, 0, sx * 0.28]);
+  g.add(new THREE.Mesh(mergeGeos([strut, elbow, lift, tiplet]), foilMat));
   boards.push({ g, side: sx, raise: 1 });
 }
-// T 型舵：兩個船尾各一，下方有水平升降翼
+// T 型舵：NACA 翼型垂直舵片 + 水平昇降 T 翼（單一合併網格）
 const rudders = [];
 for (const sx of [-1, 1]) {
   const g = new THREE.Group(); g.position.set(sx * FH, 0.2, HALF_L - 0.5); foilerBoat.add(g);
-  const blade = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.4, 0.3), foilMat); blade.position.y = -1.0; g.add(blade);
-  const elev = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.04, 0.3), foilMat); elev.position.y = -2.1; g.add(elev);
+  const blade = bakeGeo(airfoilBladeGeo(2.30, 0.32, 0.22, 0.11, 0.05, 6, 12), [0, 0.18, 0]);
+  const elev = bakeGeo(airfoilBladeGeo(1.16, 0.25, 0.19, 0.10, 0.02, 6, 12), [0.58, -2.10, 0.04], [0, 0, -Math.PI / 2]);
+  g.add(new THREE.Mesh(mergeGeos([blade, elev]), foilMat));
   rudders.push(g);
 }
 foilerBoat.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+net.castShadow = false;
+fPennant.traverse((o) => { o.castShadow = false; });
 
 function updateFoilerVisual(dt) {
   wingGroup.rotation.y = st.delta;
@@ -1285,34 +1915,63 @@ function updateFoilerVisual(dt) {
     b.g.position.y = b.raise * (FOILER.foilDepth + 0.3);
   }
   for (const r of rudders) r.rotation.y = st.rudder * 0.3;
+  for (const c of crew) c.rotation.z = -st.heel * 0.45;
 }
 
 // ---------------- Waypoint markers ----------------
 let markers = [];
-const buoyGeo = new THREE.CylinderGeometry(0.9, 1.2, 1.6, 12), poleGeo = new THREE.CylinderGeometry(0.08, 0.08, 7, 8);
-const beamGeo = new THREE.CylinderGeometry(2.2, 2.2, 140, 16, 1, true);
+const buoyBodyGeo = mergeGeos([
+  bakeGeo(new THREE.CylinderGeometry(0.95, 1.15, 0.72, 14), [0, 0.16, 0]),
+  bakeGeo(new THREE.CylinderGeometry(0.45, 0.95, 0.48, 14), [0, 0.76, 0]),
+  bakeGeo(new THREE.CylinderGeometry(1.15, 0.35, 0.45, 14), [0, -0.42, 0])
+]);
+const buoyStripeGeo = bakeGeo(new THREE.CylinderGeometry(1.01, 1.06, 0.22, 14), [0, 0.24, 0]);
+const buoyTowerGeo = mergeGeos([
+  segGeo(0.32, 0.98, 0, 0.13, 3.15, 0, 0.032, 5),
+  segGeo(-0.16, 0.98, 0.28, -0.065, 3.15, 0.11, 0.032, 5),
+  segGeo(-0.16, 0.98, -0.28, -0.065, 3.15, -0.11, 0.032, 5),
+  bakeGeo(new THREE.CylinderGeometry(0.24, 0.24, 0.08, 10), [0, 3.16, 0]),
+  bakeGeo(new THREE.CylinderGeometry(0.035, 0.045, 3.05, 6), [0, 4.70, 0])
+]);
+const buoyLampGeo = bakeGeo(new THREE.CylinderGeometry(0.13, 0.16, 0.24, 10), [0, 3.30, 0]);
+const buoyStripeMat = new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: 0.42, envMapIntensity: 1.0 });
+const buoyTowerMat = new THREE.MeshStandardMaterial({ color: 0x3b444e, roughness: 0.4, metalness: 0.65, envMapIntensity: 1.2 });
+const beamGeo = bakeGeo(new THREE.CylinderGeometry(2.1, 2.1, 130, 16, 1, true), [0, 65, 0]);
 function makeMarker(wp) {
   const g = new THREE.Group();
+  const fg = new THREE.Group(); g.add(fg);
   const col = wp.finish ? 0x3fae7c : (wp.color || 0xe0463c);
-  const buoy = new THREE.Mesh(buoyGeo, new THREE.MeshLambertMaterial({ color: col }));
-  buoy.position.y = 0.2; buoy.castShadow = true; g.add(buoy);
-  const pole = new THREE.Mesh(poleGeo, darkWood); pole.position.y = 4; g.add(pole);
+  const mats = [], geos = [];
+  const bMat = new THREE.MeshStandardMaterial({ color: col, roughness: 0.42, metalness: 0.08, envMapIntensity: 1.1 }); mats.push(bMat);
+  const buoy = new THREE.Mesh(buoyBodyGeo, bMat); buoy.castShadow = true; fg.add(buoy);
+  fg.add(new THREE.Mesh(buoyStripeGeo, buoyStripeMat));
+  const tower = new THREE.Mesh(buoyTowerGeo, buoyTowerMat); tower.castShadow = true; fg.add(tower);
+  const lampMat = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.2, roughness: 0.25 }); mats.push(lampMat);
+  fg.add(new THREE.Mesh(buoyLampGeo, lampMat));
   const flagG = new THREE.BufferGeometry();
-  flagG.setAttribute('position', new THREE.Float32BufferAttribute([0, 7.3, 0, 0, 6.1, 0, 0, 6.7, 2.2], 3));
-  const flag = new THREE.Mesh(flagG, new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide })); g.add(flag);
-  const beam = new THREE.Mesh(beamGeo, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.3, depthWrite: false, fog: false, side: THREE.DoubleSide }));
-  beam.position.y = 70; beam.renderOrder = 5; g.add(beam);
-  const ring = new THREE.Mesh(new THREE.RingGeometry(wp.r - 1.2, wp.r, 64), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide }));
+  flagG.setAttribute('position', new THREE.Float32BufferAttribute([0, 6.2, 0, 0, 5.1, 0, 0, 5.65, 1.9], 3));
+  geos.push(flagG);
+  const flagMat = new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide }); mats.push(flagMat);
+  const flag = new THREE.Mesh(flagG, flagMat); fg.add(flag);
+  const beamMat = new THREE.ShaderMaterial({
+    uniforms: { uCol: { value: new THREE.Color(col) } }, transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide,
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'uniform vec3 uCol; varying vec2 vUv; void main(){ float a = 0.28 * smoothstep(0.0, 0.14, vUv.y) * smoothstep(1.0, 0.30, vUv.y); if (a < 0.005) discard; gl_FragColor = vec4(uCol, a); }'
+  }); mats.push(beamMat);
+  const beam = new THREE.Mesh(beamGeo, beamMat); beam.renderOrder = 5; g.add(beam);
+  const ringG = new THREE.RingGeometry(wp.r - 1.2, wp.r, 64); geos.push(ringG);
+  const ringMat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide }); mats.push(ringMat);
+  const ring = new THREE.Mesh(ringG, ringMat);
   ring.rotation.x = -Math.PI / 2; ring.position.y = 0.6; ring.renderOrder = 6; g.add(ring);
   g.position.set(wp.x, 0, wp.z);
   scene.add(g);
-  return { g, buoy, flag, beam, ring, wp };
+  return { g, fg, flag, lampMat, beam, ring, wp, mats, geos };
 }
 function buildMarkers(wps) {
   for (const mk of markers) {
     scene.remove(mk.g);
-    mk.g.traverse((o) => { if (o.material && o !== mk.g) o.material.dispose(); });
-    mk.ring.geometry.dispose(); mk.flag.geometry.dispose();
+    for (const m of mk.mats) m.dispose();
+    for (const gg of mk.geos) gg.dispose();
   }
   markers = wps.map(makeMarker);
 }
@@ -1323,9 +1982,11 @@ const pPos = new Float32Array(NP * 3), pAlpha = new Float32Array(NP), pSize = ne
 const parts = [];
 for (let i = 0; i < NP; i++) parts.push({ x: 0, y: -999, z: 0, vx: 0, vy: 0, vz: 0, life: 0, max: 1, size: 1 });
 const pGeo = new THREE.BufferGeometry();
-pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-pGeo.setAttribute('aAlpha', new THREE.BufferAttribute(pAlpha, 1));
-pGeo.setAttribute('aSize', new THREE.BufferAttribute(pSize, 1));
+const pPosA = new THREE.BufferAttribute(pPos, 3), pAlphaA = new THREE.BufferAttribute(pAlpha, 1), pSizeA = new THREE.BufferAttribute(pSize, 1);
+if (pPosA.setUsage) { pPosA.setUsage(THREE.DynamicDrawUsage); pAlphaA.setUsage(THREE.DynamicDrawUsage); pSizeA.setUsage(THREE.DynamicDrawUsage); }
+pGeo.setAttribute('position', pPosA);
+pGeo.setAttribute('aAlpha', pAlphaA);
+pGeo.setAttribute('aSize', pSizeA);
 const pUni = { map: { value: puffTex }, uScale: { value: 400 }, uCol: { value: new THREE.Color(0.95, 0.97, 1.0) } };
 const pMat = new THREE.ShaderMaterial({
   uniforms: pUni, transparent: true, depthWrite: false,
@@ -1351,18 +2012,44 @@ const NW = lowPower ? 26 : 44;
 const wPos = new Float32Array(NW * 6);
 const streaks = [];
 for (let i = 0; i < NW; i++) streaks.push({ x: (Math.random() - 0.5) * 80, y: 1 + Math.random() * 14, z: (Math.random() - 0.5) * 80, ph: Math.random() * TAU });
-const wGeo = new THREE.BufferGeometry(); wGeo.setAttribute('position', new THREE.BufferAttribute(wPos, 3));
+const wGeo = new THREE.BufferGeometry();
+const wPosA = new THREE.BufferAttribute(wPos, 3);
+if (wPosA.setUsage) wPosA.setUsage(THREE.DynamicDrawUsage);
+wGeo.setAttribute('position', wPosA);
 const wMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.22, depthWrite: false, fog: false });
 const windLines = new THREE.LineSegments(wGeo, wMat); windLines.frustumCulled = false; windLines.renderOrder = 8; scene.add(windLines);
 
-// ---------------- Rain & lightning ----------------
-const NR = lowPower ? 520 : 1200;
-const rPos = new Float32Array(NR * 6), drops = [];
-for (let i = 0; i < NR; i++) drops.push({ x: (Math.random() - 0.5) * 70, y: Math.random() * 32, z: (Math.random() - 0.5) * 70, v: 8 + Math.random() * 3 });
-const rGeo = new THREE.BufferGeometry(); rGeo.setAttribute('position', new THREE.BufferAttribute(rPos, 3));
-const rain = new THREE.LineSegments(rGeo, new THREE.LineBasicMaterial({ color: 0xc8d2dc, transparent: true, opacity: 0.32, depthWrite: false, fog: false }));
+// ---------------- Rain & lightning (GPU vertex shader) ----------------
+const NR = lowPower ? 700 : 1600;
+const rGeo = new THREE.BufferGeometry();
+{
+  const rPos = new Float32Array(NR * 6), rEnd = new Float32Array(NR * 2), rSpd = new Float32Array(NR * 2);
+  const R = rnd(91);
+  for (let i = 0; i < NR; i++) {
+    const x = R() * 70, y = R() * 32, z = R() * 70, sp = 9.0 + R() * 3.5;
+    rPos.set([x, y, z, x, y, z], i * 6);
+    rEnd[i * 2] = 0; rEnd[i * 2 + 1] = 1;
+    rSpd[i * 2] = sp; rSpd[i * 2 + 1] = sp;
+  }
+  rGeo.setAttribute('position', new THREE.BufferAttribute(rPos, 3));
+  rGeo.setAttribute('aEnd', new THREE.BufferAttribute(rEnd, 1));
+  rGeo.setAttribute('aSpeed', new THREE.BufferAttribute(rSpd, 1));
+}
+const rainUni = { uTime: U.uTime, uCamPos: U.uCamPos, uRainVel: { value: new THREE.Vector3(0, -1, 0) } };
+const rainMat = new THREE.ShaderMaterial({
+  uniforms: rainUni, transparent: true, depthWrite: false, fog: false,
+  vertexShader: `attribute float aEnd; attribute float aSpeed; uniform float uTime; uniform vec3 uCamPos; uniform vec3 uRainVel;
+    void main() {
+      vec3 vel = vec3(uRainVel.x, -aSpeed, uRainVel.z);
+      vec3 box = vec3(70.0, 32.0, 70.0), off = vec3(35.0, 8.0, 35.0);
+      vec3 rel = mod(position + vel * uTime - uCamPos + off, box) - off;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(uCamPos + rel - vel * (0.055 * aEnd), 1.0);
+    }`,
+  fragmentShader: 'void main(){ gl_FragColor = vec4(0.784, 0.824, 0.863, 0.34); }'
+});
+const rain = new THREE.LineSegments(rGeo, rainMat);
 rain.frustumCulled = false; rain.renderOrder = 9; rain.visible = false; scene.add(rain);
-const basePal = { zen: new THREE.Color(), hor: new THREE.Color(), hemi: 0.6 };
+const basePal = { zen: new THREE.Color(), hor: new THREE.Color(), spray: new THREE.Color(0.95, 0.97, 1.0), hemi: 0.6 };
 // 閃電：一道鋸齒狀的光，閃光照亮天空與海面，隨距離延遲傳來雷聲
 const BOLT_N = 28;
 const boltGeo = new THREE.BufferGeometry(); boltGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(BOLT_N * 6), 3));
@@ -1383,7 +2070,7 @@ function strike() {
   if (audio) setTimeout(() => thunder(d), d / 340 * 1000 * 0.35);
 }
 function thunder(d) {
-  if (!audio) return;
+  if (!audio || mode === 'paused' || seaKey !== 'storm') return;
   const ctx = audio.ctx, t = ctx.currentTime;
   const src = ctx.createBufferSource(); src.buffer = audio.buf;
   const fl = ctx.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = 180 + 400 * (1 - d / 3500);
@@ -1410,8 +2097,9 @@ function setBoatKind(kind) {
   boatKind = kind;
   const k = K();
   outriggerBoat.visible = kind === 'outrigger'; foilerBoat.visible = kind !== 'outrigger';
-  // 極速版換上碳纖黑船身與橘色線條
-  hullPaint.color.set(kind === 'foiler2' ? 0x23282e : 0xe9eef0); jadePaint.color.set(kind === 'foiler2' ? 0xf07a2a : 0x1f8a5c);
+  // 極速版換上碳纖黑船身、橘色條紋與專屬賽車帆翼塗裝
+  hullPaint.color.set(kind === 'foiler2' ? 0x38414c : 0xe9eef0); jadePaint.color.set(kind === 'foiler2' ? 0xf07a2a : 0x1f8a5c);
+  wingMat.map = kind === 'foiler2' ? wingTexFast : wingTex; wingMat.needsUpdate = true;
   boat = kind === 'outrigger' ? outriggerBoat : foilerBoat;
   U.uHullC.value.set(k.hullC[0], k.hullC[1], k.hullC[2], 0);
   U.uHullS.value.set(k.hullS[0], k.hullS[1], k.hullS[2], 0);
@@ -1420,36 +2108,65 @@ function setBoatKind(kind) {
   camDist = k.cam;
   $('rideRow').hidden = kind === 'outrigger';
   $('cRide').hidden = kind === 'outrigger';
+  const tr = $('track');
+  if (tr) { tr.setAttribute('aria-valuemin', Math.round(k.min * R2D)); tr.setAttribute('aria-valuemax', Math.round(k.max * R2D)); }
 }
 
 // ---------------- Game state ----------------
 let seaKey = 'moderate';
 let env = null, st = null;
-let simT = 0, acc = 0;
+let simT = 0, acc = 0, hudT = 0;
 let mode = 'title'; // title | play | paused | end | free
 let elapsed = 0, timeLimit = 600, wpIndex = 0, distSailed = 0, maxSpeed = 0;
 let lastBanner = '';
-let missionKey = 'jade', mission = null, wps = [], lesson = null, lastRecord = null;
-let rudCmd = 0;
+const hudState = {
+  trim: 'good', trimHold: 0,
+  ride: 'hull', rideHold: 0,
+  heelBad: false,
+  banner: '', bannerHold: 0,
+  twaSide: 1,
+  windDeg: null,
+  dispIdeal: null,
+  dispRide: 0,
+  dispLift: 0
+};
+const hudCache = {};
+function resetHudState() {
+  Object.assign(hudState, {
+    trim: 'good', trimHold: 0, ride: 'hull', rideHold: 0,
+    heelBad: false, banner: '', bannerHold: 0, twaSide: 1,
+    windDeg: null, dispIdeal: null, dispRide: 0, dispLift: 0
+  });
+  for (const k in hudCache) delete hudCache[k];
+}
+function setTxt(id, v) { if (hudCache[id] !== v) { hudCache[id] = v; $(id).textContent = v; } }
+function setCls(id, v) { const k = id + ':c'; if (hudCache[k] !== v) { hudCache[k] = v; $(id).className = v; } }
+let missionKey = 'jade', mission = null, wps = [], lesson = null;
+let rudCmd = 0, capsizeTimer = 0;
 const sailPath = []; let trackT = 0;   // 小地圖上的航行軌跡
 let autoTrim = false, camMode = 'chase';
 let sheetTarget = 30 * D2R;
-let orbitYaw = 0, orbitPitch = 0, camDist = 17, lastDrag = -10, camYaw = 0;
+let orbitYaw = 0, orbitPitch = 0, camDist = 17, lastDrag = -10, camYaw = 0, camY = 0;
 const input = { left: false, right: false, sheetIn: false, sheetOut: false, rideUp: false, rideDown: false };
+const gpInput = { steer: 0, steerActive: false, sheetDelta: 0, ride: 0 };
 
 function applyPalette(key) {
   const P = PALETTES[key];
   U.uZenith.value.setRGB(...P.zen); U.uHorizon.value.setRGB(...P.hor); U.uSunCol.value.setRGB(...P.sun);
   U.uDeep.value.setRGB(...P.deep); U.uSss.value.setRGB(...P.sss); U.uFogD.value = P.fog;
   scene.fog.color.setRGB(P.hor[0] * 0.96, P.hor[1] * 0.97, P.hor[2]); scene.fog.density = P.fog;
-  sunLight.intensity = P.light; hemi.intensity = 0.5 + P.light * 0.15;
+  sunLight.color.setRGB(...P.sun); sunLight.intensity = P.light * 0.72;
+  hemi.color.setRGB(Math.min(1, P.hor[0] * 1.08), Math.min(1, P.hor[1] * 1.08), Math.min(1, P.hor[2] * 1.12));
+  hemi.groundColor.setRGB(P.hor[0] * 0.45, P.hor[1] * 0.48, P.hor[2] * 0.52);
+  hemi.intensity = 0.66 + (1.05 - P.light) * 0.42;
   U.uLight.value = P.light; U.uCloudCov.value = P.cloud;
   U.uCirrus.value = { calm: 0.75, moderate: 0.55, rough: 0.25, storm: 0, harbor: 0.7 }[key];
   U.uCirrusRot.value.set(Math.cos(42 * D2R), Math.sin(42 * D2R));
-  const cg = { rough: 0.72, storm: 0.42 }[key] || 1;
-  for (const c of clouds.children) { c.material.color.setScalar(cg); c.material.opacity = key === 'storm' ? 1 : 0.85; }
   U.uRain.value = P.rain || 0; rain.visible = !!P.rain;
   basePal.zen.setRGB(...P.zen); basePal.hor.setRGB(...P.hor); basePal.hemi = hemi.intensity;
+  basePal.spray.setRGB(lerp(P.hor[0], 1, 0.55) * (0.55 + 0.45 * P.light), lerp(P.hor[1], 1, 0.55) * (0.55 + 0.45 * P.light), lerp(P.hor[2], 1, 0.6) * (0.55 + 0.45 * P.light));
+  pUni.uCol.value.copy(basePal.spray);
+  updateEnvMap(P);
   document.body.style.background = `rgb(${P.hor.map((v) => v * 255 | 0).join(',')})`;
 }
 function setupSea(key) {
@@ -1467,16 +2184,18 @@ function setupSea(key) {
   applyPalette(key);
 }
 function resetBoat(start) {
+  clearTimeout(capsizeTimer); capsizeTimer = 0;
   st = K().create();
   if (start) { st.x = start.x; st.z = start.z; st.psi = ((start.psi % 360) + 360) % 360 * D2R; }
   st.wind = windAt(env, simT);
   if (isFoil()) { st.sheet = 60 * D2R; st.delta = -55 * D2R; }   // 水翼船起步先放開帆翼，免得強風一來就翻
   sheetTarget = st.sheet; rudCmd = 0;
   wpIndex = 0; elapsed = 0; distSailed = 0; maxSpeed = 0;
+  resetHudState();
   for (const p of parts) { p.life = 0; p.y = -999; }
   resetTrail();
   sailPath.length = 0; trackT = 0;
-  camYaw = -st.psi; updateMarkers();
+  camYaw = -st.psi; camY = st.y; updateMarkers();
 }
 setupSea('moderate');
 resetBoat({ x: 200, z: 0, psi: 118 });
@@ -1500,12 +2219,16 @@ addEventListener('keydown', (e) => {
   if (k) { input[k] = true; e.preventDefault(); }
   if (e.code === 'KeyV' || e.code === 'KeyC') toggleCam();
   if (e.code === 'KeyT') toggleAuto();
-  if (e.code === 'KeyP' || e.code === 'Escape') togglePause();
+  if (e.code === 'KeyP' || e.code === 'Escape') {
+    if (gpRebindAction) { gpRebindAction = null; renderGpBinds(); e.preventDefault(); }
+    else if (!$('gpOv').hidden) { closeGpOv(); e.preventDefault(); }
+    else togglePause();
+  }
 });
 addEventListener('keyup', (e) => { const k = keyMap[e.code]; if (k) input[k] = false; });
 addEventListener('blur', () => { for (const k in input) input[k] = false; });
 function holdButton(el, key) {
-  const on = (e) => { e.preventDefault(); input[key] = true; el.classList.add('down'); el.setPointerCapture && el.setPointerCapture(e.pointerId); };
+  const on = (e) => { e.preventDefault(); input[key] = true; el.classList.add('down'); el.setPointerCapture && el.setPointerCapture(e.pointerId); hideGpPrompt(); };
   const off = () => { input[key] = false; el.classList.remove('down'); };
   el.addEventListener('pointerdown', on);
   el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off); el.addEventListener('lostpointercapture', off);
@@ -1514,20 +2237,30 @@ function holdButton(el, key) {
 holdButton($('bLeft'), 'left'); holdButton($('bRight'), 'right');
 
 const track = $('track'), knob = $('knob'), idealEl = $('ideal');
+const windArrowSvg = $('hWindArrow').querySelector('svg'), rudderDial = $('rudderDial');
+function syncSheetUi() {
+  const k = K();
+  const t = clamp((sheetTarget - k.min) / (k.max - k.min), 0, 1);
+  knob.style.transform = `translateX(${(t * 100).toFixed(2)}cqi)`;
+  const deg = (sheetTarget * R2D).toFixed(0);
+  setTxt('sheetVal', deg + '°');
+  if (hudCache.sheetAria !== deg) { hudCache.sheetAria = deg; track.setAttribute('aria-valuenow', deg); }
+}
 function sheetFromClientX(x) {
   const r = track.getBoundingClientRect();
   const t = clamp((x - r.left) / r.width, 0, 1);
   sheetTarget = lerp(K().min, K().max, t);
   if (autoTrim) toggleAuto(false);
+  syncSheetUi();
 }
 let dragSheet = false;
-track.addEventListener('pointerdown', (e) => { dragSheet = true; track.setPointerCapture(e.pointerId); sheetFromClientX(e.clientX); e.preventDefault(); });
+track.addEventListener('pointerdown', (e) => { dragSheet = true; track.setPointerCapture(e.pointerId); sheetFromClientX(e.clientX); hideGpPrompt(); e.preventDefault(); });
 track.addEventListener('pointermove', (e) => { if (dragSheet) sheetFromClientX(e.clientX); });
 track.addEventListener('pointerup', () => { dragSheet = false; });
 track.addEventListener('pointercancel', () => { dragSheet = false; });
 track.addEventListener('keydown', (e) => {
-  if (e.code === 'ArrowLeft') { sheetTarget = clamp(sheetTarget - 3 * D2R, K().min, K().max); e.preventDefault(); e.stopPropagation(); }
-  if (e.code === 'ArrowRight') { sheetTarget = clamp(sheetTarget + 3 * D2R, K().min, K().max); e.preventDefault(); e.stopPropagation(); }
+  if (e.code === 'ArrowLeft') { sheetTarget = clamp(sheetTarget - 3 * D2R, K().min, K().max); syncSheetUi(); e.preventDefault(); e.stopPropagation(); }
+  if (e.code === 'ArrowRight') { sheetTarget = clamp(sheetTarget + 3 * D2R, K().min, K().max); syncSheetUi(); e.preventDefault(); e.stopPropagation(); }
 });
 
 function toggleCam() {
@@ -1614,18 +2347,18 @@ const landImg = document.createElement('canvas'); landImg.width = DW; landImg.he
 let mapRange = 520;
 map.addEventListener('click', () => { mapRange = mapRange < 1000 ? 1600 : mapRange < 3000 ? 5200 : 520; });   // 近／中／全臺三段
 function drawMap() {
-  const W = map.width, C = W / 2, R = W * 0.36;
+  const W = map.width, C = W / 2, R = W * 0.34;
   const g = mctx; g.clearRect(0, 0, W, W);
   const psi = st.psi;
   // bezel
   g.save(); g.translate(C, C);
-  g.beginPath(); g.arc(0, 0, R + 34, 0, TAU); g.fillStyle = 'rgba(214,222,230,0.92)'; g.fill();
-  g.beginPath(); g.arc(0, 0, R + 6, 0, TAU); g.fillStyle = '#5f7087'; g.fill();
+  g.beginPath(); g.arc(0, 0, R + 30, 0, TAU); g.fillStyle = 'rgba(214,222,230,0.92)'; g.fill();
+  g.beginPath(); g.arc(0, 0, R + 5, 0, TAU); g.fillStyle = '#5f7087'; g.fill();
   g.rotate(-psi);
-  g.fillStyle = '#56657a'; g.font = '700 26px "Noto Sans TC", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  ['N', 'E', 'S', 'W'].forEach((l, i) => { g.save(); g.rotate(i * Math.PI / 2); g.fillText(l, 0, -R - 20); g.restore(); });
+  g.fillStyle = '#56657a'; g.font = '700 24px "Noto Sans TC", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  ['N', 'E', 'S', 'W'].forEach((l, i) => { g.save(); g.rotate(i * Math.PI / 2); g.fillText(l, 0, -R - 17); g.restore(); });
   g.strokeStyle = '#8b99aa'; g.lineWidth = 2;
-  for (let i = 0; i < 36; i++) { if (i % 9 === 0) continue; g.save(); g.rotate(i * TAU / 36); g.beginPath(); g.moveTo(0, -R - 10); g.lineTo(0, -R - (i % 3 === 0 ? 24 : 16)); g.stroke(); g.restore(); }
+  for (let i = 0; i < 36; i++) { if (i % 9 === 0) continue; g.save(); g.rotate(i * TAU / 36); g.beginPath(); g.moveTo(0, -R - 9); g.lineTo(0, -R - (i % 3 === 0 ? 21 : 15)); g.stroke(); g.restore(); }
   g.restore();
   // map body
   g.save(); g.translate(C, C);
@@ -1685,8 +2418,16 @@ function drawMap() {
   g.fillStyle = '#35b0ff'; g.fillRect(-14, 24, 28, 5);
   g.restore();
   // range label
-  g.fillStyle = 'rgba(40,52,66,.8)'; g.font = '500 17px "Noto Sans TC", sans-serif'; g.textAlign = 'center';
-  g.fillText(T('map.radius', (mapRange / WORLD.KM).toFixed(0)), C, C + R + 22);
+  const lbl = T('map.radius', (mapRange / WORLD.KM).toFixed(0));
+  g.font = '500 18px "Noto Sans TC", sans-serif';
+  const pw = g.measureText(lbl).width + 26, px = C - pw / 2, py = C + R + 35, ph = 26, pr = 13;
+  g.fillStyle = 'rgba(24, 36, 52, 0.78)';
+  g.beginPath();
+  g.moveTo(px + pr, py); g.arcTo(px + pw, py, px + pw, py + ph, pr);
+  g.arcTo(px + pw, py + ph, px, py + ph, pr); g.arcTo(px, py + ph, px, py, pr);
+  g.arcTo(px, py, px + pw, py, pr); g.closePath(); g.fill();
+  g.fillStyle = '#f3f6f8'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(lbl, C, py + ph / 2 + 1);
 }
 
 // ---------------- Sail cloth animation ----------------
@@ -1741,7 +2482,7 @@ function updateSail(dt) {
   });
   ttGeo.attributes.position.needsUpdate = true;
 
-  // 帆索鬆緊
+  // 立體帆索鬆緊
   const cd = Math.cos(st.delta), sd = Math.sin(st.delta), bl = BOOM_L - 0.15;
   const ax = sd * bl, ay = BOOM_Y, az = MAST_Z + cd * bl;
   const bx2 = 0, by2 = gunY(2.95) + 0.03, bz2 = 2.95;
@@ -1750,7 +2491,10 @@ function updateSail(dt) {
   const sp = sheetGeo.attributes.position.array;
   for (let k = 0; k <= SHEET_N; k++) {
     const u = k / SHEET_N;
-    sp[k * 3] = lerp(ax, bx2, u); sp[k * 3 + 1] = lerp(ay, by2, u) - sag * 4 * u * (1 - u); sp[k * 3 + 2] = lerp(az, bz2, u);
+    const x = lerp(ax, bx2, u), y = lerp(ay, by2, u) - sag * 4 * u * (1 - u), z = lerp(az, bz2, u);
+    const o = k * 6;
+    sp[o] = x - 0.013; sp[o + 1] = y; sp[o + 2] = z;
+    sp[o + 3] = x + 0.013; sp[o + 4] = y + 0.008; sp[o + 5] = z;
   }
   sheetGeo.attributes.position.needsUpdate = true;
 }
@@ -1793,7 +2537,7 @@ function foilerSpray(dt, spd, fx, fz, rx, rz) {
   U.uFloatImm.value.set(clamp(st.imm[0] / 0.22, 0, 1.5), clamp(st.imm[1] / 0.22, 0, 1.5), 0);
 }
 function rideButton(el, dir) {
-  const on = (e) => { e.preventDefault(); rideHold = dir; el.classList.add('down'); };
+  const on = (e) => { e.preventDefault(); rideHold = dir; el.classList.add('down'); hideGpPrompt(); };
   const off = () => { rideHold = 0; el.classList.remove('down'); };
   el.addEventListener('pointerdown', on); el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off); el.addEventListener('pointerleave', off);
 }
@@ -1807,19 +2551,38 @@ sailGroup.name = 'sailGroup'; pennant.name = 'pennant'; oar.name = 'oar'; wingGr
 boards.forEach((b) => { b.g.name = 'board' + b.side; });
 const RIVAL_COLORS = [0xe0463c, 0x3f7fe0, 0xf2b33d, 0x9a5ce0];
 let rivals = [];
-function clearRivals() { for (const r of rivals) scene.remove(r.g); rivals = []; }
+function clearRivals() {
+  for (const r of rivals) {
+    scene.remove(r.g);
+    if (r.mats) for (const m of r.mats) m.dispose();
+  }
+  rivals = [];
+}
 function rivalModel(kind, color) {
   const g = (kind === 'outrigger' ? outriggerBoat : foilerBoat).clone(true);
   g.visible = true;
   const tint = new THREE.Color(color).lerp(new THREE.Color(0xffffff), 0.35);
+  const mats = [];
   g.traverse((o) => {
+    if (o.userData && o.userData.noRival) { o.visible = false; return; }
     if (!o.isMesh && !o.isLine) return;
-    if (o.geometry === ttGeo || o.geometry === sheetGeo || crew.some((c) => c.children.includes(o))) { o.visible = false; return; }
-    if (o.geometry === sailGeo || o.geometry === wingGeo) { o.material = o.material.clone(); o.material.color.copy(tint); }   // 每艘船的帆染上自己的顏色
-    if (o.geometry === fHullGeo) { o.material = o.material.clone(); o.material.color.set(color); }
+    o.castShadow = false; o.receiveShadow = false;
+    if (o.name === 'waterCap') { o.visible = true; return; }
+    if (o.geometry === ttGeo || o.geometry === sheetGeo) { o.visible = false; return; }
+    if (o.geometry === sailGeo || o.geometry === wingGeo) { o.material = o.material.clone(); o.material.color.copy(tint); mats.push(o.material); }   // 每艘船的帆染上自己的顏色
+    if (o.geometry === fHullGeo) { o.material = o.material.clone(); o.material.color.set(color); mats.push(o.material); }
   });
   scene.add(g);
-  return g;
+  return {
+    g, mats,
+    sailGroup: g.getObjectByName('sailGroup'),
+    pennant: g.getObjectByName('pennant'),
+    oar: g.getObjectByName('oar'),
+    wingGroup: g.getObjectByName('wingGroup'),
+    fPennant: g.getObjectByName('fPennant'),
+    boardM: g.getObjectByName('board-1'),
+    boardP: g.getObjectByName('board1')
+  };
 }
 function spawnRivals(n, start) {
   clearRivals();
@@ -1834,7 +2597,8 @@ function spawnRivals(n, start) {
     s.x = x; s.z = z; s.psi = st.psi; s.wind = windAt(env, simT, x, z);
     if (isFoil()) { s.sheet = 60 * D2R; s.delta = -55 * D2R; }
     const skill = 0.86 + 0.14 * ((i * 0.618 + 0.3) % 1);
-    rivals.push({ s, kind: boatKind, g: rivalModel(boatKind, RIVAL_COLORS[i % 4]), color: RIVAL_COLORS[i % 4], wp: 0, done: false, time: 0, dnf: false,
+    const rm = rivalModel(boatKind, RIVAL_COLORS[i % 4]);
+    rivals.push({ s, kind: boatKind, g: rm.g, mats: rm.mats, parts: rm, color: RIVAL_COLORS[i % 4], wp: 0, done: false, time: 0, dnf: false,
       skill, tack: 0, sheetErr: (Math.random() - 0.5) * 0.12 * (1 - skill) * 6, name: i, lastUp: false, tackT: 0 });
   }
 }
@@ -1868,7 +2632,8 @@ function rivalStep(r, dt) {
   if (s.overheel > 0.8) { s.capsized = true; r.dnf = true; r.done = true; }
   // 與玩家、其他對手的碰撞：兩船重疊時互相推開並吸收一部分速度
   const minD = foil ? 15 : 7.5;
-  for (const o of [st, ...rivals.map((q) => q.s)]) {
+  for (let j = -1; j < rivals.length; j++) {
+    const o = j < 0 ? st : rivals[j].s;
     if (o === s) continue;
     const dx = s.x - o.x, dz = s.z - o.z, d = Math.hypot(dx, dz);
     if (d > 0.01 && d < minD) {
@@ -1881,17 +2646,18 @@ function rivalStep(r, dt) {
 }
 function rivalVisuals(dt) {
   for (const r of rivals) {
-    const s = r.s;
+    const s = r.s, p = r.parts;
     r.g.position.set(s.x, s.y + 0.02, s.z);
     r.g.rotation.set(s.pitch, -s.psi, s.roll + s.heel);
     if (r.kind === 'outrigger') {
-      r.g.getObjectByName('sailGroup').rotation.y = s.delta;
-      r.g.getObjectByName('pennant').rotation.y = s.deltaFree;
-      r.g.getObjectByName('oar').rotation.y = s.rudder * 0.5;
+      p.sailGroup.rotation.y = s.delta;
+      p.pennant.rotation.y = s.deltaFree;
+      p.oar.rotation.y = s.rudder * 0.5;
     } else {
-      r.g.getObjectByName('wingGroup').rotation.y = s.delta;
-      r.g.getObjectByName('fPennant').rotation.y = s.deltaFree;
-      for (const sd of [-1, 1]) { const b = r.g.getObjectByName('board' + sd); if (b) b.position.y = (sd === s.board ? 1 - s.boardDown : 1) * (FOILER.foilDepth + 0.3); }
+      p.wingGroup.rotation.y = s.delta;
+      p.fPennant.rotation.y = s.deltaFree;
+      if (p.boardM) p.boardM.position.y = (-1 === s.board ? 1 - s.boardDown : 1) * (FOILER.foilDepth + 0.3);
+      if (p.boardP) p.boardP.position.y = (1 === s.board ? 1 - s.boardDown : 1) * (FOILER.foilDepth + 0.3);
     }
   }
 }
@@ -1911,8 +2677,7 @@ let finishedOk = false;
 
 // ---------------- Main loop ----------------
 const clock = new THREE.Clock();
-let hudT = 0;
-const tmpV = new THREE.Vector3(), tmpV2 = new THREE.Vector3(), camLook = new THREE.Vector3();
+const tmpV = new THREE.Vector3(), tmpV2 = new THREE.Vector3();
 let titleSpin = 0;
 const WORLD_UP = new THREE.Vector3(0, 1, 0);
 
@@ -1925,43 +2690,45 @@ function resize() {
   pUni.uScale.value = h * renderer.getPixelRatio() / (2 * Math.tan(camera.fov * D2R / 2));
 }
 addEventListener('resize', resize); resize();
-let ftAcc = 0, ftN = 0, ftSkip = 60;
+let ftAcc = 0, ftN = 0, ftSkip = 20;
 // 效能資訊（暫停選單可開關）：實際幀率、每幀時間、目前解析度倍率
 let perfOn = false, pfAcc = 0, pfN = 0, pfT = 0;
 function perfTick(raw) {
-  if (!perfOn) return;
+  if (!perfOn || raw <= 0 || raw > 0.25) return;
   pfAcc += raw; pfN++; pfT += raw;
   if (pfT > 0.5) {
     const ms = pfAcc / pfN * 1000;
-    $('perf').innerHTML = `${(1000 / ms).toFixed(0)} fps・${ms.toFixed(1)} ms<br>×${dpr.toFixed(2)}${qualityMode === 'auto' ? T('perf.auto') : ''}・${renderer.domElement.width}×${renderer.domElement.height}`;
+    const ri = renderer.info && renderer.info.render;
+    const gpuStr = ri ? `・${ri.calls} dc・${(ri.triangles / 1000).toFixed(1)}k tri` : '';
+    $('perf').innerHTML = `${(1000 / ms).toFixed(0)} fps・${ms.toFixed(1)} ms<br>×${dpr.toFixed(2)}${qualityMode === 'auto' ? T('perf.auto') : ''}・${renderer.domElement.width}×${renderer.domElement.height}${gpuStr}`;
     pfAcc = 0; pfN = 0; pfT = 0;
   }
 }
-// 自動解析度：從 2 倍開始；每幀時間若一直貼著螢幕更新率（例如 60 Hz 的 16.7 ms），代表還有餘裕，
-// 就試著往上加 0.25，直到原生解析度（iPhone 15 是 3 倍）。一旦加上去後幀時間變長，就退回並記住這個上限。
+// 自動解析度：從 1.5 倍開始；約 1 秒評估一次幀時間，有餘裕逐步升到原生，低於目標則迅速降階保住流暢度
 let refFrame = 1, lastUp = -1;
-function setDpr(v) { dpr = v; renderer.setPixelRatio(dpr); resize(); ftSkip = 60; ftAcc = 0; ftN = 0; }
+function setDpr(v) { dpr = v; renderer.setPixelRatio(dpr); resize(); ftSkip = 20; ftAcc = 0; ftN = 0; }
 function adaptResolution(raw) {
   perfTick(raw);
-  if (qualityMode !== 'auto' || document.hidden || mode === 'paused') return;
-  if (ftSkip > 0) { ftSkip--; return; }                  // 剛切換時先不量
+  if (qualityMode !== 'auto' || document.hidden || mode === 'paused' || raw <= 0 || raw > 0.25) return;
+  if (ftSkip > 0) { ftSkip--; return; }
   ftAcc += raw; ftN++;
-  if (ftN < 150) return;
+  if (ftAcc < 1.0 || ftN < 16) return;
   const avg = ftAcc / ftN; ftAcc = 0; ftN = 0;
-  refFrame = Math.min(refFrame, avg);                    // 目前看過最快的平均幀時間 ≈ 螢幕更新間隔
-  if (lastUp >= 0 && avg > refFrame * 1.05) {             // 剛升上去就變慢 → 退回，這一格以上不再嘗試
+  refFrame = Math.min(refFrame, avg);
+  if (lastUp >= 0 && avg > refFrame * 1.05) {
     dprCeil = lastUp - 0.25; lastUp = -1; setDpr(Math.max(DPR_MIN, dpr - 0.25)); return;
   }
   lastUp = -1;
-  if (avg > Math.max(1 / 48, refFrame * 1.25) && dpr > DPR_MIN + 0.01) { setDpr(Math.max(DPR_MIN, dpr - 0.25)); return; }   // 場景變重（例如暴風雨）時往下降
-  if (avg < refFrame * 1.06 && dpr + 0.25 <= dprCeil + 0.001) { lastUp = dpr + 0.25; setDpr(dpr + 0.25); }                // 還有餘裕就往上試
+  if (avg > 1 / 30 && dpr > DPR_MIN + 0.01) { setDpr(Math.max(DPR_MIN, dpr - 0.5)); return; }
+  if (avg > Math.max(1 / 48, refFrame * 1.25) && dpr > DPR_MIN + 0.01) { setDpr(Math.max(DPR_MIN, dpr - 0.25)); return; }
+  if (avg < Math.min(1 / 54, refFrame * 1.06) && dpr + 0.25 <= dprCeil + 0.001) { lastUp = dpr + 0.25; setDpr(dpr + 0.25); }
 }
 function applyQuality(q) {
   qualityMode = q;
   if (q === 'native') setDpr(DPR_NATIVE);
   else if (q === 'eco') setDpr(Math.min(DPR_NATIVE, 1.5));
   else if (q === 'x2') setDpr(Math.min(DPR_NATIVE, 2));
-  else { dprCeil = DPR_NATIVE; refFrame = 1; lastUp = -1; setDpr(Math.min(DPR_NATIVE, 2)); }
+  else { dprCeil = DPR_NATIVE; refFrame = 1; lastUp = -1; setDpr(Math.min(DPR_NATIVE, 1.5)); }
   $('bQuality').textContent = T('q.' + q, DPR_NATIVE);
 }
 
@@ -1972,21 +2739,29 @@ function physics(dt) {
   if (hold !== 0) {
     if (Math.sign(rudCmd) !== hold && rudCmd !== 0) rudCmd += hold * 3.0 * dt;
     else rudCmd += hold * 1.4 * dt;
+  } else if (gpInput.steerActive) {
+    rudCmd += (gpInput.steer - rudCmd) * Math.min(1, dt * 9);
   } else rudCmd -= clamp(rudCmd, -1.8 * dt, 1.8 * dt);
   rudCmd = clamp(rudCmd, -1, 1);
   const rud = rudCmd;
   if (input.sheetIn) { sheetTarget -= 0.8 * dt; if (autoTrim) toggleAuto(false); }
   if (input.sheetOut) { sheetTarget += 0.8 * dt; if (autoTrim) toggleAuto(false); }
+  if (Math.abs(gpInput.sheetDelta) > 0.01) { sheetTarget += gpInput.sheetDelta * 1.15 * dt; if (autoTrim) toggleAuto(false); }
   if (autoTrim) sheetTarget = K().ideal(st);
   if (mode === 'title') { sheetTarget = K().ideal(st); }
   sheetTarget = clamp(sheetTarget, K().min, K().max);
-  const inp = { rudder: mode === 'title' ? Math.sin(simT * 0.1) * 0.15 : rud, sheetTarget, ride: (input.rideUp || rideHold > 0 ? 1 : 0) - (input.rideDown || rideHold < 0 ? 1 : 0) };
+  const keyRide = (input.rideUp || rideHold > 0 ? 1 : 0) - (input.rideDown || rideHold < 0 ? 1 : 0);
+  const inp = { rudder: mode === 'title' ? Math.sin(simT * 0.1) * 0.15 : rud, sheetTarget, ride: keyRide !== 0 ? keyRide : gpInput.ride };
   const ox = st.x, oz = st.z;
   if (st.capsized) { inp.sheetTarget = K().max; inp.rudder = 0; }
   K().step(st, env, inp, simT, dt);
   if (mode === 'play' || mode === 'end') for (const r of rivals) rivalStep(r, dt);
   if (st.capsized) { st.heelV += Math.sign(st.heel || 1) * 3.5 * dt; st.vx *= 1 - dt; st.vz *= 1 - dt; }
-  else if (st.overheel > 0.8 && mode === 'play') { st.capsized = true; setTimeout(() => { if (mode === 'play') finish(false, 'capsize'); }, 1600); }
+  else if (st.overheel > 0.8 && mode === 'play') {
+    st.capsized = true;
+    clearTimeout(capsizeTimer);
+    capsizeTimer = setTimeout(() => { capsizeTimer = 0; if (mode === 'play') finish(false, 'capsize'); }, 1600);
+  }
   if (mode === 'play') {
     distSailed += Math.hypot(st.x - ox, st.z - oz);
     // 小地圖軌跡：每移動約 3 m（或每 2 秒）記一個點，連同當時船速
@@ -2110,7 +2885,7 @@ function lessonTick(dt) {
   let done = S.check ? S.check(lesson) : false;
   if (wps.length && Math.hypot(wps[0].x - st.x, wps[0].z - st.z) < wps[0].r) done = true;
   const pr = S.prog ? clamp(S.prog(lesson), 0, 1) : null;
-  $('coachBar').style.width = pr === null ? '0%' : pr * 100 + '%';
+  $('coachBar').style.transform = `scaleX(${pr === null ? 0 : pr.toFixed(3)})`;
   $('coachBarWrap').hidden = pr === null;
   $('coachNote').textContent = S.note ? S.note(lesson) : '';
   if (done) {
@@ -2193,7 +2968,7 @@ function startGame() {
   timeLimit = mission.timer === 'down' ? SEA_STATES[seaKey].time : 0;
   lesson = missionKey === 'lesson' ? { step: 0 } : null;
   buildMarkers(wps); updateMarkers();
-  mode = 'play';
+  mode = 'play'; hudT = 0;
   $('startOv').hidden = true; $('endOv').hidden = true; $('pauseOv').hidden = true;
   $('hud').classList.add('on'); $('controls').classList.add('on');
   $('timeLabel').innerHTML = T(mission.timer === 'down' ? 'hud.remain' : 'hud.elapsed');
@@ -2203,6 +2978,7 @@ function startGame() {
   toast(T('t.start'), wps.length ? T('t.first', wpName(wps[0])) : MT(missionKey, 'name'));
 }
 function openMenu() {
+  clearTimeout(capsizeTimer); capsizeTimer = 0;
   mode = 'title'; clearRivals();
   $('pauseOv').hidden = true; $('endOv').hidden = true; $('startOv').hidden = false;
   $('hud').classList.remove('on'); $('controls').classList.remove('on'); $('coach').hidden = true;
@@ -2219,7 +2995,7 @@ $('bQuality').addEventListener('click', () => applyQuality({ auto: 'native', nat
 $('bPerf').addEventListener('click', () => { perfOn = !perfOn; $('perf').hidden = !perfOn; document.body.classList.toggle('perf-on', perfOn); $('bPerf').textContent = T(perfOn ? 'b.perfOff' : 'b.perfOn'); });
 $('bFree').addEventListener('click', () => {
   mode = 'play'; missionKey = 'free'; mission = MISSIONS.free; lesson = null; clearRivals();
-  wps = []; buildMarkers(wps); elapsed = 0; timeLimit = 0;
+  wps = []; buildMarkers(wps); elapsed = 0; timeLimit = 0; hudT = 0;
   $('timeLabel').innerHTML = T('hud.elapsed');
   $('endOv').hidden = true; $('controls').classList.add('on');
   toast(T('t.free'), T('t.freeSub'));
@@ -2258,6 +3034,9 @@ function applyLang() {
   $('bLang').textContent = T('b.lang'); $('bLang2').textContent = T('b.lang');
   if (innerWidth < innerHeight && isTouch) $('orientHint').textContent = T('orient');
   lastBanner = '';
+  for (const k in hudCache) delete hudCache[k];
+  updateGpUi();
+  if (mode !== 'title') { updateLiveControls(0); updateHud(0); }
 }
 // 直式手機：狀態晶片緊接在左欄數據下方、通知緊接在右欄地圖下方。兩欄的高度會隨語言、效能資訊而變，
 // 所以用 ResizeObserver 量實際高度來擺，而不是寫死位置
@@ -2288,12 +3067,429 @@ function refreshMissionInfo() {
   if (COURSE[mk]) extra = T('meta.course', (COURSE[mk][bk] * (mk === 'race' ? 2 : 1) / WORLD.KM).toFixed(0)) + (extra ? '・' + extra : '');
   $('missionMeta').textContent = extra;
 }
+
+// ---------------- Gamepad (iOS + analog L1/R1/L2/R2 + button mapping) ----------------
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const GP_ACTIONS = ['steerLeft', 'steerRight', 'sheetIn', 'sheetOut', 'rideDown', 'rideUp', 'autoTrim', 'cam', 'mapRange', 'pause'];
+const GP_DEFAULTS = {
+  steerLeft:  { type: 'axis', idx: 0, dir: -1 },
+  steerRight: { type: 'axis', idx: 0, dir: 1 },
+  sheetIn:    { type: 'btn', idx: 6 },
+  sheetOut:   { type: 'btn', idx: 7 },
+  rideDown:   { type: 'btn', idx: 4 },
+  rideUp:     { type: 'btn', idx: 5 },
+  autoTrim:   { type: 'btn', idx: 0 },
+  cam:        { type: 'btn', idx: 2 },
+  mapRange:   { type: 'btn', idx: 3 },
+  pause:      { type: 'btn', idx: 9 }
+};
+let gpMap = {};
+function loadGpMap() {
+  gpMap = {};
+  for (const a of GP_ACTIONS) gpMap[a] = { ...GP_DEFAULTS[a] };
+  try {
+    const saved = JSON.parse(localStorage.getItem('sail-gp-map') || 'null');
+    if (saved && typeof saved === 'object') {
+      for (const a of GP_ACTIONS) {
+        const b = saved[a];
+        if (b && (b.type === 'btn' || b.type === 'axis' || b.type === 'triggerAxis') && Number.isInteger(b.idx) && b.idx >= 0) {
+          gpMap[a] = { type: b.type, idx: b.idx, dir: b.dir === -1 ? -1 : 1 };
+        }
+      }
+    }
+  } catch (e) { /* storage unavailable */ }
+}
+function saveGpMap() { try { localStorage.setItem('sail-gp-map', JSON.stringify(gpMap)); } catch (e) { /* ignore */ } }
+loadGpMap();
+
+let gpIndex = null, gpName = '', gpNeedWake = false, gpDisconnected = false;
+let gpSessionUsed = false, gpEverSeen = false, gpAbsorbWake = false;
+try { gpSessionUsed = sessionStorage.getItem('sail-gp-active') === '1'; } catch (e) {}
+try { gpEverSeen = localStorage.getItem('sail-gp-seen') === '1'; } catch (e) {}
+const gpStaleTs = {}, gpPrev = {};
+let gpRebindAction = null, gpRebindBase = null, gpPromptMode = '';
+
+function getPads() {
+  try { return navigator.getGamepads ? navigator.getGamepads() : []; } catch (e) { return []; }
+}
+function clearGpInput() {
+  gpInput.steer = 0; gpInput.steerActive = false; gpInput.sheetDelta = 0; gpInput.ride = 0;
+}
+function deadAxis(v, dz) {
+  const a = Math.abs(v);
+  return a > dz ? Math.sign(v) * clamp((a - dz) / (1 - dz), 0, 1) : 0;
+}
+function btnVal(gp, i) {
+  const bt = gp && gp.buttons && gp.buttons[i];
+  if (!bt) return 0;
+  return typeof bt.value === 'number' ? bt.value : (bt.pressed ? 1 : 0);
+}
+function readBind(gp, b) {
+  if (!gp || !b) return 0;
+  if (b.type === 'btn') {
+    const bt = gp.buttons && gp.buttons[b.idx];
+    if (!bt) return 0;
+    const v = typeof bt.value === 'number' ? bt.value : (bt.pressed ? 1 : 0);
+    if (v > 0.08) return clamp((v - 0.08) / 0.92, 0, 1);
+    return bt.pressed ? 1 : 0;
+  }
+  if (b.type === 'axis') {
+    const v = (gp.axes[b.idx] || 0) * (b.dir || 1);
+    return v > 0.14 ? clamp((v - 0.14) / 0.86, 0, 1) : 0;
+  }
+  if (b.type === 'triggerAxis') {
+    const raw = gp.axes[b.idx];
+    if (typeof raw !== 'number') return 0;
+    const v = (raw + 1) * 0.5;
+    return v > 0.08 ? clamp((v - 0.08) / 0.92, 0, 1) : 0;
+  }
+  return 0;
+}
+function isBoundBtn(idx) {
+  for (const a of GP_ACTIONS) { const b = gpMap[a]; if (b && b.type === 'btn' && b.idx === idx) return true; }
+  return false;
+}
+function hasGpActivity(gp) {
+  if (!gp) return false;
+  for (let i = 0; i < gp.buttons.length; i++) {
+    const bt = gp.buttons[i];
+    if (bt && (bt.pressed || (typeof bt.value === 'number' && bt.value > 0.25))) return true;
+  }
+  for (let i = 0; i < gp.axes.length; i++) if (Math.abs(gp.axes[i] || 0) > 0.25) return true;
+  return false;
+}
+function hasBtnDown(gp) {
+  if (!gp) return false;
+  for (let i = 0; i < gp.buttons.length; i++) {
+    const bt = gp.buttons[i];
+    if (bt && (bt.pressed || (typeof bt.value === 'number' && bt.value > 0.35))) return true;
+  }
+  return false;
+}
+function btnLabel(i) {
+  const dp = lang === 'en' ? ['D-pad ▲', 'D-pad ▼', 'D-pad ◀', 'D-pad ▶'] : ['十字鍵 ▲', '十字鍵 ▼', '十字鍵 ◀', '十字鍵 ▶'];
+  const names = ['A / ✕', 'B / ○', 'X / □', 'Y / △', 'L1 / LB', 'R1 / RB', 'L2 / LT', 'R2 / RT', 'Share', 'Options / ☰', 'L3', 'R3', dp[0], dp[1], dp[2], dp[3], 'Home'];
+  return names[i] || (lang === 'en' ? `Button ${i}` : `按鍵 ${i}`);
+}
+function axisShort(i) {
+  const zh = ['左搖桿 X', '左搖桿 Y', '右搖桿 X', '右搖桿 Y'];
+  const en = ['Left X', 'Left Y', 'Right X', 'Right Y'];
+  return (lang === 'en' ? en[i] : zh[i]) || (lang === 'en' ? `Axis ${i}` : `類比軸 ${i}`);
+}
+function fmtBind(b) {
+  if (!b) return '—';
+  if (b.type === 'btn') return btnLabel(b.idx);
+  if (b.type === 'triggerAxis') return lang === 'en' ? `Axis ${b.idx} (trigger)` : `類比軸 ${b.idx}（扳機）`;
+  const zh = ['左搖桿 ←', '左搖桿 →', '左搖桿 ↑', '左搖桿 ↓', '右搖桿 ←', '右搖桿 →', '右搖桿 ↑', '右搖桿 ↓'];
+  const en = ['Left stick ←', 'Left stick →', 'Left stick ↑', 'Left stick ↓', 'Right stick ←', 'Right stick →', 'Right stick ↑', 'Right stick ↓'];
+  const k = b.idx * 2 + (b.dir > 0 ? 1 : 0);
+  return (lang === 'en' ? en[k] : zh[k]) || (lang === 'en' ? `Axis ${b.idx} ${b.dir > 0 ? '+' : '-'}` : `類比軸 ${b.idx} ${b.dir > 0 ? '+' : '-'}`);
+}
+function shortGpName(id) {
+  if (!id) return T('gp.connectedShort');
+  return id.replace(/\s*\([^)]*\)/g, '').trim() || id;
+}
+
+function showGpPrompt(kind, customLine) {
+  gpPromptMode = kind;
+  $('gpPromptTitle').textContent = T(kind === 'disc' ? 'gp.promptDiscTitle' : 'gp.promptTitle');
+  $('gpPromptBody').textContent = customLine || T('gp.promptSteps');
+  $('gpWakeBtn').textContent = T('gp.wakeBtn');
+  $('gpDismissBtn').textContent = T('gp.dismissBtn');
+  $('gpPrompt').hidden = false;
+}
+function hideGpPrompt() {
+  gpPromptMode = '';
+  if ($('gpPrompt')) $('gpPrompt').hidden = true;
+}
+
+function updateGpUi() {
+  const on = gpIndex !== null;
+  const txt = on ? T('gp.connected', shortGpName(gpName)) : T(isIOS ? 'gp.waitIos' : 'gp.wait');
+  for (const [bar, lbl] of [['gpStartBar', 'gpStartTxt'], ['gpPauseBar', 'gpPauseTxt']]) {
+    const b = $(bar), l = $(lbl);
+    if (b) b.classList.toggle('on', on);
+    if (l) l.textContent = txt;
+  }
+  const sub = $('gpOvSub');
+  if (sub) sub.textContent = txt;
+  if (!$('gpOv').hidden) renderGpBinds();
+  if (!$('gpPrompt').hidden && gpPromptMode) showGpPrompt(gpPromptMode);
+}
+function renderGpBinds() {
+  const wrap = $('gpBinds');
+  if (!wrap) return;
+  wrap.innerHTML = GP_ACTIONS.map((a) => {
+    const listening = gpRebindAction === a;
+    return `<div class="gp-row"><span>${T('gp.a.' + a)}</span><button type="button" class="gp-bind-btn${listening ? ' listening' : ''}" data-act="${a}">${listening ? T('gp.listen') : fmtBind(gpMap[a])}</button></div>`;
+  }).join('');
+}
+function renderGpLive(gp) {
+  const el = $('gpLive');
+  if (!el) return;
+  if (!gp) { el.textContent = T('gp.liveNone'); return; }
+  const items = [];
+  for (let i = 0; i < gp.buttons.length; i++) {
+    const bt = gp.buttons[i];
+    const v = bt ? (typeof bt.value === 'number' ? bt.value : (bt.pressed ? 1 : 0)) : 0;
+    if (v > 0.03 || (bt && bt.pressed)) items.push(`${btnLabel(i)} ${Math.round(v * 100)}%`);
+  }
+  for (let i = 0; i < gp.axes.length; i++) {
+    const v = gp.axes[i];
+    if (Math.abs(v) > 0.12) items.push(`${axisShort(i)} ${v >= 0 ? '+' : ''}${v.toFixed(2)}`);
+  }
+  el.textContent = items.length ? items.join(' · ') : T('gp.liveIdle');
+}
+
+function syncGpPrev(gp) {
+  for (const a of GP_ACTIONS) gpPrev[a] = readBind(gp, gpMap[a]) > 0.5;
+  gpPrev._a = btnVal(gp, 0) > 0.5;
+  gpPrev._b = btnVal(gp, 1) > 0.5;
+  gpPrev.r3 = btnVal(gp, 11) > 0.5;
+  gpPrev._gpBack = btnVal(gp, 1) > 0.5;
+}
+function markPadConnected(gp, fromWake) {
+  gpIndex = gp.index;
+  gpName = gp.id || '';
+  gpSessionUsed = true; gpEverSeen = true;
+  delete gpStaleTs[gp.index];
+  try { sessionStorage.setItem('sail-gp-active', '1'); localStorage.setItem('sail-gp-seen', '1'); } catch (e) {}
+  if (fromWake) {
+    gpNeedWake = false;
+    gpDisconnected = false;
+    gpAbsorbWake = hasBtnDown(gp);
+    syncGpPrev(gp);
+    hideGpPrompt();
+    if (mode === 'play' || mode === 'paused') toast(T('gp.reconnected'), shortGpName(gpName));
+  } else {
+    gpNeedWake = false;
+    gpDisconnected = false;
+    if (hasBtnDown(gp)) { gpAbsorbWake = true; syncGpPrev(gp); }
+    hideGpPrompt();
+  }
+  updateGpUi();
+}
+function scanGamepads(forceNote) {
+  const pads = getPads();
+  for (const gp of pads) {
+    if (!gp) continue;
+    if (gp.connected === false) continue;
+    if (gpNeedWake) {
+      const prevTs = gpStaleTs[gp.index];
+      const fresh = prevTs === undefined ? (!isIOS || hasGpActivity(gp) || gp.timestamp > 0) : ((gp.timestamp && gp.timestamp !== prevTs) || hasGpActivity(gp));
+      if (!fresh) continue;
+      markPadConnected(gp, true);
+      return gp;
+    }
+    if (gpIndex === null) {
+      markPadConnected(gp, false);
+      return gp;
+    }
+    if (gp.index === gpIndex) return gp;
+  }
+  if (gpIndex !== null && (!pads[gpIndex] || pads[gpIndex].connected === false)) {
+    gpIndex = null;
+    clearGpInput();
+    updateGpUi();
+  }
+  if (forceNote && gpIndex === null && !$('gpPrompt').hidden) {
+    showGpPrompt(gpPromptMode || 'wake', T('gp.wakeRefocused') + '\n' + T('gp.promptSteps'));
+  }
+  return gpIndex !== null ? pads[gpIndex] : null;
+}
+function edge(key, down) {
+  const prev = !!gpPrev[key];
+  gpPrev[key] = down;
+  return down && !prev;
+}
+function startRebind(action) {
+  if (gpRebindAction === action) { gpRebindAction = null; renderGpBinds(); return; }
+  gpRebindAction = action;
+  const gp = scanGamepads();
+  gpRebindBase = gp ? {
+    buttons: gp.buttons.map((b) => (b ? (typeof b.value === 'number' ? b.value : (b.pressed ? 1 : 0)) : 0)),
+    axes: gp.axes.slice()
+  } : null;
+  renderGpBinds();
+}
+function captureRebind(gp) {
+  if (!gp || !gpRebindAction) return;
+  if (!gpRebindBase) {
+    gpRebindBase = {
+      buttons: gp.buttons.map((b) => (b ? (typeof b.value === 'number' ? b.value : (b.pressed ? 1 : 0)) : 0)),
+      axes: gp.axes.slice()
+    };
+    return;
+  }
+  let bound = null;
+  for (let i = 0; i < gp.buttons.length; i++) {
+    const v = btnVal(gp, i), bv = gpRebindBase.buttons[i] || 0;
+    if (v - bv > 0.35 || (gp.buttons[i] && gp.buttons[i].pressed && bv < 0.2)) {
+      bound = { type: 'btn', idx: i };
+      break;
+    }
+  }
+  if (!bound) {
+    for (let i = 0; i < gp.axes.length; i++) {
+      const v = gp.axes[i] || 0, bv = gpRebindBase.axes[i] || 0;
+      if (Math.abs(v - bv) > 0.55) {
+        bound = (bv < -0.5 && v > -0.2) ? { type: 'triggerAxis', idx: i } : { type: 'axis', idx: i, dir: v - bv > 0 ? 1 : -1 };
+        break;
+      }
+    }
+  }
+  if (bound) {
+    gpMap[gpRebindAction] = bound;
+    saveGpMap();
+    gpRebindAction = null;
+    gpRebindBase = null;
+    gpAbsorbWake = hasBtnDown(gp);
+    syncGpPrev(gp);
+    renderGpBinds();
+  }
+}
+function swapShoulders() {
+  const isSwap = (b) => b && b.type === 'btn' && (b.idx >= 4 && b.idx <= 7);
+  if (isSwap(gpMap.sheetIn) && isSwap(gpMap.sheetOut) && isSwap(gpMap.rideDown) && isSwap(gpMap.rideUp)) {
+    const swapIdx = (idx) => idx === 4 ? 6 : idx === 6 ? 4 : idx === 5 ? 7 : 5;
+    for (const a of ['sheetIn', 'sheetOut', 'rideDown', 'rideUp']) gpMap[a] = { type: 'btn', idx: swapIdx(gpMap[a].idx) };
+  } else {
+    gpMap.sheetIn = { type: 'btn', idx: 4 }; gpMap.sheetOut = { type: 'btn', idx: 5 };
+    gpMap.rideDown = { type: 'btn', idx: 6 }; gpMap.rideUp = { type: 'btn', idx: 7 };
+  }
+  saveGpMap();
+  renderGpBinds();
+}
+function openGpOv() {
+  gpRebindAction = null; gpRebindBase = null;
+  $('gpOv').hidden = false;
+  updateGpUi();
+  renderGpLive(scanGamepads());
+}
+function closeGpOv() {
+  gpRebindAction = null; gpRebindBase = null;
+  $('gpOv').hidden = true;
+}
+
+function pollGamepad(dt) {
+  const gp = scanGamepads();
+  if (!$('gpOv').hidden) {
+    renderGpLive(gp);
+    if (gp && gpRebindAction) captureRebind(gp);
+    else if (gp) {
+      const eBack = edge('_gpBack', btnVal(gp, 1) > 0.5);
+      if (eBack && !gpAbsorbWake) closeGpOv();
+    }
+    if (gp && gpAbsorbWake && !hasBtnDown(gp)) gpAbsorbWake = false;
+    clearGpInput();
+    return;
+  }
+  if (!gp) { clearGpInput(); return; }
+
+  const stL = readBind(gp, gpMap.steerLeft), stR = readBind(gp, gpMap.steerRight);
+  let steerRaw = stR - stL;
+  if (Math.abs(steerRaw) < 0.01 && !isBoundBtn(14) && !isBoundBtn(15)) {
+    steerRaw = (btnVal(gp, 15) > 0.2 ? 1 : 0) - (btnVal(gp, 14) > 0.2 ? 1 : 0);
+  }
+  gpInput.steerActive = Math.abs(steerRaw) > 0.01;
+  gpInput.steer = gpInput.steerActive ? Math.sign(steerRaw) * (0.45 * Math.abs(steerRaw) + 0.55 * steerRaw * steerRaw) : 0;
+
+  const shIn = readBind(gp, gpMap.sheetIn), shOut = readBind(gp, gpMap.sheetOut);
+  let shDelta = shOut - shIn;
+  if (Math.abs(shDelta) < 0.01 && !isBoundBtn(12) && !isBoundBtn(13)) {
+    shDelta = (btnVal(gp, 13) > 0.2 ? 1 : 0) - (btnVal(gp, 12) > 0.2 ? 1 : 0);
+  }
+  gpInput.sheetDelta = clamp(shDelta, -1, 1);
+  gpInput.ride = clamp(readBind(gp, gpMap.rideUp) - readBind(gp, gpMap.rideDown), -1, 1);
+
+  if (mode === 'play') {
+    const rx = deadAxis(gp.axes[2] || 0, 0.16), ry = deadAxis(gp.axes[3] || 0, 0.16);
+    if (rx || ry) {
+      orbitYaw -= rx * 2.2 * dt;
+      orbitPitch = clamp(orbitPitch + ry * 1.4 * dt, -0.35, 0.9);
+      lastDrag = performance.now() / 1000;
+    }
+  }
+
+  const eAuto = edge('autoTrim', readBind(gp, gpMap.autoTrim) > 0.5);
+  const eCam = edge('cam', readBind(gp, gpMap.cam) > 0.5);
+  const eMap = edge('mapRange', readBind(gp, gpMap.mapRange) > 0.5);
+  const ePause = edge('pause', readBind(gp, gpMap.pause) > 0.5);
+  const eR3 = edge('r3', btnVal(gp, 11) > 0.5);
+  const eA = edge('_a', btnVal(gp, 0) > 0.5);
+  const eB = edge('_b', btnVal(gp, 1) > 0.5);
+  if (!gpAbsorbWake) {
+    if (mode === 'play') {
+      if (eAuto) toggleAuto();
+      if (eCam) toggleCam();
+      if (eMap) mapRange = mapRange < 1000 ? 1600 : mapRange < 3000 ? 5200 : 520;
+      if (ePause) togglePause();
+      if (eR3) { orbitYaw = 0; orbitPitch = 0; }
+    } else if (mode === 'title') {
+      if (eA || ePause) startGame();
+    } else if (mode === 'paused') {
+      if (eA || eB || ePause) togglePause();
+    } else if (mode === 'end') {
+      if (eA || ePause) startGame();
+      else if (eB) openMenu();
+    }
+  }
+  if (gpAbsorbWake && !hasBtnDown(gp)) gpAbsorbWake = false;
+}
+
+function onGpBackground() {
+  const pads = getPads();
+  let sawAny = false;
+  for (const gp of pads) if (gp) { gpStaleTs[gp.index] = gp.timestamp; sawAny = true; }
+  if (gpIndex !== null || gpSessionUsed || sawAny) {
+    gpNeedWake = true;
+    gpIndex = null;
+    clearGpInput();
+    for (const k in gpPrev) gpPrev[k] = false;
+    updateGpUi();
+  }
+}
+function onGpForeground() {
+  if (document.hidden) return;
+  scanGamepads();
+  if (gpNeedWake && (isIOS || gpIndex === null)) showGpPrompt('wake');
+}
+window.addEventListener('gamepadconnected', (e) => {
+  if (e.gamepad) markPadConnected(e.gamepad, gpNeedWake || gpDisconnected);
+});
+window.addEventListener('gamepaddisconnected', (e) => {
+  if (e.gamepad && gpIndex === e.gamepad.index) {
+    gpIndex = null; gpDisconnected = true; clearGpInput();
+    for (const k in gpPrev) gpPrev[k] = false;
+    updateGpUi();
+    if (mode === 'play' || mode === 'paused') showGpPrompt('disc');
+  }
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) onGpBackground(); else onGpForeground(); });
+window.addEventListener('pagehide', onGpBackground);
+window.addEventListener('pageshow', onGpForeground);
+window.addEventListener('focus', onGpForeground);
+window.addEventListener('blur', clearGpInput);
+for (const ev of ['pointerdown', 'touchstart', 'keydown']) {
+  window.addEventListener(ev, () => { if (gpIndex === null || gpNeedWake) scanGamepads(); }, { passive: true });
+}
+$('bGpOpen1').addEventListener('click', openGpOv);
+$('bGpOpen2').addEventListener('click', openGpOv);
+$('bGpClose').addEventListener('click', closeGpOv);
+$('bGpSwap').addEventListener('click', swapShoulders);
+$('bGpReset').addEventListener('click', () => { gpMap = {}; for (const a of GP_ACTIONS) gpMap[a] = { ...GP_DEFAULTS[a] }; saveGpMap(); gpRebindAction = null; renderGpBinds(); });
+$('bGpDetect').addEventListener('click', () => { window.focus(); scanGamepads(true); renderGpLive(scanGamepads()); });
+$('gpBinds').addEventListener('click', (e) => { const btn = e.target.closest('button[data-act]'); if (btn) startRebind(btn.dataset.act); });
+$('gpWakeBtn').addEventListener('click', () => { window.focus(); scanGamepads(true); });
+$('gpDismissBtn').addEventListener('click', hideGpPrompt);
+scanGamepads();
 applyLang();
 
 function frame() {
   requestAnimationFrame(frame);
   const rawDt = clock.getDelta();
   let dt = Math.min(rawDt, 0.1);
+  pollGamepad(dt || 0.016);
   const running = mode !== 'paused';
   if (running) {
     acc += dt;
@@ -2309,18 +3505,27 @@ function frame() {
   // boat transform
   boat.position.set(st.x, st.y + 0.02, st.z);
   boat.rotation.set(st.pitch, -st.psi, st.roll + st.heel);
+  boat.updateMatrixWorld();
+  if (U.uBoatInv.value.copy(boat.matrixWorld).invert) U.uBoatInv.value.invert();
+  else U.uBoatInv.value.getInverse(boat.matrixWorld);
+  U.uBoatUpY.value = boat.matrixWorld.elements[5];
+  U.uHullMask.value = st.capsized ? 0 : smooth((1.0 - Math.abs(st.heel)) / 0.35);
+  U.uShadowFade.value = isFoil() ? clamp(1 - Math.max(0, st.ride || 0) * 0.25, 0.45, 1) : 1;
   if (boatKind === 'outrigger') {
     sailGroup.rotation.y = st.delta;
     pennant.rotation.y = st.deltaFree;
     oar.rotation.y = st.rudder * 0.5;
+    sailor.rotation.y = -st.rudder * 0.12;
     if (running) updateSail(dt);
   } else if (running) updateFoilerVisual(dt);
 
   // markers bob
-  for (const m of markers) {
+  for (let i = 0; i < markers.length; i++) {
+    const m = markers[i];
     const hgt = waveHeight(env.waves, m.wp.x, m.wp.z, simT);
-    m.buoy.position.y = hgt + 0.2; m.flag.position.y = hgt; m.flag.rotation.y = st.wind.dir * -D2R + Math.PI;
+    m.fg.position.y = hgt; m.flag.rotation.y = st.wind.dir * -D2R + Math.PI;
     m.ring.position.y = Math.max(hgt, 0) + 0.6;
+    if (m.lampMat) m.lampMat.emissiveIntensity = 0.55 + 1.45 * Math.max(0, Math.sin(simT * 3.2 + i * 1.7));
   }
 
   // spray particles + wake trail
@@ -2422,7 +3627,8 @@ function frame() {
   U.uCloudOff.value.set(-U.uGust.value.x * simT * 0.016, -U.uGust.value.y * simT * 0.016);
   // 船上方有雲遮住太陽時，船上的直射光也跟著變暗（和海面雲影一致）
   sunCover += (cloudShadeCPU(st.x, st.z) - sunCover) * Math.min(1, dt * 2);
-  sunLight.intensity = PALETTES[seaKey].light * (1 - 0.62 * sunCover);
+  sunLight.intensity = PALETTES[seaKey].light * (0.72 - 0.26 * sunCover);
+  sailMat.emissiveIntensity = 0.14 * PALETTES[seaKey].light * (1 - 0.3 * sunCover);
   const camCover = cloudShadeCPU(camera.position.x, camera.position.z);
   glare.position.copy(camera.position).addScaledVector(sunDir, 8000);
   glare.material.opacity = (GLARE[seaKey] || 0) * (1 - 0.85 * camCover) * (1 - flash);
@@ -2435,10 +3641,11 @@ function frame() {
   if (now - lastDrag > 2.5 && pointers.size === 0) { orbitYaw *= Math.pow(0.4, dt); orbitPitch *= Math.pow(0.4, dt); }
   if (camMode === 'chase' || mode === 'title') {
     camYaw += wrapPi(-st.psi - camYaw) * Math.min(1, dt * 1.6);
+    if (dt > 0) camY += (st.y - camY) * Math.min(1, dt * 5.0);
     const yaw = camYaw + orbitYaw + (mode === 'title' ? 2.4 + titleSpin : 0);
     const pitch = 0.22 + orbitPitch + (mode === 'title' ? 0.02 : 0);
     const d = mode === 'title' ? 20 : camDist;
-    tmpV.set(st.x, st.y + K().camH, st.z);
+    tmpV.set(st.x, camY + K().camH, st.z);
     const aftX = Math.sin(yaw), aftZ = Math.cos(yaw);
     camera.position.set(tmpV.x + aftX * Math.cos(pitch) * d, tmpV.y + Math.sin(pitch) * d, tmpV.z + aftZ * Math.cos(pitch) * d);
     const wh = waveHeight(env.waves, camera.position.x, camera.position.z, simT);
@@ -2463,7 +3670,6 @@ function frame() {
   U.uWindAng.value = (st.wind.dir + 180) * D2R;
   ocean.position.set(camera.position.x, 0, camera.position.z);
   sky.position.copy(camera.position);
-  clouds.position.set(camera.position.x * 0.9, 0, camera.position.z * 0.9);
 
   // wind streaks
   if (running) {
@@ -2484,20 +3690,9 @@ function frame() {
     wMat.opacity = clamp((W.spd - 3) / 30, 0.04, 0.16);
   }
 
-  // rain & lightning
+  // rain & lightning (GPU shader handles all drop positions)
   if (rain.visible && running) {
-    const W = st.wind, cx = camera.position.x, cy = camera.position.y, cz = camera.position.z;
-    const dxr = W.x * 0.75, dzr = W.z * 0.75;
-    for (let i = 0; i < NR; i++) {
-      const d = drops[i];
-      d.x += dxr * dt; d.z += dzr * dt; d.y -= d.v * dt;
-      if (d.y < -2) { d.y = 30 + Math.random() * 4; d.x = (Math.random() - 0.5) * 70; d.z = (Math.random() - 0.5) * 70; }
-      if (d.x > 35) d.x -= 70; if (d.x < -35) d.x += 70; if (d.z > 35) d.z -= 70; if (d.z < -35) d.z += 70;
-      const o = i * 6, px = cx + d.x, py = cy - 8 + d.y, pz = cz + d.z;
-      rPos[o] = px; rPos[o + 1] = py; rPos[o + 2] = pz;
-      rPos[o + 3] = px - dxr * 0.06; rPos[o + 4] = py + d.v * 0.06; rPos[o + 5] = pz - dzr * 0.06;
-    }
-    rGeo.attributes.position.needsUpdate = true;
+    rainUni.uRainVel.value.set(st.wind.x * 0.75, -1, st.wind.z * 0.75);
     nextStrike -= dt;
     if (nextStrike <= 0) { strike(); nextStrike = 7 + Math.random() * 16; }
   }
@@ -2511,7 +3706,8 @@ function frame() {
   if (rain.visible || flash > 0) {
     const k = 1 + flash * 2.6;
     U.uZenith.value.copy(basePal.zen).multiplyScalar(k); U.uHorizon.value.copy(basePal.hor).multiplyScalar(1 + flash * 1.6);
-    hemi.intensity = basePal.hemi * (1 + flash * 2.2);
+    hemi.intensity = basePal.hemi * (1 + flash * 0.85);
+    pUni.uCol.value.copy(basePal.spray).multiplyScalar(1 + flash * 1.2);
   }
 
   // audio
@@ -2533,85 +3729,131 @@ function frame() {
   adaptResolution(rawDt);
 
   // HUD
-  hudT -= dt || 0.016;
-  if (toastTimer > 0) { toastTimer -= dt || 0.016; if (toastTimer <= 0) $('toast').classList.remove('show'); }
-  if (hudT <= 0 && mode !== 'title') { hudT = 0.1; updateHud(); drawMap(); }
+  const fdt = dt || 0.016;
+  hudT -= fdt;
+  if (toastTimer > 0) { toastTimer -= fdt; if (toastTimer <= 0) $('toast').classList.remove('show'); }
+  if (mode !== 'title') {
+    updateLiveControls(dt);
+    if (hudT <= 0) { const hdt = 0.1 - hudT; hudT = 0.1; updateHud(hdt); drawMap(); }
+  }
 }
 
-function updateHud() {
+function updateLiveControls(dt) {
+  const k = K();
+  syncSheetUi();
+  const rawIdeal = k.ideal(st);
+  if (hudState.dispIdeal === null) hudState.dispIdeal = rawIdeal;
+  else if (dt > 0) hudState.dispIdeal += (rawIdeal - hudState.dispIdeal) * Math.min(1, dt * 8);
+  const it = clamp((hudState.dispIdeal - k.min) / (k.max - k.min), 0, 1);
+  idealEl.style.transform = `translateX(${(it * 100).toFixed(2)}cqi)`;
+  rudderDial.style.transform = `translateX(${(50 + st.rudder * 45).toFixed(2)}cqi)`;
+  const targetDeg = (st.wind.dir + 180) - st.psi * R2D;
+  if (hudState.windDeg === null) hudState.windDeg = targetDeg;
+  else if (dt > 0) {
+    const diff = ((((targetDeg - hudState.windDeg) % 360) + 540) % 360) - 180;
+    hudState.windDeg += diff * Math.min(1, dt * 10);
+  }
+  windArrowSvg.style.transform = `rotate(${hudState.windDeg.toFixed(1)}deg)`;
+  $('bLeft').classList.toggle('down', input.left);
+  $('bRight').classList.toggle('down', input.right);
+  if (isFoil()) setTxt('rideVal', st.rideTarget.toFixed(1) + ' m');
+}
+
+function updateHud(hdt = 0.1) {
   const S = SEA_STATES[seaKey];
-  $('hWeather').innerHTML = WEATHER_ICON[S.icon];
-  $('hWave').textContent = S.hs.toFixed(1) + ' m';
+  if (hudCache.weather !== S.icon) { hudCache.weather = S.icon; $('hWeather').innerHTML = WEATHER_ICON[S.icon]; }
+  setTxt('hWave', S.hs.toFixed(1) + ' m');
   const W = st.wind;
   const [zh, en] = dirName(W.dir);
-  $('hWindArrow').style.transform = `rotate(${(W.dir + 180) - st.psi * R2D}deg)`;
-  $('hWindDir').textContent = T('wind.from', zh, en);
-  $('hWindSpd').innerHTML = `${W.spd.toFixed(1)} m/s<small>${(W.spd * 1.944).toFixed(1)} kn</small>`;
-  $('hSpeed').innerHTML = `${(Math.max(0, st.u) * 1.944).toFixed(1)} kn<small>${Math.max(0, st.u).toFixed(1)} m/s</small>`;
+  setTxt('hWindDir', T('wind.from', zh, en));
+  setTxt('hWindMs', `${W.spd.toFixed(1)} m/s`);
+  setTxt('hWindKn', `${(W.spd * 1.944).toFixed(1)} kn`);
+  const spd = Math.max(0, st.u);
+  setTxt('hSpeedKn', `${(spd * 1.944).toFixed(1)} kn`);
+  setTxt('hSpeedMs', `${spd.toFixed(1)} m/s`);
   const rem = timeLimit - elapsed;
   const tm = mission ? mission.timer : 'none';
-  $('hTime').textContent = tm === 'down' ? fmtTime(rem) : fmtTime(elapsed);
-  $('hTimeRow').classList.toggle('low', tm === 'down' && mode === 'play' && rem < 60);
+  setTxt('hTime', tm === 'down' ? fmtTime(rem) : fmtTime(elapsed));
+  const timeLow = tm === 'down' && mode === 'play' && rem < 60;
+  if (hudCache.timeLow !== timeLow) { hudCache.timeLow = timeLow; $('hTimeRow').classList.toggle('low', timeLow); }
 
-  const twa = Math.abs(st.twa * R2D);
-  $('hTwa').textContent = twa.toFixed(0) + '°' + T(st.twa > 0 ? 'stbd' : 'port');
+  const twaAbs = Math.abs(st.twa);
+  const twa = twaAbs * R2D;
+  if (twaAbs > 2 * D2R && twaAbs < 178 * D2R) hudState.twaSide = st.twa > 0 ? 1 : -1;
+  setTxt('hTwa', twa.toFixed(0) + '°' + T(hudState.twaSide > 0 ? 'stbd' : 'port'));
   if (wps.length) {
     const w = wps[wpIndex];
     const d = Math.hypot(w.x - st.x, w.z - st.z);
     const km = d / WORLD.KM;
-    $('hNext').textContent = T('next', wpName(w), km < 1 ? `${(km * 1000).toFixed(0)} m` : `${km.toFixed(1)} km`);
-  } else $('hNext').textContent = T(mission && lesson ? 'followCoach' : 'freeSail');
+    setTxt('hNext', T('next', wpName(w), km < 1 ? `${(km * 1000).toFixed(0)}\u00A0m` : `${km.toFixed(1)}\u00A0km`));
+  } else setTxt('hNext', T(mission && lesson ? 'followCoach' : 'freeSail'));
 
-  // trim status
+  // trim status (with hysteresis + dwell)
   const aa = Math.abs(st.alpha) * R2D;
   const atMin = st.sheet <= K().min + 0.02;
-  let txt, cls;
-  if (twa < 36 && st.u < 2) { txt = T('trim.irons'); cls = 'bad'; }
-  else if (isFoil() && (st.heelLimit || 0) > 0.8 && autoTrim) { txt = T('trim.depower'); cls = 'good'; }
-  else if (aa < K().luff) { txt = T('trim.luff'); cls = 'bad'; }
-  else if (aa > K().stall && !atMin) { txt = T('trim.stall'); cls = 'bad'; }
-  else if (aa > K().stall && atMin) { txt = T('trim.pinch'); cls = 'bad'; }
-  else { txt = T('trim.good'); cls = 'good'; }
-  $('cTrimTxt').textContent = txt;
-  $('cTrim').className = 'chip ' + cls;
-  $('cTrimBar').style.width = clamp(st.cl / 1.45, 0, 1) * 100 + '%';
-  $('cHeelTxt').textContent = Math.abs(st.heel * R2D).toFixed(0) + '°';
+  let cand = 'good';
+  if (hudState.trim === 'irons' ? (twa < 40 && st.u < 2.4) : (twa < 36 && st.u < 2)) cand = 'irons';
+  else if (isFoil() && autoTrim && (hudState.trim === 'depower' ? ((st.heelLimit || 0) > 0.68 && aa < K().luff + 3) : (st.heelLimit || 0) > 0.8)) cand = 'depower';
+  else if (hudState.trim === 'luff' ? aa < K().luff + 1.5 : aa < K().luff) cand = 'luff';
+  else if ((hudState.trim === 'stall' || hudState.trim === 'pinch') ? aa > K().stall - 2 : aa > K().stall) cand = atMin ? 'pinch' : 'stall';
+
+  const firstTrim = hudCache.cTrimTxt === undefined;
+  hudState.trimHold += hdt;
+  if (firstTrim || (cand !== hudState.trim && (cand === 'irons' || cand === 'depower' || hudState.trimHold >= 0.35))) {
+    hudState.trim = cand;
+    hudState.trimHold = 0;
+  }
+  const cls = (hudState.trim === 'good' || hudState.trim === 'depower') ? 'good' : 'bad';
+  setTxt('cTrimTxt', T('trim.' + hudState.trim));
+  setCls('cTrim', 'chip ' + cls);
+  $('cTrimBar').style.transform = `scaleX(${clamp(st.cl / 1.45, 0, 1).toFixed(3)})`;
+
+  hudState.heelBad = hudState.heelBad ? Math.abs(st.heel) > K().heelWarn * 0.8 : Math.abs(st.heel) > K().heelWarn * 0.9;
+  setTxt('cHeelTxt', Math.abs(st.heel * R2D).toFixed(0) + '°');
+  setCls('cHeel', 'chip' + (hudState.heelBad ? ' bad' : ''));
+
   $('cRank').hidden = !rivals.length;
-  if (rivals.length) { const L = standings(); $('cRankTxt').textContent = T('rank.n', L.findIndex((e) => e.me) + 1, L.length); }
-  $('cHeel').className = 'chip' + (Math.abs(st.heel) > K().heelWarn * 0.9 ? ' bad' : '');
+  if (rivals.length) { const L = standings(); setTxt('cRankTxt', T('rank.n', L.findIndex((e) => e.me) + 1, L.length)); }
+
   if (isFoil()) {
-    const fl = st.foiling > 0.5, lf = st.liftFrac || 0;
-    // 起飛速度直接由升力公式反推：船重 = ½ρ·S·CL最大·v²
+    const firstRide = hudCache.cRideTxt === undefined;
+    const rawRide = Math.max(0, st.ride || 0), rawLift = clamp(st.liftFrac || 0, 0, 1);
+    if (firstRide) { hudState.dispRide = rawRide; hudState.dispLift = rawLift; }
+    else if (hdt > 0) {
+      hudState.dispRide += (rawRide - hudState.dispRide) * Math.min(1, hdt * 6);
+      hudState.dispLift += (rawLift - hudState.dispLift) * Math.min(1, hdt * 6);
+    }
+    let rCand = 'hull';
+    if (hudState.ride === 'fly' ? st.foiling > 0.42 : st.foiling > 0.55) rCand = 'fly';
+    else if (hudState.ride === 'takeoff' ? hudState.dispLift > 0.18 : hudState.dispLift > 0.30) rCand = 'takeoff';
+    hudState.rideHold += hdt;
+    if (firstRide || (rCand !== hudState.ride && (rCand === 'fly' || hudState.rideHold >= 0.35))) {
+      hudState.ride = rCand;
+      hudState.rideHold = 0;
+    }
     const cf = st.cfg || FOILER, vTo = Math.sqrt(cf.mass * G / (0.5 * 1025 * cf.foilArea * 0.18 * 5.2));
-    $('cRideTxt').textContent = fl ? T('ride.fly', Math.max(0, st.ride).toFixed(1))
-      : lf > 0.25 ? T('ride.takeoff', Math.round(lf * 100))
-      : T('ride.hull', (vTo * 1.944).toFixed(0));
-    $('cRide').className = 'chip' + (fl ? ' good' : '');
-    $('rideVal').textContent = st.rideTarget.toFixed(1) + ' m';
+    setTxt('cRideTxt', hudState.ride === 'fly' ? T('ride.fly', hudState.dispRide.toFixed(1))
+      : hudState.ride === 'takeoff' ? T('ride.takeoff', Math.min(99, Math.round(hudState.dispLift * 100)))
+      : T('ride.hull', (vTo * 1.944).toFixed(0)));
+    setCls('cRide', 'chip' + (hudState.ride === 'fly' ? ' good' : ''));
   }
 
-  // no-go banner
+  // no-go banner (with hysteresis + 0.6s minimum display hold)
   let bn = '';
   if (st.capsized) bn = 'capsize';
   else if (st.aground > 0) bn = 'aground';
-  else if (Math.abs(st.heel) > K().heelWarn && mode === 'play') bn = 'heel';
+  else if (Math.abs(st.heel) > (lastBanner === 'heel' ? K().heelWarn * 0.85 : K().heelWarn) && mode === 'play') bn = 'heel';
   else if (isFoil() && st.crash > 0.5 && mode === 'play') bn = 'crash';
-  else if (twa < 36 && Math.max(0, st.u) < 1.2 && mode === 'play') bn = 'irons';
+  else if (mode === 'play' && (lastBanner === 'irons' ? (twa < 42 && spd < 1.8) : (twa < 36 && spd < 1.2))) bn = 'irons';
+  hudState.bannerHold += hdt;
   if (bn !== lastBanner) {
-    lastBanner = bn;
-    if (bn) { const B = T('bn.' + bn); showBanner(B[0], B[1], true); }
-    else showBanner('', '', false);
+    if (bn || !(lastBanner === 'heel' || lastBanner === 'irons') || hudState.bannerHold >= 0.6) {
+      lastBanner = bn;
+      hudState.bannerHold = 0;
+      if (bn) { const B = T('bn.' + bn); showBanner(B[0], B[1], true); }
+      else showBanner('', '', false);
+    }
   }
-
-  // sheet slider
-  const t = (sheetTarget - K().min) / (K().max - K().min);
-  knob.style.left = (t * 100) + '%';
-  const it = (K().ideal(st) - K().min) / (K().max - K().min);
-  idealEl.style.left = (it * 100) + '%';
-  $('sheetVal').textContent = (sheetTarget * R2D).toFixed(0) + '°';
-  track.setAttribute('aria-valuenow', (sheetTarget * R2D).toFixed(0));
-  $('rudderDial').style.left = (50 + st.rudder * 45) + '%';
-  $('bLeft').classList.toggle('down', input.left); $('bRight').classList.toggle('down', input.right);
 }
 
 requestAnimationFrame(frame);

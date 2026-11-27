@@ -356,11 +356,12 @@ function stepBoat(s, env, input, t, dt) {
   // 過度傾斜：超過約 36° 並持續，就會翻船
   if (Math.abs(s.heel) > 0.63) s.overheel += dt; else s.overheel = Math.max(0, s.overheel - dt * 2);
 
-  // 浮力：起伏 / 縱搖 / 橫搖
-  const hAvg = hc * 0.4 + (hb + hs_ + hp + hst) * 0.15;
-  s.yV += ((hAvg - 0.05 - s.y) * 22 - 6.5 * s.yV) * dt; s.y += s.yV * dt;
+  // 浮力：起伏 / 縱搖 / 橫搖（大浪時隨波抬升，避免浪峰沒過船舷）
+  const hAvg = Math.max(hc * 0.4 + (hb + hs_ + hp + hst) * 0.15, hc - 0.12, (hb + hs_) * 0.5 - 0.15);
+  s.yV += ((hAvg + 0.05 - s.y) * 34 - 8.2 * s.yV) * dt; s.y += s.yV * dt;
+  if (!s.capsized && s.y < hc - 0.22) { s.y = hc - 0.22; if (s.yV < 0) s.yV *= 0.3; }
   const pT = Math.atan2(hb - hs_, 6.6);
-  s.pitchV += ((pT - s.pitch) * 26 - 7 * s.pitchV) * dt; s.pitch += s.pitchV * dt;
+  s.pitchV += ((pT - s.pitch) * 38 - 8.5 * s.pitchV) * dt; s.pitch += s.pitchV * dt;
   const rT = Math.atan2(hst - hp, B.floatX * 2);
   s.rollV += ((rT - s.roll) * 24 - 7 * s.rollV) * dt; s.roll += s.rollV * dt;
 
@@ -475,6 +476,7 @@ function stepFoiler(s, env, input, t, dt) {
   const fxw = s.x + rx * (B.hullX - B.foilOut * 0.5) * s.board, fzw = s.z + rz * (B.hullX - B.foilOut * 0.5) * s.board;
   const wF = waveHeight(env.waves, fxw, fzw, t);
   const bowW = waveHeight(env.waves, s.x + fx * 6.5, s.z + fz * 6.5, t);
+  const sternW = waveHeight(env.waves, s.x - fx * 6.5, s.z - fz * 6.5, t);
   // 橫傾：heel > 0 = 右舷抬高
   const yL = s.y - B.hullX * Math.sin(s.heel), yR = s.y + B.hullX * Math.sin(s.heel);
   const immL = clamp(wL - yL, 0, 1.0), immR = clamp(wR - yR, 0, 1.0);
@@ -519,7 +521,8 @@ function stepFoiler(s, env, input, t, dt) {
 
   // 縱向：升力 + 浮力 − 重力，船身入水時有阻尼
   const buoy = (immL + immR) * 1025 * G * 5.5;
-  let Fz = lift * Math.cos(s.heel) + buoy - m * G - (immT > 0 ? 9000 * s.yV * Math.min(1, immT * 4) : 600 * s.yV);
+  const bowSub = clamp(bowW - (s.y + 6.5 * Math.sin(s.pitch) + 0.35), 0, 1.5);
+  let Fz = lift * Math.cos(s.heel) + buoy + bowSub * 1025 * G * 3.0 * (1 - s.foiling * 0.5) - m * G - (immT > 0 ? 9000 * s.yV * Math.min(1, immT * 4) : 600 * s.yV);
   s.yV += Fz / m * dt;
   s.y += s.yV * dt;
   // 撞水：高速時船身重新入水 → 船頭下壓、猛烈減速
@@ -528,9 +531,9 @@ function stepFoiler(s, env, input, t, dt) {
   s.foiling += ((ride > 0.35 && s.liftFrac > 0.6 ? 1 : 0) - s.foiling) * Math.min(1, dt * 3);
 
   // 縱搖：飛行時保持接近水平（升降舵自動修正），在水中則跟著浪
-  const bowUp = Math.atan2(bowW - water, 6.5);
+  const bowUp = Math.atan2(bowW - sternW, 13.0);
   const pT = s.foiling > 0.5 ? 0.015 : bowUp * clamp(1 - ride, 0, 1);
-  s.pitchV += ((pT - s.pitch) * 16 - 6 * s.pitchV) * dt; s.pitch += s.pitchV * dt;
+  s.pitchV += ((pT - s.pitch) * 18 - 6.5 * s.pitchV + bowSub * 2.2) * dt; s.pitch += s.pitchV * dt;
   s.roll = 0; s.rollV = 0;
 
   const du = Fx / (m * 1.05), dv = Fy / (m * (immT > 0.05 ? 1.5 : 1.1));
@@ -565,10 +568,19 @@ function stepFoiler(s, env, input, t, dt) {
   s.wind = W; s.leeway = beta;
   return s;
 }
-// 水翼船的建議帆角：帆翼迎角約 12°，快要翻的時候提早放帆
+// 水翼船的建議帆角：帆翼迎角約 12°；高風速時依扶正力矩上限直接計算安全迎角（前饋洩力），避免快翻也避免自動調帆來回震盪
 function idealSheetFoiler(s) {
-  const lim = s.heelLimit || 0;
-  const depower = clamp((lim - 0.75) * 1.6, 0, 0.9) + clamp((Math.abs(s.heel) - 0.05) * 5, 0, 0.6);
-  return clamp(Math.abs(s.deltaFree) - 12 * D2R + depower, FOILER.sheetMin, FOILER.sheetMax);
+  const B = s.cfg || FOILER;
+  const f = smooth(((s.foiling || 0) - 0.35) / 0.3);
+  const arm = B.hullX + B.foilOut * 0.7 * f;
+  const Kmax = B.mass * G * arm + (B.rightExtra || 0) * lerp(0.4, 1, f);
+  const lever = B.ce + Math.max(s.ride || 0, 0) + 1.2;
+  const q = 0.5 * 1.225 * B.sailArea * Math.max(s.aws || 1, 1) ** 2;
+  const cAwa = Math.max(0.25, Math.abs(Math.cos(s.awa || 0)));
+  const clLim = (0.86 * Kmax) / Math.max(q * cAwa * lever, 1);
+  const aaMax = Math.asin(Math.min(1, clLim / B.clMax)) / (Math.PI / 2) * B.stallDeg * D2R;
+  const aaTarget = Math.min(12 * D2R, aaMax);
+  const heelTrim = clamp((Math.abs(s.heel) - 0.05) * 3.5, 0, 0.6);
+  return clamp(Math.abs(s.deltaFree) - aaTarget + heelTrim, B.sheetMin, B.sheetMax);
 }
 if (typeof module !== 'undefined') Object.assign(module.exports, { FOILER, FOILER_FAST, createFoilerState, stepFoiler, idealSheetFoiler });

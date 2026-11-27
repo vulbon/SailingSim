@@ -54,29 +54,30 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--warn); outl
 .hud.on { visibility: visible; }
 .stats {
   position: absolute; left: calc(12px + env(safe-area-inset-left, 0px)); top: calc(12px + env(safe-area-inset-top, 0px));
-  display: grid; gap: 4px; width: clamp(150px, 19vw, 210px);
+  display: grid; gap: 4px; width: clamp(170px, 19vw, 215px); contain: layout style;
 }
 .row {
   display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px;
   background: var(--panel); border: 1px solid var(--panel-line); border-radius: 4px;
   padding: 5px 10px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 }
-.row .k { font-size: 12px; line-height: 1.2; }
+.row .k { font-size: 12px; line-height: 1.2; white-space: nowrap; }
 .row .k small { display: block; font-size: 9.5px; color: var(--ink-dim); letter-spacing: .02em; }
-.row .v { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; line-height: 1.15; }
+.row .v { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; line-height: 1.15; min-width: 7.2ch; }
+.row .v > span:not(.arrow) { display: block; }
 .row .v small { display: block; font-size: 10px; font-weight: 500; color: var(--ink-dim); }
 .row.time { background: rgba(31, 107, 76, 0.82); }
 .row.time .v { color: #b9f5d6; font-size: 18px; }
 .row.time.low { background: rgba(160, 40, 34, 0.85); }
 .row.time.low .v { color: #ffd9d4; }
-.arrow { display: inline-block; font-size: 18px; transition: transform .25s linear; }
+.arrow { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-left: auto; }
+.arrow svg { display: block; width: 18px; height: 18px; transform-origin: center; }
 svg.ico { width: 22px; height: 22px; display: block; }
 
-.nav { position: absolute; right: calc(10px + env(safe-area-inset-right, 0px)); top: calc(10px + env(safe-area-inset-top, 0px)); display: grid; justify-items: center; gap: 4px; pointer-events: auto; }
+.nav { position: absolute; right: calc(10px + env(safe-area-inset-right, 0px)); top: calc(10px + env(safe-area-inset-top, 0px)); width: clamp(150px, 21vw, 230px); display: grid; justify-items: center; gap: 4px; pointer-events: auto; contain: layout style; }   /* 固定欄寬：長的站名換行，不把整欄撐寬 */
 #map { width: clamp(132px, 21vw, 230px); height: clamp(132px, 21vw, 230px); display: block; cursor: pointer; filter: drop-shadow(0 4px 10px rgba(0,0,0,.25)); }
-.nav { position: absolute; width: clamp(150px, 21vw, 230px); }   /* 固定欄寬：長的站名換行，不把整欄撐寬 */
 .nav .twa, .nav .perf { box-sizing: border-box; width: 100%; max-width: none; }
-.twa .next { overflow-wrap: anywhere; line-height: 1.3; }
+.twa .next { overflow-wrap: anywhere; line-height: 1.3; font-variant-numeric: tabular-nums; }
 .menu-btn { position: absolute; top: -4px; right: -4px; z-index: 2; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--panel-line); background: var(--panel); color: var(--ink); font-size: 0; line-height: 0; padding: 0; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .menu-btn:active { background: rgba(63,174,124,.75); }
 .twa { text-align: center; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 4px; padding: 4px 12px; min-width: 60%; }
@@ -87,18 +88,26 @@ svg.ico { width: 22px; height: 22px; display: block; }
 
 /* 中上欄：狀態晶片、教室說明、通知依序往下排，彼此不會重疊（寬度限制在左右兩欄之間） */
 .topc { position: absolute; left: 50%; top: calc(12px + env(safe-area-inset-top, 0px)); transform: translateX(-50%);
-  width: min(460px, 42vw); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  width: min(500px, 46vw); display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .status { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; max-width: 100%; }
-.chip { background: var(--panel); border: 1px solid var(--panel-line); border-radius: 999px; padding: 4px 12px; font-size: 12.5px; white-space: nowrap; }
+.chip { background: var(--panel); border: 1px solid var(--panel-line); border-radius: 999px; padding: 4px 12px; font-size: 12.5px; white-space: nowrap; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 5px; }
 .chip b { font-weight: 700; }
 .chip.good { border-color: rgba(63, 174, 124, .7); }
 .chip.bad { border-color: rgba(242, 179, 61, .8); color: #ffe2a8; }
-.trimbar { width: 64px; height: 6px; display: inline-block; background: rgba(255,255,255,.18); border-radius: 3px; vertical-align: middle; margin-left: 6px; overflow: hidden; }
-.trimbar i { display: block; height: 100%; width: 0; background: var(--jade); transition: width .2s; }
+#cTrim { width: min(100%, 260px); }
+html[lang="en"] #cTrim { width: min(100%, 300px); }
+#cTrimTxt { flex: 1; min-width: 0; text-align: center; overflow: hidden; text-overflow: ellipsis; }
+#cHeelTxt { display: inline-block; min-width: 3ch; text-align: right; }
+#cRankTxt { display: inline-block; min-width: 4.5ch; text-align: center; }
+#cRide { width: min(100%, 224px); }
+html[lang="en"] #cRide { width: min(100%, 260px); }
+#cRideTxt { flex: 1; min-width: 0; text-align: center; overflow: hidden; text-overflow: ellipsis; }
+.trimbar { width: 64px; height: 6px; flex: 0 0 auto; display: inline-block; background: rgba(255,255,255,.18); border-radius: 3px; vertical-align: middle; margin-left: 2px; overflow: hidden; }
+.trimbar i { display: block; width: 100%; height: 100%; background: var(--jade); transform-origin: left center; transform: scaleX(0); }
 
 /* 通知（任務提示、警告）放在同一個欄位裡上下排列，兩者同時出現也不會互相蓋住 */
 .notices { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.toast, .banner { display: none; text-align: center; border-radius: 6px; max-width: 100%; animation: pop .3s ease-out; }
+.toast, .banner { display: none; text-align: center; border-radius: 6px; max-width: 100%; }
 .toast.show, .banner.show { display: block; }
 @keyframes pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
 .toast { background: rgba(31, 107, 76, 0.9); padding: 9px 20px; font-size: 17px; font-weight: 700; }
@@ -121,23 +130,24 @@ svg.ico { width: 22px; height: 22px; display: block; }
 .helm button span { font-size: 24px; line-height: 1; display: block; }
 .helm button.down { background: rgba(63, 174, 124, .75); }
 .rudderview { width: 70px; text-align: center; font-size: 10.5px; color: var(--ink-dim); align-self: center; }
-.rudderview .dial { height: 6px; background: rgba(255,255,255,.2); border-radius: 3px; position: relative; margin: 4px 0; }
-.rudderview .dial i { position: absolute; top: -3px; width: 4px; height: 12px; margin-left: -2px; left: 50%; background: var(--ink); border-radius: 2px; }
+.rudderview .dial { height: 6px; background: rgba(255,255,255,.2); border-radius: 3px; position: relative; margin: 4px 0; container-type: inline-size; }
+.rudderview .dial i { position: absolute; top: -3px; width: 4px; height: 12px; margin-left: -2px; left: 0; transform: translateX(50cqi); background: var(--ink); border-radius: 2px; }
 
 .mid { display: flex; gap: 6px; align-items: flex-end; flex-wrap: wrap; justify-content: center; }
 .pill { border: 1px solid var(--panel-line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 8px 14px; font-size: 13px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); cursor: pointer; }
 .pill[aria-pressed="true"] { background: rgba(63, 174, 124, .78); }
 
-.sheet { background: var(--panel); border: 1px solid var(--panel-line); border-radius: 6px; padding: 8px 12px 10px; width: clamp(200px, 26vw, 300px); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.sheet { background: var(--panel); border: 1px solid var(--panel-line); border-radius: 6px; padding: 8px 12px 10px; width: clamp(200px, 26vw, 300px); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); contain: layout style; }
 .sheet .lab { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
-.sheet .lab b { font-variant-numeric: tabular-nums; }
-.track { position: relative; height: 34px; margin: 0 10px; touch-action: none; cursor: pointer; }   /* 左右留空，圓鈕到兩端也不會超出面板 */
+.sheet .lab b { font-variant-numeric: tabular-nums; display: inline-block; min-width: 3.5ch; text-align: right; }
+.track { position: relative; height: 34px; margin: 0 10px; touch-action: none; cursor: pointer; container-type: inline-size; }   /* 左右留空，圓鈕到兩端也不會超出面板 */
 .track .rail { position: absolute; left: 0; right: 0; top: 14px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #2d4a66, #6a8fb1); }
-.track .ideal { position: absolute; top: 8px; width: 16px; height: 18px; margin-left: -8px; border-radius: 3px; background: rgba(63,174,124,.45); border: 1px solid var(--jade); transition: left .25s; }
-.track .knob { position: absolute; top: 5px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: #f3f6f8; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.track .ideal { position: absolute; top: 8px; left: 0; width: 16px; height: 18px; margin-left: -8px; border-radius: 3px; background: rgba(63,174,124,.45); border: 1px solid var(--jade); pointer-events: none; transform: translateX(0cqi); }
+.track .knob { position: absolute; top: 5px; left: 0; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: #f3f6f8; box-shadow: 0 2px 6px rgba(0,0,0,.35); pointer-events: none; transform: translateX(0cqi); }
 .track .ends { position: absolute; top: 24px; left: -10px; right: -10px; display: flex; justify-content: space-between; font-size: 10px; color: var(--ink-dim); }
 .keys { font-size: 10px; color: var(--ink-dim); margin-top: 2px; }
 .ride { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-top: 6px; gap: 6px; white-space: nowrap; }
+.ride b { font-variant-numeric: tabular-nums; display: inline-block; min-width: 4.4ch; text-align: right; }
 .ride > span:last-child { display: flex; }
 .ride[hidden] { display: none; }
 .ride .mini { width: 34px; height: 28px; margin-left: 6px; border-radius: 5px; border: 1px solid var(--panel-line); background: rgba(255,255,255,.08); color: var(--ink); font-size: 12px; touch-action: none; }
@@ -147,7 +157,7 @@ svg.ico { width: 22px; height: 22px; display: block; }
 .chip[hidden] { display: none; }
 
 /* ---------- Cards ---------- */
-.overlay { position: fixed; inset: 0; display: grid; align-items: center; justify-items: start; padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px)) calc(16px + max(4vw, env(safe-area-inset-left, 0px))); background: linear-gradient(90deg, rgba(10,20,30,.45), rgba(10,20,30,0) 70%); overflow-y: auto; }
+.overlay { position: fixed; inset: 0; display: grid; align-items: center; justify-items: start; padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px)) calc(16px + max(4vw, env(safe-area-inset-left, 0px))); background: linear-gradient(90deg, rgba(10,20,30,.45), rgba(10,20,30,0) 70%); overflow-y: auto; scrollbar-gutter: stable; overscroll-behavior: contain; }
 .overlay[hidden] { display: none; }
 .card { background: var(--card-bg); color: var(--card-ink); border-radius: 8px; padding: 26px 28px 24px; max-width: 470px; width: 100%; box-shadow: 0 18px 50px rgba(0,0,0,.28); }
 .card h1 { font-size: clamp(30px, 5vw, 42px); font-weight: 900; letter-spacing: .06em; margin: 0; line-height: 1.15; }
@@ -159,8 +169,9 @@ svg.ico { width: 22px; height: 22px; display: block; }
 .lang-btn { position: absolute; top: 14px; right: 14px; border: 1px solid var(--card-line); background: transparent; color: var(--card-ink); border-radius: 999px; padding: 5px 12px; font: 500 12.5px var(--font); cursor: pointer; }
 .lang-btn:hover { border-color: var(--jade); }
 .helm button em { font-style: normal; }
-#startOv .card h1 { padding-right: 78px; }
+#startOv .card h1 { padding-right: 78px; font-size: clamp(26px, 3.6vw, 35px); }
 html[lang="en"] .card h1 { letter-spacing: 0; font-size: clamp(26px, 4vw, 34px); }
+html[lang="en"] #startOv .card h1 { letter-spacing: 0; font-size: clamp(24px, 3.6vw, 32px); }
 html[lang="en"] .row .k { font-size: 11.5px; }
 @media (max-width: 520px) { .seas { grid-template-columns: repeat(2, 1fr); } .card h1 { padding-right: 70px; } }
 .seas label { border: 1px solid var(--card-line); border-radius: 6px; padding: 9px 8px; cursor: pointer; font-size: 13px; line-height: 1.35; display: block; }
@@ -178,8 +189,9 @@ html[lang="en"] .row .k { font-size: 11.5px; }
 .missions input { position: absolute; opacity: 0; pointer-events: none; }
 .missions label:has(input:checked) { border-color: var(--jade); box-shadow: inset 0 0 0 1px var(--jade); background: rgba(63,174,124,.1); }
 .missions label:has(input:focus-visible) { outline: 2px solid var(--warn); outline-offset: 2px; }
-.card p.desc { margin: 10px 0 2px; font-size: 13.5px; line-height: 1.7; min-height: 3.4em; }
-.meta { font-size: 12px; color: var(--jade-deep); font-weight: 500; min-height: 1.2em; }
+.card p.desc { margin: 10px 0 2px; font-size: 13.5px; line-height: 1.7; min-height: 6.8em; }
+html[lang="en"] .card p.desc { min-height: 10.2em; }
+.meta { font-size: 12px; color: var(--jade-deep); font-weight: 500; line-height: 1.4; min-height: 1.4em; }
 :root[data-theme="dark"] .meta { color: var(--jade); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .meta { color: var(--jade); } }
 .how { margin-top: 12px; font-size: 12.5px; line-height: 1.7; color: var(--card-dim); }
@@ -195,7 +207,7 @@ html[lang="en"] .row .k { font-size: 11.5px; }
 .coach p { margin: 0; font-size: 12.5px; line-height: 1.6; }
 .coachBar { height: 5px; border-radius: 3px; background: rgba(255,255,255,.15); margin-top: 7px; overflow: hidden; }
 .coachBar[hidden] { display: none; }
-.coachBar i { display: block; height: 100%; width: 0; background: var(--jade); transition: width .2s; }
+.coachBar i { display: block; width: 100%; height: 100%; background: var(--jade); transform-origin: left center; transform: scaleX(0); }
 .go { margin-top: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .btn { border: 0; border-radius: 6px; padding: 12px 26px; font-size: 16px; font-weight: 700; background: var(--jade-deep); color: #fff; cursor: pointer; letter-spacing: .08em; }
 .btn:hover { background: #247a57; }
@@ -211,18 +223,46 @@ html[lang="en"] .row .k { font-size: 11.5px; }
 .ranklist li i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 .err { position: fixed; inset: 0; display: grid; place-items: center; background: #1c2733; color: #fff; font-size: 15px; padding: 24px; text-align: center; }
 
+.gp-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--card-line); font-size: 12px; line-height: 1.4; min-height: 44px; }
+.gp-stat { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
+.gp-stat > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--card-dim); flex: 0 0 auto; }
+.gp-bar.on .gp-dot { background: var(--jade); box-shadow: 0 0 6px var(--jade); }
+.gp-sm { padding: 6px 12px; font-size: 12.5px; letter-spacing: 0; white-space: nowrap; }
+
+#gpOv { z-index: 25; }
+.gp-live { font-variant-numeric: tabular-nums; background: rgba(63,174,124,.1); border: 1px solid var(--card-line); border-radius: 6px; padding: 8px 10px; font-size: 12px; min-height: 2.6em; margin: 10px 0; line-height: 1.45; }
+.gp-binds { display: grid; gap: 6px; margin: 10px 0; }
+.gp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 9px; border: 1px solid var(--card-line); border-radius: 6px; font-size: 13px; }
+.gp-bind-btn { border: 1px solid var(--card-line); background: transparent; color: var(--card-ink); border-radius: 5px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; min-width: 110px; text-align: center; }
+.gp-bind-btn:hover { border-color: var(--jade); }
+.gp-bind-btn.listening { border-color: var(--warn); background: rgba(242,179,61,.2); }
+
+.gp-prompt { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 30; width: min(430px, calc(100vw - 24px)); background: rgba(18, 30, 44, 0.96); color: var(--ink); border: 1px solid rgba(242, 179, 61, 0.8); border-radius: 10px; padding: 12px 14px; box-shadow: 0 12px 32px rgba(0,0,0,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 12.5px; line-height: 1.55; }
+.gp-prompt[hidden] { display: none; }
+.gp-prompt b { display: block; font-size: 14px; margin-bottom: 4px; color: #ffe2a8; }
+.gp-prompt-body { white-space: pre-line; }
+.gp-prompt-btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.gp-prompt .btn.ghost { color: var(--ink); border-color: rgba(255,255,255,.25); }
+
 @media (max-width: 760px), (max-height: 520px) {
-  .stats { width: 132px; gap: 3px; }
+  .stats { width: 146px; gap: 3px; }
   .row { padding: 3px 7px; }
   .row .k { font-size: 10.5px; }
   .row .k small { display: none; }
-  .row .v { font-size: 12.5px; }
+  .row .v { font-size: 12.5px; min-width: 7.4ch; }
   .row .v small { font-size: 9px; }
   .row.time .v { font-size: 15px; }
+  .twa .next { min-height: 2.6em; }
   .chip { font-size: 11px; padding: 3px 9px; }
+  #cTrim { width: min(100%, 224px); }
+  html[lang="en"] #cTrim { width: min(100%, 256px); }
+  #cRide { width: min(100%, 196px); }
+  html[lang="en"] #cRide { width: min(100%, 230px); }
   .helm button { width: 58px; height: 58px; }
   .rudderview { display: none; }
-  .sheet { width: 168px; padding: 6px 9px 8px; }
+  .sheet { width: 186px; padding: 6px 9px 8px; }
+  .ride .mini { margin-left: 4px; }
   .keys { display: none; }
   .pill { padding: 6px 10px; font-size: 12px; }
   .twa .v { font-size: 16px; }
@@ -232,8 +272,6 @@ html[lang="en"] .row .k { font-size: 11.5px; }
 @media (max-height: 520px) {
   .topc { top: calc(8px + env(safe-area-inset-top, 0px)); gap: 6px; width: min(400px, 37vw); }
   .coach { padding: 6px 10px 7px; }
-  /* 橫式高度有限：有提示或警告跳出時，教室說明先收成只剩標題 */
-  .topc:has(.notices .show) .coach p, .topc:has(.notices .show) .coachBar { display: none; }
   #map { width: 112px; height: 112px; }
   .nav { width: 150px; }
   .twa { padding: 2px 8px; }
@@ -252,20 +290,26 @@ html[lang="en"] .row .k { font-size: 11.5px; }
   .coach b { font-size: 13px; }
   .overlay { align-items: start; }
 }
+@media (max-height: 320px) {
+  /* 超矮橫式視窗才收起教室說明 */
+  .topc:has(.notices .show) .coach p, .topc:has(.notices .show) .coachBar { display: none; }
+}
 @media (max-width: 520px) {
   /* 直式手機：上方左右兩欄（數據 | 地圖），狀態晶片接在數據欄下方；下方左邊是舵與按鈕，右邊是帆索 */
   .topc { display: contents; }
   .status { position: absolute; top: calc(218px + env(safe-area-inset-top, 0px)); left: calc(12px + env(safe-area-inset-left, 0px));
-    flex-direction: column; align-items: flex-start; max-width: calc(52vw - 16px); gap: 4px; }
-  .chip { white-space: normal; }
-  .trimbar { width: 40px; }
+    flex-direction: column; align-items: flex-start; width: calc(54vw - 14px); max-width: calc(54vw - 14px); gap: 4px; }
+  .chip { white-space: nowrap; }
+  #cTrim, #cRide { width: 100%; }
+  html[lang="en"] #cTrim, html[lang="en"] #cRide { width: 100%; }
+  .trimbar { width: 34px; }
   .coach { position: absolute; left: 12px; bottom: calc(122px + env(safe-area-inset-bottom, 0px)); width: calc(100vw - 24px); padding: 7px 11px 8px; }
   .coach b { font-size: 13.5px; }
   .coach p { font-size: 11.5px; line-height: 1.5; }
   .controls { align-items: flex-end; }
   .mid { position: absolute; left: calc(12px + env(safe-area-inset-left, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); flex-wrap: nowrap; width: max-content; justify-content: flex-start; }
   .mid .pill { white-space: nowrap; padding: 6px 10px; font-size: 11.5px; }
-  .sheet { width: 172px; }
+  .sheet { width: 186px; }
   .helm { gap: 6px; }
   .helm button { width: 54px; height: 54px; }
   /* 直式：通知放在右欄地圖下方（左欄是數據與狀態），開啟效能資訊時再往下移 */
@@ -277,8 +321,9 @@ html[lang="en"] .row .k { font-size: 11.5px; }
   .ride { font-size: 11px; }
   .ride .mini { width: 30px; height: 26px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .toast, .banner { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .toast, .banner { animation: pop .3s ease-out; }
+  .trimbar i, .coachBar i { transition: transform .2s; }
 }
 </style>
 </head>
@@ -289,9 +334,9 @@ html[lang="en"] .row .k { font-size: 11.5px; }
   <div class="stats">
     <div class="row"><div class="k" data-i18n-html="hud.weather">天氣<small>Weather</small></div><div class="v" id="hWeather"></div></div>
     <div class="row"><div class="k" data-i18n-html="hud.wave">浪高<small>Wave height</small></div><div class="v" id="hWave">0.0 m</div></div>
-    <div class="row"><div class="k" data-i18n-html="hud.windDir">風向<small>Wind direction</small></div><div class="v"><span class="arrow" id="hWindArrow">↑</span><small id="hWindDir">東北風</small></div></div>
-    <div class="row"><div class="k" data-i18n-html="hud.windSpd">風速<small>Wind speed</small></div><div class="v" id="hWindSpd">0 m/s<small>0 kn</small></div></div>
-    <div class="row"><div class="k" data-i18n-html="hud.speed">船速<small>Boat speed</small></div><div class="v" id="hSpeed">0.0 kn<small>0.0 m/s</small></div></div>
+    <div class="row"><div class="k" data-i18n-html="hud.windDir">風向<small>Wind direction</small></div><div class="v"><span class="arrow" id="hWindArrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M12 4l-5 5M12 4l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><small id="hWindDir">東北風</small></div></div>
+    <div class="row"><div class="k" data-i18n-html="hud.windSpd">風速<small>Wind speed</small></div><div class="v" id="hWindSpd"><span id="hWindMs">0.0 m/s</span><small id="hWindKn">0.0 kn</small></div></div>
+    <div class="row"><div class="k" data-i18n-html="hud.speed">船速<small>Boat speed</small></div><div class="v" id="hSpeed"><span id="hSpeedKn">0.0 kn</span><small id="hSpeedMs">0.0 m/s</small></div></div>
     <div class="row time" id="hTimeRow"><div class="k" id="timeLabel">剩餘時間<small>Remaining time</small></div><div class="v" id="hTime">0:00</div></div>
   </div>
 
@@ -372,8 +417,13 @@ html[lang="en"] .row .k { font-size: 11.5px; }
         <li data-i18n-html="how.2"></li>
         <li data-i18n-html="how.3"></li>
         <li data-i18n-html="how.4"></li>
+        <li data-i18n-html="how.5"></li>
       </ul>
     </details>
+    <div class="gp-bar" id="gpStartBar">
+      <span class="gp-stat"><i class="gp-dot"></i><span id="gpStartTxt"></span></span>
+      <button class="btn ghost gp-sm" id="bGpOpen1" type="button" data-i18n="gp.mapBtn">手把設定</button>
+    </div>
     <div class="go">
       <button class="btn" id="bStart" data-i18n="b.start">揚帆出發</button>
       <span class="hint" id="orientHint"></span>
@@ -385,6 +435,10 @@ html[lang="en"] .row .k { font-size: 11.5px; }
   <div class="card">
     <h1 data-i18n="menu">選單</h1>
     <div class="en" id="pauseMission"></div>
+    <div class="gp-bar" id="gpPauseBar">
+      <span class="gp-stat"><i class="gp-dot"></i><span id="gpPauseTxt"></span></span>
+      <button class="btn ghost gp-sm" id="bGpOpen2" type="button" data-i18n="gp.mapBtn">手把設定</button>
+    </div>
     <div class="go">
       <button class="btn" id="bResume" data-i18n="b.resume">繼續航行</button>
       <button class="btn ghost" id="bRestart" data-i18n="b.restart">重新開始</button>
@@ -408,6 +462,33 @@ html[lang="en"] .row .k { font-size: 11.5px; }
       <button class="btn ghost" id="bEndMenu" data-i18n="b.endMenu">換個任務</button>
       <button class="btn ghost" id="bFree" data-i18n="b.free">繼續自由航行</button>
     </div>
+  </div>
+</div>
+
+<div class="overlay" id="gpOv" hidden>
+  <div class="card">
+    <h1 data-i18n="gp.title">手把設定</h1>
+    <div class="en" id="gpOvSub"></div>
+    <div class="gp-live" id="gpLive"></div>
+    <div class="go" style="margin-top:8px">
+      <button class="btn ghost gp-sm" id="bGpSwap" type="button" data-i18n="gp.swapShoulder">對調 L1/R1 ↔ L2/R2</button>
+      <button class="btn ghost gp-sm" id="bGpReset" type="button" data-i18n="gp.reset">恢復預設</button>
+      <button class="btn ghost gp-sm" id="bGpDetect" type="button" data-i18n="gp.detect">重新偵測</button>
+    </div>
+    <div class="gp-binds" id="gpBinds"></div>
+    <div class="hint" data-i18n="gp.note"></div>
+    <div class="go">
+      <button class="btn" id="bGpClose" type="button" data-i18n="gp.done">完成</button>
+    </div>
+  </div>
+</div>
+
+<div class="gp-prompt" id="gpPrompt" hidden role="status" aria-live="polite">
+  <b id="gpPromptTitle"></b>
+  <div class="gp-prompt-body" id="gpPromptBody"></div>
+  <div class="gp-prompt-btns">
+    <button class="btn gp-sm" id="gpWakeBtn" type="button"></button>
+    <button class="btn ghost gp-sm" id="gpDismissBtn" type="button"></button>
   </div>
 </div>
 
