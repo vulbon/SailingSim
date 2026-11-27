@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>臺灣帆船航行模擬</title>
+<title></title>
+<script>
+(function(){var l='zh';try{l=localStorage.getItem('sail-lang')||((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en');}catch(e){}var r=document.documentElement;r.lang=l==='en'?'en':'zh-Hant';document.title=l==='en'?'Taiwan Sailing Simulator':'臺灣帆船航行模擬';})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -49,6 +52,8 @@ button { font-family: inherit; }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
 
 /* ---------- HUD ---------- */
+/* 等多語系套用完再顯示覆蓋層，避免英文環境先閃出預設中文 */
+:root:not([data-i18n-ready]) .overlay { visibility: hidden; }
 /* 用 visibility 切換顯示，不依賴淡入動畫，畫面卡頓時也一定會出現 */
 .hud { position: fixed; inset: 0; pointer-events: none; visibility: hidden; }
 .hud.on { visibility: visible; }
@@ -146,6 +151,7 @@ html[lang="en"] #cRide { width: min(100%, 260px); }
 .track .knob { position: absolute; top: 5px; left: 0; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: #f3f6f8; box-shadow: 0 2px 6px rgba(0,0,0,.35); pointer-events: none; transform: translateX(0cqi); }
 .track .ends { position: absolute; top: 24px; left: -10px; right: -10px; display: flex; justify-content: space-between; font-size: 10px; color: var(--ink-dim); }
 .keys { font-size: 10px; color: var(--ink-dim); margin-top: 2px; }
+.sheet.auto-on .track { opacity: 0.55; cursor: default; }
 .ride { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-top: 6px; gap: 6px; white-space: nowrap; }
 .ride b { font-variant-numeric: tabular-nums; display: inline-block; min-width: 4.4ch; text-align: right; }
 .ride > span:last-child { display: flex; }
@@ -245,6 +251,19 @@ html[lang="en"] .card p.desc { min-height: 10.2em; }
 .gp-prompt-btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 .gp-prompt .btn.ghost { color: var(--ink); border-color: rgba(255,255,255,.25); }
 
+#startOv { pointer-events: none; overflow: clip; background: linear-gradient(90deg, rgba(10,20,30,.32), rgba(10,20,30,0) 48%); }
+#startOv .card { pointer-events: auto; max-width: min(436px, 46%); max-block-size: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); overflow-y: auto; overscroll-behavior: contain; }
+#startOv.peeking { background: none; }
+#startOv.peeking .card { display: none; }
+.preview-bar { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); z-index: 5; pointer-events: auto; display: flex; align-items: safe center; flex-wrap: wrap; gap: 8px; max-inline-size: min(440px, calc(100% - 24px)); background: var(--panel); border: 1px solid var(--panel-line); border-radius: 10px; padding: 7px 10px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.preview-info { display: flex; flex-direction: column; min-inline-size: 0; }
+.preview-info b { font-size: 12.5px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.preview-info span { font-size: 10.5px; color: var(--ink-dim); }
+.preview-acts { display: flex; align-items: center; gap: 6px; margin-inline-start: auto; }
+.preview-btn { padding: 5px 11px; font-size: 12px; }
+.opp-note { margin-top: 6px; font-size: 11.5px; color: var(--card-dim); line-height: 1.4; }
+.opp-note[hidden] { display: none; }
+
 @media (max-width: 760px), (max-height: 520px) {
   .stats { width: 146px; gap: 3px; }
   .row { padding: 3px 7px; }
@@ -321,6 +340,40 @@ html[lang="en"] .card p.desc { min-height: 10.2em; }
   .ride { font-size: 11px; }
   .ride .mini { width: 30px; height: 26px; }
 }
+@media (max-width: 760px) and (min-height: 521px) {
+  #startOv { align-items: end; justify-items: center; padding: 0; background: linear-gradient(0deg, rgba(10,20,30,.32), rgba(10,20,30,0) 62%); }
+  #startOv .card { max-width: 560px; max-block-size: 56dvh; border-radius: 14px 14px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .preview-bar { left: calc(10px + env(safe-area-inset-left, 0px)); right: calc(10px + env(safe-area-inset-right, 0px)); max-inline-size: none; }
+}
+@media (max-height: 520px) {
+  #startOv { padding: calc(8px + env(safe-area-inset-top, 0px)) 10px calc(8px + env(safe-area-inset-bottom, 0px)) calc(10px + env(safe-area-inset-left, 0px)); }
+  #startOv .card { max-width: min(370px, 50%); max-block-size: calc(100dvh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); padding: 14px 16px; }
+  #startOv .card p.desc { min-height: 0; }
+  .preview-bar { max-inline-size: min(360px, 46%); }
+}
+@media (min-width: 960px) and (min-height: 680px) {
+  #startOv { padding-inline-start: calc(16px + max(2vw, env(safe-area-inset-left, 0px))); }
+  #startOv .card { max-width: min(560px, 47%); padding: 16px 20px 14px; }
+  #startOv .card h1, html[lang="en"] #startOv .card h1 { font-size: clamp(22px, 2.2vw, 27px); }
+  #startOv .card .en { font-size: 13px; margin: 2px 0 8px; }
+  #startOv .card h2 { font-size: 12px; margin: 9px 0 5px; }
+  #startOv .missions { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  #startOv .missions label { padding: 6px 8px; line-height: 1.25; }
+  #startOv .missions label b { font-size: 13px; }
+  #startOv .missions label span { font-size: 11px; }
+  #startOv .card p.desc { margin: 6px 0 2px; font-size: 12.5px; line-height: 1.5; min-height: 3.1em; }
+  html[lang="en"] #startOv .card p.desc { min-height: 4.6em; }
+  #startOv .seas.boats, #startOv #opps { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px; }
+  #startOv #seas { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  #startOv .seas label { padding: 6px 7px; font-size: 12px; line-height: 1.25; }
+  #startOv .seas label b { font-size: 13px; }
+  #startOv .seas label span { font-size: 10.5px; }
+  #startOv .opp-note { margin-top: 4px; font-size: 11px; }
+  #startOv .how { margin-top: 8px; font-size: 12px; }
+  #startOv .gp-bar { margin-top: 8px; padding: 6px 10px; min-height: 36px; }
+  #startOv .go { margin-top: 10px; }
+  #startOv .go .btn { padding: 9px 22px; font-size: 15px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .toast, .banner { animation: pop .3s ease-out; }
   .trimbar i, .coachBar i { transition: transform .2s; }
@@ -328,23 +381,23 @@ html[lang="en"] .card p.desc { min-height: 10.2em; }
 </style>
 </head>
 <body>
-<canvas id="gl" data-i18n-aria="a.scene" aria-label="3D 帆船航行場景"></canvas>
+<canvas id="gl" data-i18n-aria="a.scene"></canvas>
 
 <div class="hud" id="hud" aria-live="off">
   <div class="stats">
-    <div class="row"><div class="k" data-i18n-html="hud.weather">天氣<small>Weather</small></div><div class="v" id="hWeather"></div></div>
-    <div class="row"><div class="k" data-i18n-html="hud.wave">浪高<small>Wave height</small></div><div class="v" id="hWave">0.0 m</div></div>
-    <div class="row"><div class="k" data-i18n-html="hud.windDir">風向<small>Wind direction</small></div><div class="v"><span class="arrow" id="hWindArrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M12 4l-5 5M12 4l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><small id="hWindDir">東北風</small></div></div>
-    <div class="row"><div class="k" data-i18n-html="hud.windSpd">風速<small>Wind speed</small></div><div class="v" id="hWindSpd"><span id="hWindMs">0.0 m/s</span><small id="hWindKn">0.0 kn</small></div></div>
-    <div class="row"><div class="k" data-i18n-html="hud.speed">船速<small>Boat speed</small></div><div class="v" id="hSpeed"><span id="hSpeedKn">0.0 kn</span><small id="hSpeedMs">0.0 m/s</small></div></div>
-    <div class="row time" id="hTimeRow"><div class="k" id="timeLabel">剩餘時間<small>Remaining time</small></div><div class="v" id="hTime">0:00</div></div>
+    <div class="row"><div class="k" data-i18n-html="hud.weather"></div><div class="v" id="hWeather"></div></div>
+    <div class="row"><div class="k" data-i18n-html="hud.wave"></div><div class="v" id="hWave">0.0 m</div></div>
+    <div class="row"><div class="k" data-i18n-html="hud.windDir"></div><div class="v"><span class="arrow" id="hWindArrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M12 4l-5 5M12 4l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><small id="hWindDir"></small></div></div>
+    <div class="row"><div class="k" data-i18n-html="hud.windSpd"></div><div class="v" id="hWindSpd"><span id="hWindMs">0.0 m/s</span><small id="hWindKn">0.0 kn</small></div></div>
+    <div class="row"><div class="k" data-i18n-html="hud.speed"></div><div class="v" id="hSpeed"><span id="hSpeedKn">0.0 kn</span><small id="hSpeedMs">0.0 m/s</small></div></div>
+    <div class="row time" id="hTimeRow"><div class="k" id="timeLabel"></div><div class="v" id="hTime">0:00</div></div>
   </div>
 
   <div class="nav">
-    <button class="menu-btn" id="menuBtn" data-i18n-aria="a.menu" aria-label="選單：暫停、重新開始、回主選單"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button>
-    <canvas id="map" width="460" height="460" data-i18n-title="a.map" title="點擊切換地圖範圍"></canvas>
+    <button class="menu-btn" id="menuBtn" data-i18n-aria="a.menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button>
+    <canvas id="map" width="460" height="460" data-i18n-title="a.map"></canvas>
     <div class="twa">
-      <div class="k" data-i18n-html="hud.twa">航行風角<small>True wind angle</small></div>
+      <div class="k" data-i18n-html="hud.twa"></div>
       <div class="v" id="hTwa">0°</div>
       <div class="next" id="hNext">—</div>
     </div>
@@ -353,10 +406,10 @@ html[lang="en"] .card p.desc { min-height: 10.2em; }
 
   <div class="topc">
   <div class="status">
-    <div class="chip" id="cTrim"><span data-i18n="chip.trim">帆況</span> <b id="cTrimTxt">—</b><span class="trimbar"><i id="cTrimBar"></i></span></div>
-    <div class="chip" id="cHeel"><span data-i18n="chip.heel">橫傾</span> <b id="cHeelTxt">0°</b></div>
-    <div class="chip" id="cRank" hidden><span data-i18n="chip.rank">名次</span> <b id="cRankTxt">—</b></div>
-    <div class="chip" id="cRide" hidden><span data-i18n="chip.ride">水翼</span> <b id="cRideTxt">—</b></div>
+    <div class="chip" id="cTrim"><span data-i18n="chip.trim"></span> <b id="cTrimTxt">—</b><span class="trimbar"><i id="cTrimBar"></i></span></div>
+    <div class="chip" id="cHeel"><span data-i18n="chip.heel"></span> <b id="cHeelTxt">0°</b></div>
+    <div class="chip" id="cRank" hidden><span data-i18n="chip.rank"></span> <b id="cRankTxt">—</b></div>
+    <div class="chip" id="cRide" hidden><span data-i18n="chip.ride"></span> <b id="cRideTxt">—</b></div>
   </div>
 
   <div class="coach" id="coach" hidden>
@@ -374,44 +427,55 @@ html[lang="en"] .card p.desc { min-height: 10.2em; }
 
 <div class="controls" id="controls">
   <div class="helm">
-    <button id="bLeft" data-i18n-aria="a.left" aria-label="向左轉舵"><div><span>◀</span><em data-i18n="c.left">左舵</em></div></button>
-    <button id="bRight" data-i18n-aria="a.right" aria-label="向右轉舵"><div><span>▶</span><em data-i18n="c.right">右舵</em></div></button>
-    <div class="rudderview"><span data-i18n="c.rudder">舵角</span><div class="dial"><i id="rudderDial"></i></div><span data-i18n="c.rudderKeys">A / D 或 ← →</span></div>
+    <button id="bLeft" data-i18n-aria="a.left"><div><span>◀</span><em data-i18n="c.left"></em></div></button>
+    <button id="bRight" data-i18n-aria="a.right"><div><span>▶</span><em data-i18n="c.right"></em></div></button>
+    <div class="rudderview"><span data-i18n="c.rudder"></span><div class="dial"><i id="rudderDial"></i></div><span data-i18n="c.rudderKeys"></span></div>
   </div>
   <div class="mid">
-    <button class="pill" id="bCam">視角：船尾</button>
-    <button class="pill" id="bAuto" aria-pressed="false" data-i18n="c.auto">自動調帆</button>
+    <button class="pill" id="bCam"></button>
+    <button class="pill" id="bAuto" aria-pressed="false" data-i18n="c.auto"></button>
   </div>
   <div class="sheet">
-    <div class="lab"><span data-i18n="c.sheet">帆索 Sheet</span><b id="sheetVal">30°</b></div>
-    <div class="track" id="track" role="slider" tabindex="0" data-i18n-aria="a.sheet" aria-label="帆索角度" aria-valuemin="7" aria-valuemax="88" aria-valuenow="30">
+    <div class="lab"><span data-i18n="c.sheet"></span><b id="sheetVal">30°</b></div>
+    <div class="track" id="track" role="slider" tabindex="0" data-i18n-aria="a.sheet" aria-valuemin="7" aria-valuemax="88" aria-valuenow="30">
       <div class="rail"></div>
-      <div class="ideal" id="ideal" data-i18n-title="a.ideal" title="建議角度"></div>
+      <div class="ideal" id="ideal" data-i18n-title="a.ideal"></div>
       <div class="knob" id="knob"></div>
-      <div class="ends"><span data-i18n="c.in">收緊</span><span data-i18n="c.out">放鬆</span></div>
+      <div class="ends"><span data-i18n="c.in"></span><span data-i18n="c.out"></span></div>
     </div>
-    <div class="keys" data-i18n="c.keys">W / S 或 ↑ ↓ 調整　綠框為建議角度</div>
-    <div class="ride" id="rideRow" hidden><span><span data-i18n="c.ride">目標高度</span> <b id="rideVal">1.3 m</b></span><span><button class="mini" id="bRideDn" data-i18n-aria="a.rideDn" aria-label="降低飛行高度">▼</button><button class="mini" id="bRideUp" data-i18n-aria="a.rideUp" aria-label="提高飛行高度">▲</button></span></div>
+    <div class="keys" id="sheetKeys" data-i18n="c.keys"></div>
+    <div class="ride" id="rideRow" hidden><span><span data-i18n="c.ride"></span> <b id="rideVal">1.3 m</b></span><span><button class="mini" id="bRideDn" data-i18n-aria="a.rideDn">▼</button><button class="mini" id="bRideUp" data-i18n-aria="a.rideUp">▲</button></span></div>
   </div>
 </div>
 
 <div class="overlay" id="startOv">
+  <div class="preview-bar" id="previewBar" aria-live="polite">
+    <div class="preview-info">
+      <b id="previewTitle"></b>
+      <span id="previewHint" data-i18n="prev.hint"></span>
+    </div>
+    <div class="preview-acts">
+      <button class="pill preview-btn" id="bPreviewToggle" type="button" aria-pressed="false" data-i18n="prev.full"></button>
+      <button class="btn gp-sm preview-go" id="bPreviewStart" type="button" data-i18n="b.start" hidden></button>
+    </div>
+  </div>
   <div class="card">
-    <button class="lang-btn" id="bLang" type="button">English</button>
-    <h1 data-i18n="app.title">臺灣帆船航行模擬</h1>
-    <div class="en" data-i18n="app.sub">Taiwan Sailing Simulator</div>
-    <h2 data-i18n="h.mission">選擇任務</h2>
+    <button class="lang-btn" id="bLang" type="button"></button>
+    <h1 data-i18n="app.title"></h1>
+    <div class="en" data-i18n="app.sub"></div>
+    <h2 data-i18n="h.mission"></h2>
     <div class="missions" id="missions"></div>
     <p class="desc" id="missionDesc"></p>
     <div class="meta" id="missionMeta"></div>
-    <h2 data-i18n="h.boat">選擇船型</h2>
+    <h2 data-i18n="h.boat"></h2>
     <div class="seas boats" id="boats"></div>
-    <h2 data-i18n="h.opp">電腦對手</h2>
+    <h2 data-i18n="h.opp"></h2>
     <div class="seas" id="opps"></div>
-    <h2 data-i18n="h.sea">選擇海況</h2>
+    <div class="opp-note" id="oppNote" hidden></div>
+    <h2 data-i18n="h.sea"></h2>
     <div class="seas" id="seas"></div>
     <details class="how">
-      <summary data-i18n="how">怎麼開船</summary>
+      <summary data-i18n="how"></summary>
       <ul>
         <li data-i18n-html="how.1"></li>
         <li data-i18n-html="how.2"></li>
@@ -422,10 +486,10 @@ html[lang="en"] .card p.desc { min-height: 10.2em; }
     </details>
     <div class="gp-bar" id="gpStartBar">
       <span class="gp-stat"><i class="gp-dot"></i><span id="gpStartTxt"></span></span>
-      <button class="btn ghost gp-sm" id="bGpOpen1" type="button" data-i18n="gp.mapBtn">手把設定</button>
+      <button class="btn ghost gp-sm" id="bGpOpen1" type="button" data-i18n="gp.mapBtn"></button>
     </div>
     <div class="go">
-      <button class="btn" id="bStart" data-i18n="b.start">揚帆出發</button>
+      <button class="btn" id="bStart" data-i18n="b.start"></button>
       <span class="hint" id="orientHint"></span>
     </div>
   </div>
@@ -433,52 +497,52 @@ html[lang="en"] .card p.desc { min-height: 10.2em; }
 
 <div class="overlay" id="pauseOv" hidden>
   <div class="card">
-    <h1 data-i18n="menu">選單</h1>
+    <h1 data-i18n="menu"></h1>
     <div class="en" id="pauseMission"></div>
     <div class="gp-bar" id="gpPauseBar">
       <span class="gp-stat"><i class="gp-dot"></i><span id="gpPauseTxt"></span></span>
-      <button class="btn ghost gp-sm" id="bGpOpen2" type="button" data-i18n="gp.mapBtn">手把設定</button>
+      <button class="btn ghost gp-sm" id="bGpOpen2" type="button" data-i18n="gp.mapBtn"></button>
     </div>
     <div class="go">
-      <button class="btn" id="bResume" data-i18n="b.resume">繼續航行</button>
-      <button class="btn ghost" id="bRestart" data-i18n="b.restart">重新開始</button>
-      <button class="btn ghost" id="bMenu" data-i18n="b.menu">回主選單</button>
-      <button class="btn ghost" id="bPerf">顯示效能資訊</button>
-      <button class="btn ghost" id="bQuality">畫質：自動</button>
-      <button class="btn ghost" id="bLang2" type="button">English</button>
+      <button class="btn" id="bResume" data-i18n="b.resume"></button>
+      <button class="btn ghost" id="bRestart" data-i18n="b.restart"></button>
+      <button class="btn ghost" id="bMenu" data-i18n="b.menu"></button>
+      <button class="btn ghost" id="bPerf"></button>
+      <button class="btn ghost" id="bQuality"></button>
+      <button class="btn ghost" id="bLang2" type="button"></button>
     </div>
   </div>
 </div>
 
 <div class="overlay" id="endOv" hidden>
   <div class="card">
-    <h1 id="endTitle">抵達蘭嶼</h1>
-    <div class="en" id="endEn">Arrived at Lanyu</div>
+    <h1 id="endTitle"></h1>
+    <div class="en" id="endEn"></div>
     <p id="endText"></p>
     <div class="result" id="endStats"></div>
     <div class="ranklist" id="endRank" hidden></div>
     <div class="go">
-      <button class="btn" id="bAgain" data-i18n="b.again">再航一次</button>
-      <button class="btn ghost" id="bEndMenu" data-i18n="b.endMenu">換個任務</button>
-      <button class="btn ghost" id="bFree" data-i18n="b.free">繼續自由航行</button>
+      <button class="btn" id="bAgain" data-i18n="b.again"></button>
+      <button class="btn ghost" id="bEndMenu" data-i18n="b.endMenu"></button>
+      <button class="btn ghost" id="bFree" data-i18n="b.free"></button>
     </div>
   </div>
 </div>
 
 <div class="overlay" id="gpOv" hidden>
   <div class="card">
-    <h1 data-i18n="gp.title">手把設定</h1>
+    <h1 data-i18n="gp.title"></h1>
     <div class="en" id="gpOvSub"></div>
     <div class="gp-live" id="gpLive"></div>
     <div class="go" style="margin-top:8px">
-      <button class="btn ghost gp-sm" id="bGpSwap" type="button" data-i18n="gp.swapShoulder">對調 L1/R1 ↔ L2/R2</button>
-      <button class="btn ghost gp-sm" id="bGpReset" type="button" data-i18n="gp.reset">恢復預設</button>
-      <button class="btn ghost gp-sm" id="bGpDetect" type="button" data-i18n="gp.detect">重新偵測</button>
+      <button class="btn ghost gp-sm" id="bGpSwap" type="button" data-i18n="gp.swapShoulder"></button>
+      <button class="btn ghost gp-sm" id="bGpReset" type="button" data-i18n="gp.reset"></button>
+      <button class="btn ghost gp-sm" id="bGpDetect" type="button" data-i18n="gp.detect"></button>
     </div>
     <div class="gp-binds" id="gpBinds"></div>
     <div class="hint" data-i18n="gp.note"></div>
     <div class="go">
-      <button class="btn" id="bGpClose" type="button" data-i18n="gp.done">完成</button>
+      <button class="btn" id="bGpClose" type="button" data-i18n="gp.done"></button>
     </div>
   </div>
 </div>

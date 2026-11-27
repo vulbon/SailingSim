@@ -276,6 +276,21 @@ function liftCoef(a, cmax, sd) { // a = |迎角| rad；cmax 最大升力係數�
   return 0;
 }
 
+// 翻覆後共享的水阻減速與診斷更新
+function dampCapsizeVel(s, W, dt, driftK, dampK, yawK) {
+  const damp = Math.exp(-dampK * dt);
+  s.vx = lerp(W.x * driftK, s.vx, damp); s.vz = lerp(W.z * driftK, s.vz, damp);
+  s.r *= Math.exp(-yawK * dt);
+  s.psi = (s.psi + s.r * dt) % TAU; if (s.psi < 0) s.psi += TAU;
+}
+function finishCapsizeDiag(s, W, fx, fz, rx, rz, Vaf, Var, aws, deltaFree) {
+  s.u = s.vx * fx + s.vz * fz; s.v = s.vx * rx + s.vz * rz;
+  s.aws = aws; s.alpha = 0; s.cl = 0; s.drive = 0; s.side = 0; s.deltaFree = deltaFree;
+  s.awa = Math.atan2(-Var, -Vaf);
+  s.twa = Math.atan2(-W.x * rx - W.z * rz, -W.x * fx - W.z * fz);
+  s.wind = W; s.leeway = Math.atan2(s.v, Math.max(0.3, Math.abs(s.u)));
+}
+
 function stepBoat(s, env, input, t, dt) {
   const B = BOAT;
   const W = windAt(env, t, s.x, s.z);
@@ -287,13 +302,51 @@ function stepBoat(s, env, input, t, dt) {
   const Vaf = Vax * fx + Vaz * fz, Var = Vax * rx + Vaz * rz;
   const aws = Math.hypot(Vaf, Var) + 1e-6;
 
+  const deltaFree = Math.atan2(Var, -Vaf);
+  const hb = waveHeight(env.waves, s.x + fx * 3.3, s.z + fz * 3.3, t);
+  const hs_ = waveHeight(env.waves, s.x - fx * 3.3, s.z - fz * 3.3, t);
+  const hp = waveHeight(env.waves, s.x - rx * B.floatX, s.z - rz * B.floatX, t);
+  const hst = waveHeight(env.waves, s.x + rx * B.floatX, s.z + rz * B.floatX, t);
+  const hc = waveHeight(env.waves, s.x, s.z, t);
+
+  if (s.capsized) {
+    const capSide = s.capSide || Math.sign(s.heel) || 1; s.capSide = capSide;
+    s.sheet = B.sheetMax; s.rudder += clamp(-s.rudder, -2.2 * dt, 2.2 * dt);
+    // 落水後水阻使帆桁迅速回中平貼水面，不再直插天空或水底
+    s.deltaV += (-s.delta * 4.0 - 4.5 * s.deltaV) * dt; s.delta = clamp(s.delta + s.deltaV * dt, -0.35, 0.35);
+    // 翻船後橫臥於水面（約 93°）並隨波傾搖，不再自己彈正
+    const rT = Math.atan2(hst - hp, B.floatX * 2);
+    const targetHeel = capSide * 1.62 + rT * 0.35;
+    s.heelV += ((targetHeel - s.heel) * 3.8 - 2.6 * s.heelV) * dt; s.heel = clamp(s.heel + s.heelV * dt, -2.15, 2.15);
+    s.rollV += (-s.roll * 6.0 - 4.5 * s.rollV) * dt; s.roll += s.rollV * dt;
+    s.yV += ((hc - 0.18 - s.y) * 24 - 7.5 * s.yV) * dt; s.y += s.yV * dt;
+    const pT = Math.atan2(hb - hs_, 6.6) * 0.7;
+    s.pitchV += ((pT - s.pitch) * 10 - 5.0 * s.pitchV) * dt; s.pitch += s.pitchV * dt;
+    dampCapsizeVel(s, W, dt, 0.04, 2.2, 3.5);
+    const bx = s.x + fx * 3 + s.vx * dt, bz = s.z + fz * 3 + s.vz * dt;
+    const th = terrainHeight(bx, bz);
+    if (th > -0.6) {
+      const e = 2;
+      const gx = terrainHeight(bx + e, bz) - terrainHeight(bx - e, bz);
+      const gz = terrainHeight(bx, bz + e) - terrainHeight(bx, bz - e);
+      const gl = Math.hypot(gx, gz) || 1, ux = gx / gl, uz = gz / gl;
+      const vin = s.vx * ux + s.vz * uz;
+      if (vin > 0) { s.vx -= ux * vin * 1.4; s.vz -= uz * vin * 1.4; }
+      s.vx *= 0.97; s.vz *= 0.97;
+      s.x += s.vx * dt - ux * 0.8 * dt; s.z += s.vz * dt - uz * 0.8 * dt;
+      s.aground = 1.5;
+    } else { s.x += s.vx * dt; s.z += s.vz * dt; }
+    s.aground = Math.max(0, s.aground - dt);
+    finishCapsizeDiag(s, W, fx, fz, rx, rz, Vaf, Var, aws, deltaFree);
+    return s;
+  }
+
   // 帆索與舵
   s.sheet = clamp(s.sheet + clamp(input.sheetTarget - s.sheet, -1.1 * dt, 1.1 * dt), B.sheetMin, B.sheetMax);
   const rTarget = clamp(input.rudder, -1, 1);
   s.rudder += clamp(rTarget - s.rudder, -2.2 * dt, 2.2 * dt);  // 舵柄轉動需要時間
 
   // 帆桁擺動：被風推往順風方向，受帆索限制
-  const deltaFree = Math.atan2(Var, -Vaf);
   const push = 0.55 * aws * aws * Math.sin(wrapPi(deltaFree - s.delta)) * Math.cos(s.heel);
   s.deltaV += (push - 3.5 * s.deltaV) * dt;
   s.delta += s.deltaV * dt;
@@ -322,11 +375,6 @@ function stepBoat(s, env, input, t, dt) {
   Fx -= 45 * u * au * rud0 * rud0;                    // 打舵的額外阻力
 
   // 海浪坡度（衝浪）
-  const hb = waveHeight(env.waves, s.x + fx * 3.3, s.z + fz * 3.3, t);
-  const hs_ = waveHeight(env.waves, s.x - fx * 3.3, s.z - fz * 3.3, t);
-  const hp = waveHeight(env.waves, s.x - rx * B.floatX, s.z - rz * B.floatX, t);
-  const hst = waveHeight(env.waves, s.x + rx * B.floatX, s.z + rz * B.floatX, t);
-  const hc = waveHeight(env.waves, s.x, s.z, t);
   Fx += -B.mass * G * ((hb - hs_) / 6.6) * 0.22;
   // 波浪附加阻力：船在浪裡上下起伏、拍浪會多耗能量，約與浪高平方成正比，迎浪時最大
   const wtx = -Math.sin(env.windBase * D2R), wtz = Math.cos(env.windBase * D2R);  // 浪前進方向
@@ -444,12 +492,43 @@ function stepFoiler(s, env, input, t, dt) {
   const Vaf = Vax * fx + Vaz * fz, Var = Vax * rx + Vaz * rz;
   const aws = Math.hypot(Vaf, Var) + 1e-6;
 
+  const deltaFree = Math.atan2(Var, -Vaf);
+  const hxL = s.x + rx * B.hullX * -1, hzL = s.z + rz * B.hullX * -1, hxR = s.x + rx * B.hullX, hzR = s.z + rz * B.hullX;
+  const wL = waveHeight(env.waves, hxL, hzL, t), wR = waveHeight(env.waves, hxR, hzR, t);
+  const bowW = waveHeight(env.waves, s.x + fx * 6.5, s.z + fz * 6.5, t);
+  const sternW = waveHeight(env.waves, s.x - fx * 6.5, s.z - fz * 6.5, t);
+
+  if (s.capsized) {
+    const capSide = s.capSide || Math.sign(s.heel) || 1; s.capSide = capSide;
+    s.sheet = B.sheetMax; s.rudder += clamp(-s.rudder, -2.5 * dt, 2.5 * dt);
+    s.foiling = 0; s.liftFrac = 0; s.crash = 0; s.vent = 1; s.heelLimit = 0;
+    s.deltaV += (-s.delta * 3.5 - 4.0 * s.deltaV) * dt; s.delta = clamp(s.delta + s.deltaV * dt, -0.35, 0.35);
+    // 雙體船倒下時落水舷浮在水面、另側船身與硬翼倒向水面（約 102°）並隨波起伏
+    const waveTilt = Math.atan2(wR - wL, B.hullX * 2);
+    const targetHeel = capSide * 1.78 + waveTilt * 0.45;
+    s.heelV += ((targetHeel - s.heel) * 2.6 - 2.3 * s.heelV) * dt; s.heel = clamp(s.heel + s.heelV * dt, -2.15, 2.15);
+    s.roll = 0; s.rollV = 0;
+    const leeWater = capSide > 0 ? wL : wR;
+    const targetY = leeWater + B.hullX * Math.sin(Math.abs(s.heel)) - 0.40;
+    s.yV += ((targetY - s.y) * 26 - 8.0 * s.yV) * dt; s.y += s.yV * dt;
+    s.imm = capSide > 0 ? [0.85, 0] : [0, 0.85];
+    const bowUp = Math.atan2(bowW - sternW, 13.0) * 0.75;
+    s.pitchV += ((bowUp - s.pitch) * 10 - 5.0 * s.pitchV) * dt; s.pitch += s.pitchV * dt;
+    dampCapsizeVel(s, W, dt, 0.05, 1.9, 3.0);
+    const nx = s.x + s.vx * dt, nz = s.z + s.vz * dt;
+    if (terrainHeight(nx + fx * 7, nz + fz * 7) > -1.5) { s.vx *= -0.2; s.vz *= -0.2; s.aground = 1.5; }
+    else { s.x = nx; s.z = nz; }
+    s.aground = Math.max(0, s.aground - dt);
+    s.ride = Math.max(0, s.y - (wL + wR) * 0.5);
+    finishCapsizeDiag(s, W, fx, fz, rx, rz, Vaf, Var, aws, deltaFree);
+    return s;
+  }
+
   s.sheet = clamp(s.sheet + clamp(input.sheetTarget - s.sheet, -1.4 * dt, 1.4 * dt), B.sheetMin, B.sheetMax);
   s.rudder += clamp(clamp(input.rudder, -1, 1) - s.rudder, -2.5 * dt, 2.5 * dt);
   if (input.ride) s.rideTarget = clamp(s.rideTarget + input.ride * 0.8 * dt, 0.5, 2.0);
 
   // 硬帆翼：與軟帆相同的視風與迎角計算，但升阻比高得多
-  const deltaFree = Math.atan2(Var, -Vaf);
   s.deltaV += (0.9 * aws * aws * Math.sin(wrapPi(deltaFree - s.delta)) - 5 * s.deltaV) * dt;
   s.delta += s.deltaV * dt;
   if (s.delta > s.sheet) { s.delta = s.sheet; if (s.deltaV > 0) s.deltaV *= -0.1; }
@@ -471,12 +550,8 @@ function stepFoiler(s, env, input, t, dt) {
   s.boardDown = Math.min(1, s.boardDown + dt / 2.2);
 
   // 水面高度：兩個船身、下風水翼
-  const hxL = s.x + rx * B.hullX * -1, hzL = s.z + rz * B.hullX * -1, hxR = s.x + rx * B.hullX, hzR = s.z + rz * B.hullX;
-  const wL = waveHeight(env.waves, hxL, hzL, t), wR = waveHeight(env.waves, hxR, hzR, t);
   const fxw = s.x + rx * (B.hullX - B.foilOut * 0.5) * s.board, fzw = s.z + rz * (B.hullX - B.foilOut * 0.5) * s.board;
   const wF = waveHeight(env.waves, fxw, fzw, t);
-  const bowW = waveHeight(env.waves, s.x + fx * 6.5, s.z + fz * 6.5, t);
-  const sternW = waveHeight(env.waves, s.x - fx * 6.5, s.z - fz * 6.5, t);
   // 橫傾：heel > 0 = 右舷抬高
   const yL = s.y - B.hullX * Math.sin(s.heel), yR = s.y + B.hullX * Math.sin(s.heel);
   const immL = clamp(wL - yL, 0, 1.0), immR = clamp(wR - yR, 0, 1.0);

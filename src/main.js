@@ -9,8 +9,8 @@ const STR = {
     'how.1': '<b>舵</b>決定船頭方向，按住越久打得越多；船要有速度，舵才有效。',
     'how.2': '<b>帆索</b>控制帆能張開多大：帆抖動就收緊，帆失速就放鬆。',
     'how.3': '船無法正對風前進，目標在上風處時要「之」字形搶風。傳統邊架艇大約只能開到離風 60° 左右。',
-    'how.4': '<b>水翼船</b>飛不飛得起來看當下的風和浪：船速到約 11–16 節才有足夠升力。Q / E 或 ▼▲ 調整飛行高度；浪大時飛低一點，免得水翼破水。',
-    'how.5': '<b>手把</b>：左搖桿轉舵、右搖桿轉動視角、L2 / R2（或可於「手把設定」對調／自訂為類比 L1 / R1）收放帆索與調飛行高度、A 自動調帆、X 切換視角、Y 切換地圖範圍。iOS 若剛開頁或從背景回來沒反應，點一下畫面再按手把任一鍵即可抓回連線。',
+    'how.4': '<b>水翼船</b>飛不飛得起來看當下的風和浪：船速到約 11–16 節才有足夠升力。↑ / ↓ 或 Q / E（以及螢幕 ▼▲）調整飛行高度；浪大時飛低一點，免得水翼破水。',
+    'how.5': '<b>手把</b>：左搖桿轉舵、右搖桿轉動視角、L2 / R2 收放帆索、L1 / R1 或十字鍵 ▲ / ▼ 調整飛行高度（也可在「手把設定」對調／自訂，支援類比壓感）、A 切換自動調帆開關、X 切換視角、Y 切換地圖範圍。iOS 若剛開頁或從背景回來沒反應，點一下畫面再按手把任一鍵即可抓回連線。',
     'b.start': '揚帆出發', 'b.resume': '繼續航行', 'b.restart': '重新開始', 'b.menu': '回主選單', 'b.again': '再航一次', 'b.endMenu': '換個任務', 'b.free': '繼續自由航行',
     'b.perfOn': '顯示效能資訊', 'b.perfOff': '隱藏效能資訊', 'b.lang': 'English', 'menu': '選單',
     'q.auto': '畫質：自動', 'q.native': (n) => `畫質：最高（原生 ${n}×）`, 'q.x2': '畫質：固定 2×', 'q.eco': '畫質：省電（1.5×）',
@@ -19,7 +19,7 @@ const STR = {
     'hud.remain': '剩餘時間<small>Remaining time</small>', 'hud.elapsed': '航行時間<small>Elapsed time</small>',
     'hud.twa': '航行風角<small>True wind angle</small>', 'chip.trim': '帆況', 'chip.heel': '橫傾', 'chip.ride': '水翼',
     'c.left': '左舵', 'c.right': '右舵', 'c.rudder': '舵角', 'c.rudderKeys': 'A / D 或 ← →', 'c.sheet': '帆索 Sheet', 'c.in': '收緊', 'c.out': '放鬆',
-    'c.keys': 'W / S 或 ↑ ↓ 調整　綠框為建議角度', 'c.ride': '目標高度', 'c.auto': '自動調帆', 'cam.chase': '視角：船尾', 'cam.deck': '視角：甲板',
+    'c.keys': 'W / S 或 ↑ ↓ 調整　綠框為建議角度', 'c.keysFoil': 'W / S 調帆・↑ ↓ 或 Q / E 調高度　綠框為建議角度', 'c.ride': '目標高度', 'c.auto': '自動調帆', 'cam.chase': '視角：船尾', 'cam.deck': '視角：甲板',
     'a.menu': '選單：暫停、重新開始、回主選單', 'a.map': '點擊切換地圖範圍', 'a.left': '向左轉舵', 'a.right': '向右轉舵', 'a.sheet': '帆索角度', 'a.ideal': '建議角度',
     'a.rideDn': '降低飛行高度', 'a.rideUp': '提高飛行高度', 'a.scene': '3D 帆船航行場景',
     'boat.outrigger': '邊架艇', 'boat.outrigger.d': '南島語族傳統帆船・7 m・蟹爪帆',
@@ -84,23 +84,26 @@ const STR = {
     'gp.liveNone': '尚未抓到手把：請先按手把任意鍵（iOS 請先確認藍牙已配對並點一下此頁）',
     'gp.a.steerLeft': '向左轉舵', 'gp.a.steerRight': '向右轉舵', 'gp.a.sheetIn': '收緊帆索（支援類比）', 'gp.a.sheetOut': '放鬆帆索（支援類比）',
     'gp.a.rideDown': '降低飛行高度（支援類比）', 'gp.a.rideUp': '提高飛行高度（支援類比）', 'gp.a.autoTrim': '自動調帆', 'gp.a.cam': '切換視角',
-    'gp.a.mapRange': '切換地圖範圍', 'gp.a.pause': '選單／暫停'
+    'gp.a.mapRange': '切換地圖範圍', 'gp.a.pause': '選單／暫停',
+    'prev.full': '全螢幕預覽', 'prev.menu': '顯示選單', 'prev.hint': '拖曳旋轉・縮放',
+    'prev.opp0': '無對手', 'prev.oppN': (n) => `${n} 艘對手`,
+    'opp.soloNote': '此任務出發時無電腦對手（選單仍可即時預覽船隊）'
   },
   en: {
-    'app.title': 'Taiwan Sailing Simulator', 'app.sub': '臺灣帆船航行模擬',
+    'app.title': 'Taiwan Sailing Simulator', 'app.sub': 'East Coast · Green Island · Orchid Island · Penghu',
     'h.mission': 'Mission', 'h.boat': 'Boat', 'h.sea': 'Conditions', 'how': 'How to sail',
     'how.1': 'The <b>rudder</b> steers. Hold longer for more helm. It only bites when the boat is moving.',
     'how.2': 'The <b>sheet</b> sets how far the sail can swing out: sheet in if it flutters, ease out if it stalls.',
     'how.3': 'No boat can sail straight into the wind. To reach a mark upwind, zigzag (tack). A traditional outrigger points only about 60° off the wind.',
-    'how.4': 'Whether a <b>foiler</b> flies depends on the wind and waves: it needs about 11–16 knots of boat speed. Q / E or ▼▲ set ride height; fly lower in waves so the foil doesn’t break the surface.',
-    'how.5': '<b>Gamepad</b>: Left stick steers, right stick orbits camera, L2 / R2 trim sheet and L1 / R1 adjust ride height (with full analog pressure support and remapping in Controller Setup). On iOS, press any controller button after opening or returning to the page to wake it.',
+    'how.4': 'Whether a <b>foiler</b> flies depends on the wind and waves: it needs about 11–16 knots of boat speed. ↑ / ↓ or Q / E (or ▼▲ on screen) set ride height; fly lower in waves so the foil doesn’t break the surface.',
+    'how.5': '<b>Gamepad</b>: Left stick steers, right stick orbits camera, L2 / R2 trim sheet, L1 / R1 or D-pad ▲ / ▼ adjust ride height (with full analog pressure support and remapping in Controller Setup), A toggles Auto trim, X switches view, Y changes map range. On iOS, press any controller button after opening or returning to the page to wake it.',
     'b.start': 'Set sail', 'b.resume': 'Resume', 'b.restart': 'Restart', 'b.menu': 'Main menu', 'b.again': 'Sail again', 'b.endMenu': 'Change mission', 'b.free': 'Keep sailing freely',
     'b.perfOn': 'Show performance', 'b.perfOff': 'Hide performance', 'b.lang': '中文', 'menu': 'Menu',
     'q.auto': 'Quality: auto', 'q.native': (n) => `Quality: max (native ${n}×)`, 'q.x2': 'Quality: fixed 2×', 'q.eco': 'Quality: battery saver (1.5×)',
     'hud.weather': 'Weather', 'hud.wave': 'Waves', 'hud.windDir': 'Wind dir', 'hud.windSpd': 'Wind', 'hud.speed': 'Speed',
     'hud.remain': 'Time left', 'hud.elapsed': 'Elapsed', 'hud.twa': 'True wind angle', 'chip.trim': 'Sail', 'chip.heel': 'Heel', 'chip.ride': 'Foils',
     'c.left': 'Port', 'c.right': 'Stbd', 'c.rudder': 'Rudder', 'c.rudderKeys': 'A / D or ← →', 'c.sheet': 'Sheet', 'c.in': 'In', 'c.out': 'Out',
-    'c.keys': 'W / S or ↑ ↓ · green box = suggested', 'c.ride': 'Ride', 'c.auto': 'Auto trim', 'cam.chase': 'View: chase', 'cam.deck': 'View: deck',
+    'c.keys': 'W / S or ↑ ↓ · green box = suggested', 'c.keysFoil': 'W / S sheet · ↑ ↓ or Q / E ride height', 'c.ride': 'Ride', 'c.auto': 'Auto trim', 'cam.chase': 'View: chase', 'cam.deck': 'View: deck',
     'a.menu': 'Menu: pause, restart, main menu', 'a.map': 'Tap to change map range', 'a.left': 'Steer to port', 'a.right': 'Steer to starboard', 'a.sheet': 'Sheet angle', 'a.ideal': 'Suggested angle',
     'a.rideDn': 'Lower ride height', 'a.rideUp': 'Raise ride height', 'a.scene': '3D sailing scene',
     'boat.outrigger': 'Outrigger canoe', 'boat.outrigger.d': 'Austronesian tradition · 7 m · crab-claw sail',
@@ -119,7 +122,7 @@ const STR = {
     't.start': 'Set sail', 't.first': (n) => `First mark: ${n}`, 't.passed': (n) => `Passed ${n}`, 't.nextStop': (n) => `Next: ${n}`,
     't.done': (n) => `Done: ${n}`, 't.nextStep': (n) => `Next: ${n}`, 't.tack': 'Tacked!', 't.tacks': (n) => `Tacks: ${n}`,
     't.free': 'Free sail', 't.freeSub': 'No clock – go explore', 'step': (i, n) => `Step ${i} / ${n}`,
-    'end.capsize': 'Capsized', 'end.capsizeEn': '翻船了', 'end.timeout': 'Out of time', 'end.timeoutEn': '時間到',
+    'end.capsize': 'Capsized', 'end.capsizeEn': 'Boat knocked down', 'end.timeout': 'Out of time', 'end.timeoutEn': 'Time limit reached',
     'end.capsizeText': 'A gust knocked the boat over. In strong wind, ease the sheet before the boat heels hard, or head up a little to unload the sail. Auto trim also eases out when heel gets too large.',
     'end.timeoutText': (n, km) => `About ${km} km short of ${n}. Keep the sheet near the green suggestion and avoid pointing straight into the wind.`,
     'st.time': 'Time', 'st.top': 'Top speed', 'st.dist': 'Distance (real scale)', 'st.first': ['Record', 'First finish'], 'st.newRec': (s) => ['New record', `${s} s faster`], 'st.best': 'Best',
@@ -130,22 +133,22 @@ const STR = {
     'err.three': 'The 3D library failed to load. Check your connection and reload.', 'err.webgl': 'This browser can’t start WebGL. Please try a newer browser.',
     'm.lesson.name': 'Sailing school', 'm.lesson.tag': 'Beginner',
     'm.lesson.desc': 'Learn step by step: get moving, find the best sail trim, then practise sailing downwind, tacking upwind and reaching home. Each step comes with tips.',
-    'm.lesson.win': ['Graduated!', '結業', 'You can trim, run and tack. Try the windward race next, or take on the Jade Route.'],
+    'm.lesson.win': ['Graduated!', 'Sailing school complete', 'You can trim, run and tack. Try the windward race next, or take on the Jade Route.'],
     'm.race.name': 'Windward race', 'm.race.tag': 'Time trial',
     'm.race.desc': 'A classic race course: the windward mark sits straight upwind. Tack your way up, round it, and run back to the finish. Course length depends on the boat.',
-    'm.race.win': ['Finished!', '衝線', 'Upwind it’s all about your tacking angle; downwind, ease out and ride the waves. Go again for a better time.'],
+    'm.race.win': ['Finished!', 'Windward race', 'Upwind it’s all about your tacking angle; downwind, ease out and ride the waves. Go again for a better time.'],
     'm.green.name': 'Round Green Island', 'm.green.tag': 'Time trial',
     'm.green.desc': 'Sail clockwise around Green Island: start at the northwest corner, pass the NE, SE and SW buoys, and finish back at the northwest. You’ll sail upwind, reaching and downwind in one lap.',
-    'm.green.win': ['Island rounded', '環島完成', 'The wind hits you from every angle on the way round, so every leg needs a fresh trim.'],
+    'm.green.win': ['Island rounded', 'Round Green Island', 'The wind hits you from every angle on the way round, so every leg needs a fresh trim.'],
     'm.jade.name': 'The Jade Route', 'm.jade.tag': 'Timed delivery',
     'm.jade.desc': 'About 3,000 years ago, the Peinan people carried Taiwan jade from Hualien across the sea to nearby islands. Ancient boats sailed poorly upwind, so voyagers waited for the right monsoon. Leave Taitung on the northeast monsoon, pass southwest of Green Island, and deliver the jade to Orchid Island in time.',
-    'm.jade.win': ['Arrived at Orchid Island', '抵達蘭嶼', 'The jade arrived safely. Many jade artefacts found on Orchid Island, the Batanes and Luzon travelled exactly like this, one crossing at a time.'],
+    'm.jade.win': ['Arrived at Orchid Island', 'The Jade Route', 'The jade arrived safely. Many jade artefacts found on Orchid Island, the Batanes and Luzon travelled exactly like this, one crossing at a time.'],
     'm.strait.name': 'Crossing the Black Ditch', 'm.strait.tag': 'Strait crossing',
     'm.strait.desc': 'The Penghu Channel of the Taiwan Strait, deep and fast-flowing, was once called the “Black Ditch”. Sail from off Budai, Chiayi, across to Magong in Penghu: a long beam reach on the northeast monsoon.',
-    'm.strait.win': ['Arrived at Penghu', '抵達澎湖', 'You crossed the Black Ditch, the stretch of sea early settlers and traders braved between Taiwan and Penghu.'],
+    'm.strait.win': ['Arrived at Penghu', 'Crossing the Black Ditch', 'You crossed the Black Ditch, the stretch of sea early settlers and traders braved between Taiwan and Penghu.'],
     'm.sprint.name': 'Reaching sprint', 'm.sprint.tag': 'Top speed',
     'm.sprint.desc': 'A straight course with the wind on the beam, the fastest point of sail. Start from standstill and see how fast you can cross the line. Foilers can take off here, and get a longer course.',
-    'm.sprint.win': ['Finished!', '衝線', 'On a reach the apparent wind swings forward as you speed up. The faster you go, the more you sheet in.'],
+    'm.sprint.win': ['Finished!', 'Reaching sprint', 'On a reach the apparent wind swings forward as you speed up. The faster you go, the more you sheet in.'],
     'm.free.name': 'Free sail', 'm.free.tag': 'No clock',
     'm.free.desc': 'No mission, no clock. Start off Taitung and sail to Green Island, Orchid Island, Xiaoliuqiu, Penghu, or all the way around Taiwan. Tap the minimap to zoom out to the whole island.',
     'l.1.t': 'Get moving', 'l.1.x': 'The boat is pointing across the wind. Drag the sheet slider (bottom right, or press W / S) so the white knob sits on the green box. Once the sail fills, you’ll move.',
@@ -165,7 +168,10 @@ const STR = {
     'gp.liveNone': 'No controller detected yet: press any controller button to wake Safari Gamepad API',
     'gp.a.steerLeft': 'Steer left (port)', 'gp.a.steerRight': 'Steer right (starboard)', 'gp.a.sheetIn': 'Sheet in (analog)', 'gp.a.sheetOut': 'Sheet out (analog)',
     'gp.a.rideDown': 'Lower ride height (analog)', 'gp.a.rideUp': 'Raise ride height (analog)', 'gp.a.autoTrim': 'Auto trim', 'gp.a.cam': 'Switch view',
-    'gp.a.mapRange': 'Map range', 'gp.a.pause': 'Menu / Pause'
+    'gp.a.mapRange': 'Map range', 'gp.a.pause': 'Menu / Pause',
+    'prev.full': 'Full preview', 'prev.menu': 'Show menu', 'prev.hint': 'Drag to orbit · Zoom',
+    'prev.opp0': 'Solo', 'prev.oppN': (n) => n === 1 ? '1 rival' : `${n} rivals`,
+    'opp.soloNote': 'This mission starts solo (menu still previews the fleet live)'
   }
 };
 let lang = 'zh';
@@ -174,6 +180,7 @@ function T(k, ...a) { const s = STR[lang][k] !== undefined ? STR[lang][k] : STR.
 const wpName = (w) => (lang === 'en' ? w.en : w.name);
 
 if (typeof THREE === 'undefined') {
+  document.documentElement.setAttribute('data-i18n-ready', '1');
   document.body.insertAdjacentHTML('beforeend', '<div class="err">' + T('err.three') + '</div>');
   return;
 }
@@ -1895,10 +1902,10 @@ fPennant.traverse((o) => { o.castShadow = false; });
 function updateFoilerVisual(dt) {
   wingGroup.rotation.y = st.delta;
   fPennant.rotation.y = st.deltaFree;
-  // 帆翼弧度：迎角越大、風越強，後段彎得越多（模擬雙片式翼的襟翼）
+  // 帆翼弧度：迎角越大、風越強，後段彎得越多（模擬雙片式翼的襟翼）；翻覆後歸零
   const p = wingGeo.attributes.position.array;
   const sign = st.alpha < 0 ? -1 : 1, aa = Math.abs(st.alpha);
-  const camber = sign * 0.09 * smooth((aa - 2 * D2R) / (12 * D2R));
+  const camber = st.capsized ? 0 : sign * 0.09 * smooth((aa - 2 * D2R) / (12 * D2R));
   for (let k = 0; k <= WING_NS; k++) {
     const c = lerp(4.4, 1.7, Math.pow(k / WING_NS, 0.9));
     for (let j = 0; j < WING_NP; j++) {
@@ -1915,7 +1922,7 @@ function updateFoilerVisual(dt) {
     b.g.position.y = b.raise * (FOILER.foilDepth + 0.3);
   }
   for (const r of rudders) r.rotation.y = st.rudder * 0.3;
-  for (const c of crew) c.rotation.z = -st.heel * 0.45;
+  for (const c of crew) c.rotation.z = st.capsized ? 0 : -st.heel * 0.45;
 }
 
 // ---------------- Waypoint markers ----------------
@@ -2108,6 +2115,7 @@ function setBoatKind(kind) {
   camDist = k.cam;
   $('rideRow').hidden = kind === 'outrigger';
   $('cRide').hidden = kind === 'outrigger';
+  if ($('sheetKeys')) $('sheetKeys').textContent = T(kind === 'outrigger' ? 'c.keys' : 'c.keysFoil');
   const tr = $('track');
   if (tr) { tr.setAttribute('aria-valuemin', Math.round(k.min * R2D)); tr.setAttribute('aria-valuemax', Math.round(k.max * R2D)); }
 }
@@ -2147,7 +2155,8 @@ const sailPath = []; let trackT = 0;   // 小地圖上的航行軌跡
 let autoTrim = false, camMode = 'chase';
 let sheetTarget = 30 * D2R;
 let orbitYaw = 0, orbitPitch = 0, camDist = 17, lastDrag = -10, camYaw = 0, camY = 0;
-const input = { left: false, right: false, sheetIn: false, sheetOut: false, rideUp: false, rideDown: false };
+let previewPeek = false, previewDistTarget = 20, userZoomedTitle = false, previewMissionKey = '', capSplashed = false;
+const input = { left: false, right: false, sheetIn: false, sheetOut: false, arrowUp: false, arrowDown: false, rideUp: false, rideDown: false };
 const gpInput = { steer: 0, steerActive: false, sheetDelta: 0, ride: 0 };
 
 function applyPalette(key) {
@@ -2181,10 +2190,11 @@ function setupSea(key) {
   U.uFoamJ.value = { calm: 0.9, moderate: 0.835, rough: 0.78, storm: 0.775, harbor: 0.84 }[key];
   U.uStreak.value = smooth((S.wind - 8) / 6);   // 風越強，白沫越被吹成順風的條紋
   U.uGust.value.set(-Math.sin(42 * D2R), Math.cos(42 * D2R), S.wind * 0.9);
+  if (!PALETTES[key].rain) { strikeT = -1; flash = 0; bolt.visible = false; }
   applyPalette(key);
 }
 function resetBoat(start) {
-  clearTimeout(capsizeTimer); capsizeTimer = 0;
+  clearTimeout(capsizeTimer); capsizeTimer = 0; capSplashed = false;
   st = K().create();
   if (start) { st.x = start.x; st.z = start.z; st.psi = ((start.psi % 360) + 360) % 360 * D2R; }
   st.wind = windAt(env, simT);
@@ -2212,7 +2222,7 @@ function updateMarkers() {
 }
 
 // ---------------- Input ----------------
-const keyMap = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'sheetIn', KeyW: 'sheetIn', ArrowDown: 'sheetOut', KeyS: 'sheetOut', KeyE: 'rideUp', KeyQ: 'rideDown' };
+const keyMap = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', KeyW: 'sheetIn', KeyS: 'sheetOut', ArrowUp: 'arrowUp', ArrowDown: 'arrowDown', KeyE: 'rideUp', KeyQ: 'rideDown' };
 addEventListener('keydown', (e) => {
   if (e.target && e.target.tagName === 'INPUT') return;
   const k = keyMap[e.code];
@@ -2222,6 +2232,7 @@ addEventListener('keydown', (e) => {
   if (e.code === 'KeyP' || e.code === 'Escape') {
     if (gpRebindAction) { gpRebindAction = null; renderGpBinds(); e.preventDefault(); }
     else if (!$('gpOv').hidden) { closeGpOv(); e.preventDefault(); }
+    else if (mode === 'title' && previewPeek) { setPreviewPeek(false); e.preventDefault(); }
     else togglePause();
   }
 });
@@ -2247,10 +2258,10 @@ function syncSheetUi() {
   if (hudCache.sheetAria !== deg) { hudCache.sheetAria = deg; track.setAttribute('aria-valuenow', deg); }
 }
 function sheetFromClientX(x) {
+  if (autoTrim) return;
   const r = track.getBoundingClientRect();
   const t = clamp((x - r.left) / r.width, 0, 1);
   sheetTarget = lerp(K().min, K().max, t);
-  if (autoTrim) toggleAuto(false);
   syncSheetUi();
 }
 let dragSheet = false;
@@ -2259,6 +2270,7 @@ track.addEventListener('pointermove', (e) => { if (dragSheet) sheetFromClientX(e
 track.addEventListener('pointerup', () => { dragSheet = false; });
 track.addEventListener('pointercancel', () => { dragSheet = false; });
 track.addEventListener('keydown', (e) => {
+  if (autoTrim) return;
   if (e.code === 'ArrowLeft') { sheetTarget = clamp(sheetTarget - 3 * D2R, K().min, K().max); syncSheetUi(); e.preventDefault(); e.stopPropagation(); }
   if (e.code === 'ArrowRight') { sheetTarget = clamp(sheetTarget + 3 * D2R, K().min, K().max); syncSheetUi(); e.preventDefault(); e.stopPropagation(); }
 });
@@ -2271,6 +2283,8 @@ function toggleCam() {
 function toggleAuto(force) {
   autoTrim = typeof force === 'boolean' ? force : !autoTrim;
   $('bAuto').setAttribute('aria-pressed', String(autoTrim));
+  const sh = document.querySelector('.sheet');
+  if (sh) sh.classList.toggle('auto-on', autoTrim);
 }
 function togglePause() {
   if (mode === 'play') { mode = 'paused'; $('pauseOv').hidden = false; $('pauseMission').textContent = mission ? MT(missionKey, 'name') : ''; }
@@ -2287,19 +2301,24 @@ canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.point
 canvas.addEventListener('pointermove', (e) => {
   const p = pointers.get(e.pointerId); if (!p) return;
   if (pointers.size === 1) {
-    orbitYaw -= (e.clientX - p.x) * 0.006; orbitPitch = clamp(orbitPitch + (e.clientY - p.y) * 0.004, -0.35, 0.9);
+    const dx = (e.clientX - p.x) * 0.006, dy = (e.clientY - p.y) * 0.004;
+    if (mode === 'title') {
+      titleSpin -= dx; orbitPitch = clamp(orbitPitch + dy, -0.18, 0.78);
+    } else {
+      orbitYaw -= dx; orbitPitch = clamp(orbitPitch + dy, -0.35, 0.9);
+    }
     lastDrag = performance.now() / 1000;
   } else if (pointers.size === 2) {
     p.x = e.clientX; p.y = e.clientY;
     const [a, b] = [...pointers.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
-    if (pinch0 > 0) camDist = clamp(dist0 * pinch0 / d, 8, 60);
+    if (pinch0 > 0) { camDist = clamp(dist0 * pinch0 / d, 8, 85); if (mode === 'title') userZoomedTitle = true; }
     return;
   }
   p.x = e.clientX; p.y = e.clientY;
 });
 const endPtr = (e) => { pointers.delete(e.pointerId); pinch0 = 0; };
 canvas.addEventListener('pointerup', endPtr); canvas.addEventListener('pointercancel', endPtr);
-canvas.addEventListener('wheel', (e) => { camDist = clamp(camDist * (1 + Math.sign(e.deltaY) * 0.1), 8, 60); e.preventDefault(); }, { passive: false });
+canvas.addEventListener('wheel', (e) => { camDist = clamp(camDist * (1 + Math.sign(e.deltaY) * 0.1), 8, 85); if (mode === 'title') userZoomedTitle = true; e.preventDefault(); }, { passive: false });
 
 // ---------------- Audio (wind + water noise) ----------------
 let audio = null;
@@ -2435,15 +2454,16 @@ function updateSail(dt) {
   const p = sailGeo.attributes.position.array;
   const aa = Math.abs(st.alpha);
   const press = clamp(st.aws / 7, 0, 1.6);
-  const luff = 1 - smooth(aa / (8 * D2R));
-  const fill = smooth((aa - 2 * D2R) / (14 * D2R)) * Math.min(1, press);
+  const luff = st.capsized ? 0 : 1 - smooth(aa / (8 * D2R));
+  const fill = st.capsized ? 0 : smooth((aa - 2 * D2R) / (14 * D2R)) * Math.min(1, press);
   const sign = st.alpha < 0 ? -1 : 1;
-  const depth = 0.12 + 0.36 * fill;
+  const depth = st.capsized ? 0.05 : 0.12 + 0.36 * fill;
   for (let j = 0; j <= STN; j++) for (let i = 0; i <= SN; i++) {
     const s = i / SN, t = j / STN, o = (j * (SN + 1) + i) * 3;
     const cam = 4 * s * (1 - s) * Math.pow(1 - t, 0.5);
     let off = sign * depth * cam * (1 - luff * 0.7);
-    off += luff * Math.sin(simT * 17 + s * 7 + t * 5) * 0.16 * s * (1 - t) * Math.min(1, st.aws / 4);
+    if (st.capsized) off += Math.sin(simT * 2.2 + s * 4 + t * 3) * 0.03 * s;
+    else off += luff * Math.sin(simT * 17 + s * 7 + t * 5) * 0.16 * s * (1 - t) * Math.min(1, st.aws / 4);
     p[o] = sailBase[o] + off;
     p[o + 1] = sailBase[o + 1]; p[o + 2] = sailBase[o + 2];
   }
@@ -2452,7 +2472,7 @@ function updateSail(dt) {
 
   // 風信帶
   const aaD = aa * R2D, lee = sign;
-  const calm = clamp(1 - st.aws / 2.5, 0, 1);
+  const calm = st.capsized ? 1 : clamp(1 - st.aws / 2.5, 0, 1);
   TT.forEach((t, n) => {
     const o = (t.j * (SN + 1) + t.i) * 3;
     const bx = p[o] + t.side * 0.035, by = p[o + 1], bz = p[o + 2];
@@ -2578,11 +2598,59 @@ function rivalModel(kind, color) {
     sailGroup: g.getObjectByName('sailGroup'),
     pennant: g.getObjectByName('pennant'),
     oar: g.getObjectByName('oar'),
+    waterCap: g.getObjectByName('waterCap'),
     wingGroup: g.getObjectByName('wingGroup'),
     fPennant: g.getObjectByName('fPennant'),
     boardM: g.getObjectByName('board-1'),
     boardP: g.getObjectByName('board1')
   };
+}
+const PREVIEW_FORM = {
+  outrigger: { 1: [[9.5, -3.5]], 3: [[-10.0, -4.5], [10.0, -5.5], [-19.0, -11.5]] },
+  foiler:    { 1: [[18.5, -7.0]], 3: [[-19.5, -9.0], [19.5, -11.5], [-36.0, -21.0]] }
+};
+function spawnPreviewRivals(n) {
+  clearRivals();
+  if (!n) return;
+  for (let i = 0; i < n; i++) {
+    const s = K().create();
+    const rm = rivalModel(boatKind, RIVAL_COLORS[i % 4]);
+    rivals.push({ s, kind: boatKind, g: rm.g, mats: rm.mats, parts: rm, color: RIVAL_COLORS[i % 4],
+      wp: 0, done: false, time: 0, dnf: false, skill: 1, tack: 0, sheetErr: 0, name: i, lastUp: false, tackT: 0 });
+  }
+  updatePreviewRivals(0);
+  rivalVisuals(0);
+}
+function updatePreviewRivals(dt) {
+  if (!rivals.length || !st) return;
+  const slots = (isFoil() ? PREVIEW_FORM.foiler : PREVIEW_FORM.outrigger)[rivals.length] || PREVIEW_FORM.foiler[3];
+  const fx = Math.sin(st.psi), fz = -Math.cos(st.psi), rx = Math.cos(st.psi), rz = Math.sin(st.psi);
+  const spanL = isFoil() ? 6.5 : 3.3, spanW = isFoil() ? FOILER.hullX : BOAT.floatX;
+  for (let i = 0; i < rivals.length; i++) {
+    const r = rivals[i], s = r.s, sl = slots[i % slots.length];
+    const waveLat = Math.sin(simT * 0.55 + i * 2.1) * (isFoil() ? 0.8 : 0.45);
+    const waveAft = Math.cos(simT * 0.42 + i * 1.7) * (isFoil() ? 1.0 : 0.55);
+    const lat = sl[0] + waveLat, aft = sl[1] + waveAft;
+    s.x = st.x + rx * lat + fx * aft;
+    s.z = st.z + rz * lat + fz * aft;
+    s.psi = st.psi + Math.sin(simT * 0.35 + i * 1.9) * 0.025;
+    const hb = waveHeight(env.waves, s.x + fx * spanL, s.z + fz * spanL, simT);
+    const hst_ = waveHeight(env.waves, s.x - fx * spanL, s.z - fz * spanL, simT);
+    const hp = waveHeight(env.waves, s.x - rx * spanW, s.z - rz * spanW, simT);
+    const hst = waveHeight(env.waves, s.x + rx * spanW, s.z + rz * spanW, simT);
+    const hc = waveHeight(env.waves, s.x, s.z, simT);
+    const baseRide = isFoil() ? Math.max(0, st.ride || 0) : 0.03;
+    const targetY = hc + baseRide;
+    s.y = dt > 0 ? lerp(s.y, targetY, Math.min(1, dt * 8)) : targetY;
+    const targetPitch = isFoil() && (st.foiling || 0) > 0.5 ? 0.015 : Math.atan2(hb - hst_, spanL * 2) * 0.85;
+    s.pitch = dt > 0 ? lerp(s.pitch, targetPitch, Math.min(1, dt * 8)) : targetPitch;
+    s.roll = isFoil() ? 0 : Math.atan2(hst - hp, spanW * 2) * 0.85;
+    s.heel = st.heel * (0.9 + 0.06 * i);
+    s.delta = st.delta * (0.96 + 0.03 * i);
+    s.deltaFree = st.deltaFree;
+    s.rudder = st.rudder;
+    if (isFoil()) { s.board = st.board; s.boardDown = st.boardDown; }
+  }
 }
 function spawnRivals(n, start) {
   clearRivals();
@@ -2629,7 +2697,7 @@ function rivalStep(r, dt) {
     }
   } else sheetT = (foil ? FOILER : BOAT).sheetMax;                      // 完賽後放帆慢下來
   step(s, env, { rudder: rud, sheetTarget: sheetT, ride: 0 }, simT, dt);
-  if (s.overheel > 0.8) { s.capsized = true; r.dnf = true; r.done = true; }
+  if (s.overheel > 0.8 && !s.capsized) { s.capsized = true; s.capSide = Math.sign(s.heel) || 1; r.dnf = true; r.done = true; }
   // 與玩家、其他對手的碰撞：兩船重疊時互相推開並吸收一部分速度
   const minD = foil ? 15 : 7.5;
   for (let j = -1; j < rivals.length; j++) {
@@ -2649,6 +2717,7 @@ function rivalVisuals(dt) {
     const s = r.s, p = r.parts;
     r.g.position.set(s.x, s.y + 0.02, s.z);
     r.g.rotation.set(s.pitch, -s.psi, s.roll + s.heel);
+    if (p.waterCap) p.waterCap.visible = !s.capsized && Math.abs(s.heel) < 0.85;
     if (r.kind === 'outrigger') {
       p.sailGroup.rotation.y = s.delta;
       p.pennant.rotation.y = s.deltaFree;
@@ -2681,12 +2750,35 @@ const tmpV = new THREE.Vector3(), tmpV2 = new THREE.Vector3();
 let titleSpin = 0;
 const WORLD_UP = new THREE.Vector3(0, 1, 0);
 
+function idealPreviewDist(kind, oppN) {
+  if (kind === 'outrigger') return oppN >= 3 ? 27 : oppN >= 1 ? 21 : 16;
+  return oppN >= 3 ? 49 : oppN >= 1 ? 39 : 30;
+}
+function applyPreviewOffset() {
+  if (mode !== 'title' || previewPeek) { camera.clearViewOffset(); return; }
+  const ov = $('startOv'), card = ov && ov.querySelector('.card');
+  if (!ov || ov.hidden || !card) { camera.clearViewOffset(); return; }
+  const w = innerWidth, h = innerHeight;
+  const r = card.getBoundingClientRect();
+  if (r.width <= 0 || r.height <= 0) { camera.clearViewOffset(); return; }
+  if (w <= 760 && h > 520) {
+    const bar = $('previewBar');
+    const barB = bar ? bar.getBoundingClientRect().bottom : 0;
+    const targetY = Math.max(barB + 60, (barB + r.top) * 0.5);
+    camera.setViewOffset(w, h, 0, h * 0.5 - targetY, w, h);
+  } else {
+    const openW = Math.max(160, w - r.right);
+    const targetX = r.right + openW * 0.5;
+    camera.setViewOffset(w, h, w * 0.5 - targetX, 0, w, h);
+  }
+}
 function resize() {
   const w = innerWidth, h = innerHeight;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.fov = w < h ? 72 : 58;
   camera.updateProjectionMatrix();
+  applyPreviewOffset();
   pUni.uScale.value = h * renderer.getPixelRatio() / (2 * Math.tan(camera.fov * D2R / 2));
 }
 addEventListener('resize', resize); resize();
@@ -2743,22 +2835,33 @@ function physics(dt) {
     rudCmd += (gpInput.steer - rudCmd) * Math.min(1, dt * 9);
   } else rudCmd -= clamp(rudCmd, -1.8 * dt, 1.8 * dt);
   rudCmd = clamp(rudCmd, -1, 1);
-  const rud = rudCmd;
-  if (input.sheetIn) { sheetTarget -= 0.8 * dt; if (autoTrim) toggleAuto(false); }
-  if (input.sheetOut) { sheetTarget += 0.8 * dt; if (autoTrim) toggleAuto(false); }
-  if (Math.abs(gpInput.sheetDelta) > 0.01) { sheetTarget += gpInput.sheetDelta * 1.15 * dt; if (autoTrim) toggleAuto(false); }
-  if (autoTrim) sheetTarget = K().ideal(st);
-  if (mode === 'title') { sheetTarget = K().ideal(st); }
+  let rud = rudCmd;
+  if (mode === 'title') {
+    const wantPsi = (env.windBase + 95) * D2R + Math.sin(simT * 0.12) * 0.14;
+    const fx = Math.sin(st.psi), fz = -Math.cos(st.psi);
+    const ahead = terrainHeight(st.x + fx * 140, st.z + fz * 140);
+    const err = wrapPi(wantPsi - st.psi);
+    rud = ahead > -8 ? 0.65 : clamp(err * 1.4 - st.r * 1.5, -0.45, 0.45);
+  }
+  const shIn = input.sheetIn || (!isFoil() && input.arrowUp);
+  const shOut = input.sheetOut || (!isFoil() && input.arrowDown);
+  if (autoTrim || mode === 'title') {
+    sheetTarget = K().ideal(st);
+  } else {
+    if (shIn) sheetTarget -= 0.8 * dt;
+    if (shOut) sheetTarget += 0.8 * dt;
+    if (Math.abs(gpInput.sheetDelta) > 0.01) sheetTarget += gpInput.sheetDelta * 1.15 * dt;
+  }
   sheetTarget = clamp(sheetTarget, K().min, K().max);
-  const keyRide = (input.rideUp || rideHold > 0 ? 1 : 0) - (input.rideDown || rideHold < 0 ? 1 : 0);
-  const inp = { rudder: mode === 'title' ? Math.sin(simT * 0.1) * 0.15 : rud, sheetTarget, ride: keyRide !== 0 ? keyRide : gpInput.ride };
+  const keyRide = (input.rideUp || (isFoil() && input.arrowUp) || rideHold > 0 ? 1 : 0) - (input.rideDown || (isFoil() && input.arrowDown) || rideHold < 0 ? 1 : 0);
+  const inp = { rudder: rud, sheetTarget, ride: keyRide !== 0 ? keyRide : gpInput.ride };
   const ox = st.x, oz = st.z;
   if (st.capsized) { inp.sheetTarget = K().max; inp.rudder = 0; }
   K().step(st, env, inp, simT, dt);
   if (mode === 'play' || mode === 'end') for (const r of rivals) rivalStep(r, dt);
-  if (st.capsized) { st.heelV += Math.sign(st.heel || 1) * 3.5 * dt; st.vx *= 1 - dt; st.vz *= 1 - dt; }
-  else if (st.overheel > 0.8 && mode === 'play') {
+  if (!st.capsized && st.overheel > 0.8 && mode === 'play') {
     st.capsized = true;
+    st.capSide = Math.sign(st.heel) || 1;
     clearTimeout(capsizeTimer);
     capsizeTimer = setTimeout(() => { capsizeTimer = 0; if (mode === 'play') finish(false, 'capsize'); }, 1600);
   }
@@ -2945,6 +3048,7 @@ function finish(ok, reason) {
     $('endRank').hidden = false;
   } else $('endRank').hidden = true;
   $('endOv').hidden = false;
+  $('bFree').hidden = reason === 'capsize';
   $('controls').classList.remove('on');
   $('coach').hidden = true;
   showBanner('', '', false);
@@ -2969,6 +3073,10 @@ function startGame() {
   lesson = missionKey === 'lesson' ? { step: 0 } : null;
   buildMarkers(wps); updateMarkers();
   mode = 'play'; hudT = 0;
+  setPreviewPeek(false);
+  orbitYaw = 0; orbitPitch = 0;
+  camera.clearViewOffset();
+  camDist = K().cam;
   $('startOv').hidden = true; $('endOv').hidden = true; $('pauseOv').hidden = true;
   $('hud').classList.add('on'); $('controls').classList.add('on');
   $('timeLabel').innerHTML = T(mission.timer === 'down' ? 'hud.remain' : 'hud.elapsed');
@@ -2977,6 +3085,66 @@ function startGame() {
   initAudio();
   toast(T('t.start'), wps.length ? T('t.first', wpName(wps[0])) : MT(missionKey, 'name'));
 }
+function updatePreviewBar() {
+  const pick = (n, d) => { const e = document.querySelector(`input[name="${n}"]:checked`); return e ? e.value : d; };
+  const mk = pick('mission', 'lesson'), bk = pick('boat', 'outrigger'), sk = pick('sea', 'moderate'), oppN = +pick('opp', '3');
+  if ($('previewTitle')) $('previewTitle').textContent = `${T('boat.' + bk)} · ${T('sea.' + sk)} · ${oppN > 0 ? T('prev.oppN', oppN) : T('prev.opp0')}`;
+  if ($('oppNote')) {
+    const solo = (mk === 'lesson' || mk === 'free') && oppN > 0;
+    $('oppNote').textContent = solo ? T('opp.soloNote') : '';
+    $('oppNote').hidden = !solo;
+  }
+}
+function setPreviewPeek(on) {
+  previewPeek = !!on;
+  const ov = $('startOv');
+  if (ov) ov.classList.toggle('peeking', previewPeek);
+  const btn = $('bPreviewToggle');
+  if (btn) {
+    btn.textContent = T(previewPeek ? 'prev.menu' : 'prev.full');
+    btn.setAttribute('aria-pressed', String(previewPeek));
+  }
+  if ($('bPreviewStart')) $('bPreviewStart').hidden = !previewPeek;
+  applyPreviewOffset();
+}
+function syncPreview(opts = {}) {
+  const pick = (n, d) => { const e = document.querySelector(`input[name="${n}"]:checked`); return e ? e.value : d; };
+  const mk = pick('mission', 'lesson'), bk = pick('boat', 'outrigger'), sk = pick('sea', 'moderate'), oppN = +pick('opp', '3');
+  const boatChanged = bk !== boatKind, missionChanged = mk !== previewMissionKey, oppChanged = oppN !== rivals.length;
+  if (sk !== seaKey || opts.force) setupSea(sk);
+  const S = MISSIONS[mk].setup();
+  const needBoatReset = boatChanged || opts.resetBoatState || missionChanged || !st || st.capsized;
+  if (needBoatReset) {
+    const startPos = (opts.resetPos || missionChanged || !st || st.capsized) ? S.start : { x: st.x, z: st.z, psi: st.psi * R2D };
+    const prevDist = camDist;
+    setBoatKind(bk);
+    resetBoat(startPos);
+    wps = []; buildMarkers(wps);
+    camDist = opts.resetPos ? idealPreviewDist(bk, oppN) : prevDist;
+    const cru = bk === 'outrigger' ? Math.min(3.4, env.windSpeed * 0.45) : Math.min(bk === 'foiler2' ? 14.5 : 11.5, Math.max(4.5, env.windSpeed * 1.15));
+    st.vx = Math.sin(st.psi) * cru; st.vz = -Math.cos(st.psi) * cru; st.u = cru;
+    st.wind = windAt(env, simT, st.x, st.z);
+    const fx = Math.sin(st.psi), fz = -Math.cos(st.psi), rx = Math.cos(st.psi), rz = Math.sin(st.psi);
+    const Vaf = (st.wind.x - st.vx) * fx + (st.wind.z - st.vz) * fz;
+    const Var = (st.wind.x - st.vx) * rx + (st.wind.z - st.vz) * rz;
+    const df = Math.atan2(Var, -Vaf);
+    st.sheet = K().ideal(st);
+    st.delta = Math.sign(df || -1) * Math.min(Math.abs(df), st.sheet);
+    if (isFoil()) {
+      st.board = Math.sign(Var) || 1;
+      st.boardDown = 1;
+      for (const b of boards) b.raise = b.side === st.board ? 0 : 1;
+    }
+  } else {
+    st.wind = windAt(env, simT, st.x, st.z);
+  }
+  if (boatChanged || oppChanged || opts.resetBoatState || missionChanged) spawnPreviewRivals(oppN);
+  previewMissionKey = mk;
+  previewDistTarget = idealPreviewDist(bk, oppN);
+  if (boatChanged || oppChanged || opts.resetPos) userZoomedTitle = false;
+  updatePreviewBar();
+  applyPreviewOffset();
+}
 function openMenu() {
   clearTimeout(capsizeTimer); capsizeTimer = 0;
   mode = 'title'; clearRivals();
@@ -2984,12 +3152,16 @@ function openMenu() {
   $('hud').classList.remove('on'); $('controls').classList.remove('on'); $('coach').hidden = true;
   showBanner('', '', false); lastBanner = '';
   refreshMissionInfo();
+  setPreviewPeek(false);
+  syncPreview({ resetBoatState: true, resetPos: true, force: true });
 }
 $('bStart').addEventListener('click', startGame);
 $('bAgain').addEventListener('click', startGame);
 $('bRestart').addEventListener('click', startGame);
 $('bMenu').addEventListener('click', openMenu);
 $('bEndMenu').addEventListener('click', openMenu);
+$('bPreviewToggle').addEventListener('click', () => setPreviewPeek(!previewPeek));
+$('bPreviewStart').addEventListener('click', startGame);
 $('bResume').addEventListener('click', togglePause);
 $('bQuality').addEventListener('click', () => applyQuality({ auto: 'native', native: 'x2', x2: 'eco', eco: 'auto' }[qualityMode]));
 $('bPerf').addEventListener('click', () => { perfOn = !perfOn; $('perf').hidden = !perfOn; document.body.classList.toggle('perf-on', perfOn); $('bPerf').textContent = T(perfOn ? 'b.perfOff' : 'b.perfOn'); });
@@ -3014,9 +3186,11 @@ function buildLists() {
   $('seas').innerHTML = SEA_ORDER.map((k) => { const S = SEA_STATES[k];
     return radio('sea', k, sSel, T('sea.' + k), T('sea.detail', S.wind, S.hs) + (STR.zh['sea.' + k + '.x'] ? T('sea.' + k + '.x') : '')); }).join('');
 }
-$('missions').addEventListener('change', refreshMissionInfo);
-$('seas').addEventListener('change', refreshMissionInfo);
-$('boats').addEventListener('change', refreshMissionInfo);
+const onMenuChange = () => { refreshMissionInfo(); if (mode === 'title') syncPreview(); };
+$('missions').addEventListener('change', onMenuChange);
+$('seas').addEventListener('change', onMenuChange);
+$('boats').addEventListener('change', onMenuChange);
+$('opps').addEventListener('change', onMenuChange);
 // 套用語言：所有標了 data-i18n 的文字、動態產生的清單、目前顯示中的提示
 function applyLang() {
   document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
@@ -3026,16 +3200,20 @@ function applyLang() {
   document.querySelectorAll('[data-i18n-aria]').forEach((el) => el.setAttribute('aria-label', T(el.dataset.i18nAria)));
   document.querySelectorAll('[data-i18n-title]').forEach((el) => { el.title = T(el.dataset.i18nTitle); });
   buildLists(); refreshMissionInfo(); renderCoach();
+  $('bPreviewToggle').textContent = T(previewPeek ? 'prev.menu' : 'prev.full');
+  if ($('sheetKeys')) $('sheetKeys').textContent = T(isFoil() ? 'c.keysFoil' : 'c.keys');
+  updatePreviewBar();
   $('bCam').textContent = T(camMode === 'chase' ? 'cam.chase' : 'cam.deck');
   $('bQuality').textContent = T('q.' + qualityMode, DPR_NATIVE);
   $('bPerf').textContent = T(perfOn ? 'b.perfOff' : 'b.perfOn');
   $('timeLabel').innerHTML = T(mission && mission.timer !== 'down' ? 'hud.elapsed' : 'hud.remain');
   if (mission) $('pauseMission').textContent = MT(missionKey, 'name');
   $('bLang').textContent = T('b.lang'); $('bLang2').textContent = T('b.lang');
-  if (innerWidth < innerHeight && isTouch) $('orientHint').textContent = T('orient');
-  lastBanner = '';
+  $('orientHint').textContent = (innerWidth < innerHeight && isTouch) ? T('orient') : '';
+  showBanner('', '', false); $('toast').classList.remove('show'); toastTimer = 0; lastBanner = '';
   for (const k in hudCache) delete hudCache[k];
   updateGpUi();
+  document.documentElement.setAttribute('data-i18n-ready', '1');
   if (mode !== 'title') { updateLiveControls(0); updateHud(0); }
 }
 // 直式手機：狀態晶片緊接在左欄數據下方、通知緊接在右欄地圖下方。兩欄的高度會隨語言、效能資訊而變，
@@ -3046,7 +3224,11 @@ function layoutHud() {
   s.style.top = (document.querySelector('.stats').getBoundingClientRect().bottom + 6) + 'px';
   n.style.top = (document.querySelector('.nav').getBoundingClientRect().bottom + 8) + 'px';
 }
-if (window.ResizeObserver) { const ro = new ResizeObserver(layoutHud); ro.observe(document.querySelector('.stats')); ro.observe(document.querySelector('.nav')); }
+if (window.ResizeObserver) {
+  const ro = new ResizeObserver(layoutHud); ro.observe(document.querySelector('.stats')); ro.observe(document.querySelector('.nav'));
+  const startCard = document.querySelector('#startOv .card');
+  if (startCard) new ResizeObserver(() => { if (mode === 'title') applyPreviewOffset(); }).observe(startCard);
+}
 addEventListener('resize', layoutHud);
 function toggleLang() { lang = lang === 'en' ? 'zh' : 'en'; try { localStorage.setItem('sail-lang', lang); } catch (e) { /* 無法儲存就算了 */ } applyLang(); }
 $('bLang').addEventListener('click', toggleLang); $('bLang2').addEventListener('click', toggleLang);
@@ -3396,17 +3578,26 @@ function pollGamepad(dt) {
 
   const shIn = readBind(gp, gpMap.sheetIn), shOut = readBind(gp, gpMap.sheetOut);
   let shDelta = shOut - shIn;
-  if (Math.abs(shDelta) < 0.01 && !isBoundBtn(12) && !isBoundBtn(13)) {
+  if (!isFoil() && Math.abs(shDelta) < 0.01 && !isBoundBtn(12) && !isBoundBtn(13)) {
     shDelta = (btnVal(gp, 13) > 0.2 ? 1 : 0) - (btnVal(gp, 12) > 0.2 ? 1 : 0);
   }
   gpInput.sheetDelta = clamp(shDelta, -1, 1);
-  gpInput.ride = clamp(readBind(gp, gpMap.rideUp) - readBind(gp, gpMap.rideDown), -1, 1);
+  let rideRaw = readBind(gp, gpMap.rideUp) - readBind(gp, gpMap.rideDown);
+  if (isFoil() && Math.abs(rideRaw) < 0.01 && !isBoundBtn(12) && !isBoundBtn(13)) {
+    rideRaw = (btnVal(gp, 12) > 0.2 ? 1 : 0) - (btnVal(gp, 13) > 0.2 ? 1 : 0);
+  }
+  gpInput.ride = clamp(rideRaw, -1, 1);
 
-  if (mode === 'play') {
+  if (mode === 'play' || mode === 'title') {
     const rx = deadAxis(gp.axes[2] || 0, 0.16), ry = deadAxis(gp.axes[3] || 0, 0.16);
     if (rx || ry) {
-      orbitYaw -= rx * 2.2 * dt;
-      orbitPitch = clamp(orbitPitch + ry * 1.4 * dt, -0.35, 0.9);
+      if (mode === 'title') {
+        titleSpin -= rx * 2.2 * dt;
+        orbitPitch = clamp(orbitPitch + ry * 1.4 * dt, -0.18, 0.78);
+      } else {
+        orbitYaw -= rx * 2.2 * dt;
+        orbitPitch = clamp(orbitPitch + ry * 1.4 * dt, -0.35, 0.9);
+      }
       lastDrag = performance.now() / 1000;
     }
   }
@@ -3484,6 +3675,7 @@ $('gpWakeBtn').addEventListener('click', () => { window.focus(); scanGamepads(tr
 $('gpDismissBtn').addEventListener('click', hideGpPrompt);
 scanGamepads();
 applyLang();
+syncPreview({ resetBoatState: true, resetPos: true, force: true });
 
 function frame() {
   requestAnimationFrame(frame);
@@ -3501,6 +3693,7 @@ function frame() {
   } else dt = 0;
   maxSpeed = Math.max(maxSpeed, st.u);
 
+  if (mode === 'title' && running) updatePreviewRivals(dt);
   rivalVisuals(dt);
   // boat transform
   boat.position.set(st.x, st.y + 0.02, st.z);
@@ -3535,7 +3728,25 @@ function frame() {
     const hs = env.hs;
     // 船首破浪：船首插進浪裡、或高速時，濺起水花
     boat.updateMatrixWorld();
-    if (isFoil()) foilerSpray(dt, spd, fx, fz, rx, rz);
+    if (st.capsized) {
+      if (!capSplashed && Math.abs(st.heel) > 1.38) {
+        capSplashed = true;
+        const side = st.capSide || Math.sign(st.heel) || 1;
+        const nSplash = isFoil() ? (lowPower ? 70 : 140) : (lowPower ? 30 : 60);
+        const reach = isFoil() ? 10 : 4;
+        for (let k = 0; k < nSplash; k++) {
+          const span = (Math.random() * 0.8 + 0.15) * reach;
+          const sx = st.x - rx * side * span + fx * (Math.random() - 0.5) * 3;
+          const sz = st.z - rz * side * span + fz * (Math.random() - 0.5) * 3;
+          const wy = waveHeight(env.waves, sx, sz, simT);
+          emit(sx, wy + 0.12, sz, -rx * side * (0.8 + Math.random() * 2.5) + (Math.random() - 0.5) * 2,
+            1.4 + Math.random() * (isFoil() ? 4.0 : 2.2), -rz * side * (0.8 + Math.random() * 2.5) + (Math.random() - 0.5) * 2,
+            0.9 + Math.random() * 0.7, 0.45 + Math.random() * 0.7);
+        }
+      }
+      if (isFoil()) U.uFloatImm.value.set(clamp(st.imm[0] / 0.22, 0, 1.5), clamp(st.imm[1] / 0.22, 0, 1.5), 0);
+      else U.uFloatImm.value.set(0.5, 0.5, 0.2);
+    } else if (isFoil()) foilerSpray(dt, spd, fx, fz, rx, rz);
     else {
     tmpV.set(0, 0.15, -3.45); boat.localToWorld(tmpV);
     const bowWater = waveHeight(env.waves, tmpV.x, tmpV.z, simT);
@@ -3637,15 +3848,20 @@ function frame() {
 
   // camera
   const now = performance.now() / 1000;
-  if (mode === 'title') { titleSpin += dt * 0.06; }
-  if (now - lastDrag > 2.5 && pointers.size === 0) { orbitYaw *= Math.pow(0.4, dt); orbitPitch *= Math.pow(0.4, dt); }
-  if (camMode === 'chase' || mode === 'title') {
+  if (mode === 'title') {
+    if (pointers.size === 0 && now - lastDrag > 3.0) titleSpin += dt * 0.05;
+    if (!userZoomedTitle && dt > 0) camDist += (previewDistTarget - camDist) * Math.min(1, dt * 4.5);
+  } else if (now - lastDrag > 2.5 && pointers.size === 0) {
+    orbitYaw *= Math.pow(0.4, dt); orbitPitch *= Math.pow(0.4, dt);
+  }
+  if (camMode === 'chase' || mode === 'title' || st.capsized) {
     camYaw += wrapPi(-st.psi - camYaw) * Math.min(1, dt * 1.6);
     if (dt > 0) camY += (st.y - camY) * Math.min(1, dt * 5.0);
     const yaw = camYaw + orbitYaw + (mode === 'title' ? 2.4 + titleSpin : 0);
     const pitch = 0.22 + orbitPitch + (mode === 'title' ? 0.02 : 0);
-    const d = mode === 'title' ? 20 : camDist;
-    tmpV.set(st.x, camY + K().camH, st.z);
+    const d = camDist;
+    const lookY = (st.capsized && isFoil()) ? Math.min(camY + K().camH, waveHeight(env.waves, st.x, st.z, simT) + 3.4) : camY + K().camH;
+    tmpV.set(st.x, lookY, st.z);
     const aftX = Math.sin(yaw), aftZ = Math.cos(yaw);
     camera.position.set(tmpV.x + aftX * Math.cos(pitch) * d, tmpV.y + Math.sin(pitch) * d, tmpV.z + aftZ * Math.cos(pitch) * d);
     const wh = waveHeight(env.waves, camera.position.x, camera.position.z, simT);
@@ -3756,7 +3972,11 @@ function updateLiveControls(dt) {
   windArrowSvg.style.transform = `rotate(${hudState.windDeg.toFixed(1)}deg)`;
   $('bLeft').classList.toggle('down', input.left);
   $('bRight').classList.toggle('down', input.right);
-  if (isFoil()) setTxt('rideVal', st.rideTarget.toFixed(1) + ' m');
+  if (isFoil()) {
+    setTxt('rideVal', st.rideTarget.toFixed(1) + ' m');
+    $('bRideUp').classList.toggle('down', rideHold > 0 || input.rideUp || input.arrowUp || gpInput.ride > 0.15);
+    $('bRideDn').classList.toggle('down', rideHold < 0 || input.rideDown || input.arrowDown || gpInput.ride < -0.15);
+  }
 }
 
 function updateHud(hdt = 0.1) {
